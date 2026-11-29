@@ -2,6 +2,22 @@
 <html lang="hu">
 
 <head>
+<script id="desktop-scale-mobile-router">
+(function(){
+  try {
+    if (window.self !== window.top) return;
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const smallScreen = Math.min(screen.width || innerWidth, screen.height || innerHeight) <= 900;
+    const mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    if (!(mobileUA || (coarse && smallScreen))) return;
+    const here = (location.pathname.split('/').pop() || 'index.html');
+    const page = /\.html$/i.test(here) ? here : 'index.html';
+    const target = './mobile-shell.html?page=' + encodeURIComponent(page) + (location.hash ? '&hash=' + encodeURIComponent(location.hash) : '');
+    location.replace(target);
+  } catch (_) {}
+})();
+</script>
+
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3702,7 +3718,7 @@ showClass(
 
 
 <style id="mobile-real-layout-20261129">
-@media (max-width:700px), (max-width:950px) and (max-height:600px) and (orientation:landscape) {
+@media (max-width:700px) {
   html,body{height:auto !important;min-height:100% !important;overflow-x:hidden !important;overflow-y:auto !important;}
   #page{position:relative !important;inset:auto !important;display:block !important;min-height:100dvh !important;height:auto !important;overflow:visible !important;padding-top:62px !important;}
   .topBar{position:fixed !important;top:calc(10px + env(safe-area-inset-top)) !important;left:10px !important;right:10px !important;z-index:1000 !important;}

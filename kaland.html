@@ -5,7 +5,23 @@
 <!-- v305: Pit fall damage restored for failed rope climbs; pit equality rerolls retained; 11/11 Golden Paths retained. -->
 
 <html lang="hu">
-<head><script>window.__TEST_STORAGE__=(function(){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]},key:i=>Object.keys(m)[i]??null,get length(){return Object.keys(m).length}}})();</script>
+<head>
+<script id="desktop-scale-mobile-router">
+(function(){
+  try {
+    if (window.self !== window.top) return;
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const smallScreen = Math.min(screen.width || innerWidth, screen.height || innerHeight) <= 900;
+    const mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    if (!(mobileUA || (coarse && smallScreen))) return;
+    const here = (location.pathname.split('/').pop() || 'index.html');
+    const page = /\.html$/i.test(here) ? here : 'index.html';
+    const target = './mobile-shell.html?page=' + encodeURIComponent(page) + (location.hash ? '&hash=' + encodeURIComponent(location.hash) : '');
+    location.replace(target);
+  } catch (_) {}
+})();
+</script>
+<script>window.__TEST_STORAGE__=(function(){const m={};return{getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]},key:i=>Object.keys(m)[i]??null,get length(){return Object.keys(m).length}}})();</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>M.A.G.U.S. – Dreonnar küldetése</title>
