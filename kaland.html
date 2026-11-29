@@ -68296,3 +68296,69 @@ window.kitaRestRound=function(){
   };
 })();
 </script>
+
+
+
+<style id="v323-real-mobile-layout">
+/* =========================================================
+   v323 • VALÓDI MOBIL LAYOUT
+   Desktopot nem érinti. Mobilon: teljes képek, nagyobb érintési célok,
+   görgethető tartalom, kevésbé zsúfolt alsó HUD.
+========================================================= */
+@media (max-width:700px) {
+  #adventureIntro{padding-top:calc(76px + env(safe-area-inset-top)) !important;padding-bottom:110px !important;}
+  .introContent{width:100% !important;}
+  .introActions{align-items:stretch !important;}
+  .primaryButton,.selectButton{min-height:50px !important;font-size:14px !important;}
+
+  .characterInfo{top:calc(62px + env(safe-area-inset-top)) !important;bottom:112px !important;left:8px !important;right:8px !important;padding:16px 14px 64px !important;}
+  .heroStage{opacity:.18 !important;}
+  .characterCard{min-width:94px !important;min-height:86px !important;}
+  .stripArrow{min-width:40px !important;min-height:60px !important;}
+
+  .sceneLayout{top:calc(62px + env(safe-area-inset-top)) !important;bottom:92px !important;left:7px !important;right:7px !important;grid-template-columns:1fr !important;grid-template-rows:minmax(160px,32dvh) minmax(0,1fr) !important;gap:8px !important;}
+  .sceneVisualPanel{min-height:150px !important;background:#020504 !important;}
+  .sceneBackdrop{background-size:contain !important;background-position:center center !important;background-color:#020504 !important;transform:none !important;}
+  .sceneVisualCaption{left:8px !important;right:8px !important;bottom:8px !important;padding:8px 10px !important;}
+  .sceneVisualTitle{font-size:16px !important;}
+  .sceneContent{padding:16px 13px 24px !important;font-size:14px !important;line-height:1.6 !important;overscroll-behavior:contain;}
+  .sceneNarrative,.sceneNarrativeLead,.sceneNarrativeBody{font-size:14px !important;line-height:1.65 !important;}
+  .sceneChoice,.combatActionButton,.magicCastButton,.psiActionButton,.adventureActionButton{min-height:48px !important;padding-top:11px !important;padding-bottom:11px !important;font-size:13px !important;line-height:1.35 !important;}
+  .combatActions,.sceneChoices,.sceneChoiceGrid{grid-template-columns:1fr !important;gap:7px !important;}
+
+  .adventureHud{left:6px !important;right:6px !important;bottom:calc(5px + env(safe-area-inset-bottom)) !important;height:74px !important;padding:7px !important;display:block !important;overflow-x:auto !important;overflow-y:hidden !important;white-space:nowrap !important;}
+  .hudCharacter,.hudCombat{display:none !important;}
+  .hudResources{display:flex !important;grid-template-columns:none !important;gap:6px !important;min-width:max-content !important;height:100% !important;align-items:center !important;}
+  .hudResource{flex:0 0 118px !important;min-height:54px !important;padding:6px 8px !important;}
+
+  .storyPanel,.confirmPanel,.sheetPanel{width:calc(100vw - 12px) !important;max-width:calc(100vw - 12px) !important;max-height:calc(100dvh - 12px) !important;overflow-y:auto !important;}
+  .confirmActions{display:grid !important;grid-template-columns:1fr !important;gap:8px !important;}
+  .confirmActions button{min-height:48px !important;}
+
+  /* Harci panelek: mobilon ne fix magasságok, hanem belső görgetés. */
+  #foyerCombatWindow,.combatWindow,.combatOverlay{max-height:100dvh !important;overflow-y:auto !important;}
+  #foyerCombatWindow .foyerCombatArena,#foyerCombatWindow .foyerCombatCenter{height:auto !important;min-height:0 !important;overflow:visible !important;}
+  #foyerCombatWindow .combatRpgLog,#foyerCombatWindow .combatRpgCurrent{height:auto !important;min-height:0 !important;max-height:none !important;}
+  #foyerCombatWindow .combatRpgNarrative{font-size:14px !important;line-height:1.6 !important;}
+  #foyerCombatWindow .foyerStepper:not(.foyerCommandButtons){grid-template-columns:42px minmax(92px,1fr) 42px !important;width:100% !important;gap:7px !important;}
+  #foyerCombatWindow .foyerStepper:not(.foyerCommandButtons) button{width:42px !important;min-width:42px !important;height:42px !important;}
+}
+@media (max-width:950px) and (max-height:600px) and (orientation:landscape) {
+  #adventureIntro{padding:52px 18px 18px !important;}
+  .introContent{width:min(650px,86vw) !important;}
+  .introDescription{font-size:12px !important;line-height:1.45 !important;}
+  .introQuote{display:none !important;}
+  .characterInfo{top:54px !important;bottom:84px !important;}
+  .characterStripArea{height:74px !important;}
+  .sceneLayout{top:54px !important;bottom:80px !important;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr) !important;grid-template-rows:minmax(0,1fr) !important;}
+  .sceneBackdrop{background-size:contain !important;}
+  .sceneContent{padding:12px 14px 18px !important;}
+  .adventureHud{height:66px !important;}
+  .hudResource{flex-basis:108px !important;min-height:48px !important;}
+}
+
+@media (hover:none) and (pointer:coarse) {
+  button, [role="button"], a { touch-action: manipulation; }
+  button:active, [role="button"]:active { transform:none !important; }
+}
+</style>

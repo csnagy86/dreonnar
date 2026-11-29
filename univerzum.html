@@ -10245,3 +10245,50 @@ $('extraToggle').setAttribute('aria-expanded','false');modal.setAttribute('aria-
 </script>
 </body>
 </html>
+
+
+
+<style id="mobile-real-layout-20261129">
+@media (max-width:700px), (max-width:950px) and (max-height:600px) and (orientation:landscape) {
+  html,body{height:auto !important;min-height:100% !important;overflow-x:hidden !important;overflow-y:auto !important;}
+  #page{position:relative !important;inset:auto !important;min-height:100dvh !important;height:auto !important;overflow:visible !important;}
+  .topBar{position:fixed !important;top:calc(10px + env(safe-area-inset-top)) !important;left:10px !important;right:10px !important;z-index:1000 !important;}
+  .chapter,.musicPanel span{display:none !important;}
+  .backButton{min-height:42px !important;padding:9px 11px !important;font-size:10px !important;letter-spacing:.5px !important;}
+  .musicPanel{padding:7px 9px !important;}
+  #introView.hidden{display:none !important;}
+  #introView{position:relative !important;inset:auto !important;min-height:100dvh !important;height:auto !important;overflow:visible !important;padding:82px 14px 30px !important;}
+  .introTitle{position:relative !important;top:auto !important;left:auto !important;transform:none !important;width:100% !important;margin:0 auto !important;}
+  .introTitle h1{font-size:clamp(34px,10vw,52px) !important;letter-spacing:3px !important;overflow-wrap:anywhere;}
+  .introCards{position:relative !important;left:auto !important;bottom:auto !important;transform:none !important;width:100% !important;max-width:620px !important;margin:34px auto 0 !important;grid-template-columns:1fr !important;gap:10px !important;}
+  .introCard{min-height:96px !important;padding:16px !important;}
+  #detailView{position:relative !important;inset:auto !important;display:none !important;min-height:100dvh !important;height:auto !important;overflow:visible !important;flex-direction:column !important;padding-top:62px !important;}
+  #detailView.active{display:flex !important;}
+  .imageSide{position:relative !important;width:100% !important;height:min(58vw,280px) !important;min-height:190px !important;opacity:1 !important;flex:none !important;background:#050807 !important;}
+  #universeImage{object-fit:contain !important;object-position:center center !important;transform:none !important;background:#050807 !important;}
+  .imageCaption{display:none !important;}
+  .infoSide{position:relative !important;width:100% !important;height:auto !important;min-height:0 !important;overflow:visible !important;background:#050807 !important;padding:22px 16px 176px !important;}
+  .infoGrid,.extraRow{grid-template-columns:1fr !important;gap:8px !important;}
+  #universeName{font-size:clamp(28px,9vw,42px) !important;letter-spacing:1px !important;overflow-wrap:anywhere;}
+  #universeIntro,.infoText{font-size:13px !important;line-height:1.6 !important;}
+  .publicationGrid{grid-template-columns:1fr !important;gap:10px !important;}
+  .publicationCard{min-height:190px !important;}
+  .catalogSearchWrap{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}
+  .catalogSearchWrap input[type=search],.catalogSearchWrap select{width:100% !important;max-width:none !important;min-height:42px !important;}
+  .navigationArea{left:10px !important;right:10px !important;bottom:calc(7px + env(safe-area-inset-bottom)) !important;transform:none !important;width:auto !important;max-width:none !important;max-height:148px !important;overflow-y:auto !important;}
+  .categorySelector,.entrySelector,.sectionSelector{display:flex !important;flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto !important;overflow-y:hidden !important;gap:6px !important;touch-action:pan-x;}
+  .categoryButton,.entryButton,.sectionButton{flex:0 0 auto !important;min-height:42px !important;min-width:96px !important;padding:8px 10px !important;font-size:10px !important;white-space:nowrap !important;}
+  .modalPanel{width:calc(100vw - 18px) !important;max-width:calc(100vw - 18px) !important;max-height:92dvh !important;overflow-y:auto !important;}
+}
+@media (max-width:950px) and (max-height:600px) and (orientation:landscape) {
+  #detailView{padding-top:54px !important;}
+  .imageSide{height:min(42dvh,210px) !important;min-height:145px !important;}
+  .infoSide{padding-bottom:138px !important;}
+  .navigationArea{max-height:118px !important;}
+}
+
+@media (hover:none) and (pointer:coarse) {
+  button, [role="button"], a { touch-action: manipulation; }
+  button:active, [role="button"]:active { transform:none !important; }
+}
+</style>
