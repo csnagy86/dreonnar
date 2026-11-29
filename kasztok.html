@@ -1,0 +1,3701 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>M.A.G.U.S. – Kasztok</title>
+
+<style>
+
+/* =========================================================
+   ALAP
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background: #050807;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #d8c39b;
+}
+
+
+/* =========================================================
+   TELJES OLDAL
+========================================================= */
+
+#page {
+
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+
+    background: #050807;
+
+    opacity: 1;
+
+    transition: opacity .7s ease;
+}
+
+
+/* =========================================================
+   KÜLSŐ KERET
+========================================================= */
+
+#page::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 9px;
+
+    z-index: 50;
+
+    pointer-events: none;
+
+    border:
+        1px solid rgba(178,137,72,.52);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(39,119,95,.13),
+        inset 0 0 30px rgba(0,0,0,.55);
+}
+
+
+#page::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    top: -2px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 51;
+
+    color:
+        #3f9c7f;
+
+    font-size:
+        20px;
+
+    text-shadow:
+        0 0 9px rgba(65,180,140,.50);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   BAL OLDAL
+========================================================= */
+
+.imageSide {
+
+    position: relative;
+
+    width: 58%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        #020403;
+}
+
+
+#classImage {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit:
+        cover;
+
+    object-position:
+        center top;
+
+    opacity: 1;
+
+    transform:
+        scale(1.01);
+
+    transition:
+        opacity .45s ease,
+        transform .85s ease;
+}
+
+
+#classImage.switching {
+
+    opacity:
+        .15;
+
+    transform:
+        scale(1.045);
+}
+
+
+/* =========================================================
+   KÉP ÁTMENET
+========================================================= */
+
+.imageSide::after {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.03) 0%,
+            transparent 58%,
+            rgba(5,8,7,.18) 78%,
+            #050807 100%
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.34) 0%,
+            transparent 30%,
+            rgba(0,0,0,.12) 100%
+        );
+}
+
+
+/* =========================================================
+   JOBB OLDAL
+========================================================= */
+
+.infoSide {
+
+    position: relative;
+
+    width: 42%;
+    height: 100%;
+
+    padding:
+        78px
+        44px
+        170px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #6c5330 transparent;
+
+    background:
+
+        radial-gradient(
+            circle at 82% 18%,
+            rgba(44,103,81,.08),
+            transparent 38%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,.008) 0,
+            rgba(255,255,255,.008) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(14,20,17,.98),
+            rgba(5,8,7,.995)
+        );
+}
+
+
+.infoSide::before {
+
+    content: "✧";
+
+    position: absolute;
+
+    right: -65px;
+    top: 110px;
+
+    font-size:
+        300px;
+
+    color:
+        rgba(54,130,104,.028);
+
+    transform:
+        rotate(12deg);
+
+    pointer-events: none;
+}
+
+
+.infoSide::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 32px;
+    bottom: 32px;
+
+    width: 1px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(197,151,77,.70) 10%,
+            rgba(197,151,77,.70) 90%,
+            transparent
+        );
+
+    box-shadow:
+        0 0 9px rgba(54,137,108,.18);
+}
+
+
+/* =========================================================
+   FELSŐ SÁV
+========================================================= */
+
+.topBar {
+
+    position: fixed;
+
+    top: 22px;
+    left: 27px;
+    right: 27px;
+
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.backButton {
+
+    padding:
+        10px 17px;
+
+    font-family:
+        Georgia, serif;
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        2px;
+
+    color:
+        #dfc693;
+
+    background:
+        rgba(4,5,4,.68);
+
+    border:
+        1px solid rgba(190,145,72,.47);
+
+    cursor:
+        pointer;
+
+    backdrop-filter:
+        blur(5px);
+
+    transition:
+        .25s;
+}
+
+
+.backButton:hover {
+
+    border-color:
+        #e0b262;
+
+    background:
+        rgba(70,44,18,.48);
+
+    transform:
+        translateX(-3px);
+}
+
+
+.chapter {
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%);
+
+    color:
+        rgba(218,190,137,.86);
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        4px;
+
+    text-shadow:
+        0 2px 7px #000;
+}
+
+
+.musicPanel {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        8px 13px;
+
+    background:
+        rgba(5,5,5,.61);
+
+    border:
+        1px solid rgba(180,135,65,.36);
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+.musicPanel span {
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1px;
+
+    color:
+        #c3a874;
+}
+
+
+#musicButton {
+
+    border:
+        0;
+
+    background:
+        transparent;
+
+    color:
+        #dfbd78;
+
+    font-size:
+        16px;
+
+    cursor:
+        pointer;
+}
+
+
+/* =========================================================
+   CODEX
+========================================================= */
+
+.codex {
+
+    position:
+        relative;
+
+    z-index:
+        10;
+
+    height:
+        auto;
+    min-height: 100%;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    opacity:
+        1;
+
+    transform:
+        translateX(0);
+
+    transition:
+        opacity .36s ease,
+        transform .42s ease;
+}
+
+
+.codex.switching {
+
+    opacity:
+        0;
+
+    transform:
+        translateX(24px);
+}
+
+
+/* =========================================================
+   FŐKASZT
+========================================================= */
+
+.mainClassWrap {
+
+    text-align:
+        center;
+
+    margin-bottom:
+        3px;
+}
+
+
+.mainClassLabel {
+
+    display:
+        inline-block;
+
+    position:
+        relative;
+
+    padding:
+        4px 22px;
+
+    color:
+        #a79066;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        3px;
+
+    text-transform:
+        uppercase;
+}
+
+
+.mainClassLabel::before,
+.mainClassLabel::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    width:
+        48px;
+
+    height:
+        1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(183,141,72,.58)
+        );
+}
+
+
+.mainClassLabel::before {
+
+    right:
+        100%;
+
+    margin-right:
+        9px;
+}
+
+
+.mainClassLabel::after {
+
+    left:
+        100%;
+
+    margin-left:
+        9px;
+
+    transform:
+        scaleX(-1);
+}
+
+
+#mainClass {
+
+    display:
+        inline-block;
+
+    min-width:
+        250px;
+
+    padding:
+        7px 24px;
+
+    color:
+        #d9c090;
+
+    font-size:
+        15px;
+
+    letter-spacing:
+        3px;
+
+    text-transform:
+        uppercase;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(33,82,67,.30),
+            transparent
+        );
+
+    border-top:
+        1px solid rgba(178,137,72,.38);
+
+    border-bottom:
+        1px solid rgba(178,137,72,.38);
+}
+
+
+/* =========================================================
+   KASZTNÉV
+========================================================= */
+
+.classTitle {
+
+    text-align:
+        center;
+
+    margin-top:
+        4px;
+}
+
+
+#className {
+
+    color:
+        #ebd19b;
+
+    font-size:
+        clamp(28px,2.75vw,54px);
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        clamp(1px,.23vw,4px);
+
+    line-height:
+        1.09;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    max-width: 100%;
+
+    text-shadow:
+        0 5px 20px #000;
+}
+
+
+#classQuote {
+
+    margin-top:
+        8px;
+
+    color:
+        #b9a073;
+
+    font-size:
+        14px;
+
+    font-style:
+        italic;
+
+    line-height:
+        1.3;
+}
+
+
+/* =========================================================
+   ORNAMENTIKA
+========================================================= */
+
+.ornament {
+
+    position:
+        relative;
+
+    height:
+        23px;
+
+    margin:
+        7px 0 8px;
+}
+
+
+.ornament::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    left:
+        8%;
+
+    right:
+        8%;
+
+    height:
+        1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(190,145,75,.48),
+            transparent
+        );
+}
+
+
+.ornament::after {
+
+    content:
+        "✦";
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    padding:
+        0 12px;
+
+    color:
+        #3f9477;
+
+    background:
+        #070b09;
+
+    font-size:
+        12px;
+}
+
+
+/* =========================================================
+   BEVEZETŐ
+========================================================= */
+
+#classIntro {
+
+    color:
+        #c8b99a;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.58;
+
+    margin-bottom:
+        10px;
+
+    text-align:
+        justify;
+}
+
+
+/* =========================================================
+   INFÓKÁRTYÁK
+========================================================= */
+
+.infoGrid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        6px 15px;
+}
+
+
+.infoCard {
+
+    position:
+        relative;
+
+    min-height:
+        74px;
+
+    padding:
+        11px 10px 11px 37px;
+
+    border-top:
+        1px solid rgba(185,142,74,.17);
+
+    border-bottom:
+        1px solid rgba(185,142,74,.11);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(50,82,68,.055),
+            transparent
+        );
+}
+
+
+.infoIcon {
+
+    position:
+        absolute;
+
+    left:
+        4px;
+
+    top:
+        10px;
+
+    width:
+        25px;
+
+    height:
+        25px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid rgba(183,142,75,.40);
+
+    border-radius:
+        50%;
+
+    color:
+        #d2ae6c;
+
+    font-size:
+        11px;
+
+    background:
+        rgba(8,13,11,.84);
+}
+
+
+.infoLabel {
+
+    color:
+        #d3ae6d;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1.3px;
+
+    text-transform:
+        uppercase;
+
+    margin-bottom:
+        3px;
+}
+
+
+.infoText {
+
+    color:
+        #a99e86;
+
+    font-size:
+        11.5px;
+
+    line-height:
+        1.48;
+}
+
+
+/* =========================================================
+   TOVÁBBI INFORMÁCIÓK
+========================================================= */
+
+.extraBox {
+
+    margin-top:
+        10px;
+
+    border:
+        1px solid rgba(185,141,72,.30);
+
+    background:
+        rgba(7,9,8,.52);
+}
+
+
+#extraToggle {
+
+    width:
+        100%;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        10px 14px;
+
+    border:
+        0;
+
+    color:
+        #d7b675;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(68,42,18,.24),
+            rgba(17,37,31,.15)
+        );
+
+    font-family:
+        Georgia, serif;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        2px;
+
+    cursor:
+        pointer;
+
+    transition:
+        .25s;
+}
+
+
+#extraToggle:hover {
+
+    color:
+        #f0d399;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(86,52,20,.34),
+            rgba(28,61,50,.22)
+        );
+}
+
+
+.extraLeft {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        11px;
+}
+
+
+.extraPlus {
+
+    font-size:
+        18px;
+
+    color:
+        #e0b66c;
+}
+
+
+#extraArrow {
+
+    transition:
+        transform .35s ease;
+}
+
+
+#extraContent {
+
+    max-height:
+        0;
+
+    overflow:
+        hidden;
+
+    opacity:
+        0;
+
+    padding:
+        0 13px;
+
+    transition:
+        max-height .55s ease,
+        opacity .35s ease,
+        padding .45s ease;
+}
+
+
+#extraContent.open {
+
+    max-height:
+        760px;
+
+    overflow-y:
+        auto;
+
+    opacity:
+        1;
+
+    padding:
+        7px 13px 10px;
+}
+
+
+#extraArrow.open {
+
+    transform:
+        rotate(180deg);
+}
+
+
+.extraRow[hidden] { display: none; }
+
+.extraRow {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        150px 1fr;
+
+    gap:
+        12px;
+
+    padding:
+        6px 3px;
+
+    border-top:
+        1px solid rgba(180,140,75,.10);
+}
+
+
+.extraLabel {
+
+    color:
+        #b9965f;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1px;
+
+    text-transform:
+        uppercase;
+}
+
+
+.extraText {
+
+    color:
+        #938b78;
+
+    font-size:
+        11.5px;
+
+    line-height:
+        1.5;
+}
+
+.ruleNote {
+    margin: 10px 2px 4px;
+    padding: 10px 12px;
+    border-left: 2px solid rgba(185,141,72,.45);
+    color: #9d957f;
+    font-size: 10.5px;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   ALSÓ NAV
+========================================================= */
+
+.navigationArea {
+
+    position:
+        fixed;
+
+    left:
+        50%;
+
+    bottom:
+        14px;
+
+    transform:
+        translateX(-50%);
+
+    z-index:
+        120;
+
+    width: min(1120px, calc(100vw - 28px));
+    min-width: 0;
+    max-width: none;
+
+    padding-top:
+        2px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8,11,9,.94),
+            rgba(3,5,4,.93)
+        );
+
+    border:
+        1px solid rgba(190,145,75,.45);
+
+    backdrop-filter:
+        blur(9px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.55),
+        inset 0 0 18px rgba(35,85,67,.06);
+}
+
+
+.navigationArea::before {
+
+    content:
+        "◆";
+
+    position:
+        absolute;
+
+    top:
+        -8px;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%);
+
+    padding:
+        0 8px;
+
+    color:
+        #3d9a7a;
+
+    background:
+        #050807;
+
+    font-size:
+        10px;
+
+    text-shadow:
+        0 0 8px rgba(55,160,125,.4);
+}
+
+
+/* =========================================================
+   FŐKASZT VÁLASZTÓ
+========================================================= */
+
+.mainClassSelector {
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #67533a transparent;
+
+    gap:
+        4px;
+
+    padding:
+        7px 8px;
+
+    border-bottom:
+        1px solid rgba(177,136,69,.18);
+}
+
+
+.mainClassButton {
+
+    position:
+        relative;
+
+    padding:
+        9px 15px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+
+    border:
+        1px solid transparent;
+
+    background:
+        transparent;
+
+    color:
+        #81765f;
+
+    font-family:
+        Georgia, serif;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1.2px;
+
+    cursor:
+        pointer;
+
+    transition:
+        .25s;
+}
+
+
+.mainClassButton:hover {
+
+    color:
+        #dec18a;
+
+    background:
+        rgba(45,65,55,.15);
+
+    transform:
+        translateY(-1px);
+}
+
+
+.mainClassButton.active {
+
+    color:
+        #e2c791;
+
+    border-bottom:
+        1px solid rgba(67,184,145,.80);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(31,82,65,.26),
+            rgba(16,35,29,.18)
+        );
+
+    text-shadow:
+        0 0 10px rgba(65,180,140,.13);
+}
+
+
+/* =========================================================
+   KASZT VÁLASZTÓ
+========================================================= */
+
+.classSelector {
+
+    display:
+        flex;
+
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #67533a transparent;
+
+    flex-wrap: nowrap;
+
+    gap:
+        6px;
+
+    padding:
+        8px;
+}
+
+
+.classButton {
+
+    min-width:
+        105px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+
+    padding:
+        10px 15px;
+
+    border:
+        1px solid rgba(155,116,64,.28);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(21,24,20,.92),
+            rgba(8,10,9,.92)
+        );
+
+    color:
+        #a99a78;
+
+    font-family:
+        Georgia, serif;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1.05px;
+
+    cursor:
+        pointer;
+
+    transition:
+        .25s;
+}
+
+
+.classButton:hover {
+
+    color:
+        #efd29b;
+
+    border-color:
+        rgba(212,164,85,.62);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(35,33,24,.95),
+            rgba(12,14,11,.94)
+        );
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 6px 14px rgba(0,0,0,.24);
+}
+
+
+.classButton.active {
+
+    color:
+        #f1d69a;
+
+    border-color:
+        rgba(67,184,145,.85);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(38,94,75,.55),
+            rgba(16,39,32,.65)
+        );
+
+    box-shadow:
+        0 0 14px rgba(60,180,140,.20),
+        inset 0 0 10px rgba(60,180,140,.08);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================================
+   INDULÓ FADE
+========================================================= */
+
+.pageIntro {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        999;
+
+    background:
+        #000;
+
+    pointer-events:
+        none;
+
+    animation:
+        pageFade 1s forwards;
+}
+
+
+@keyframes pageFade {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1200px) {
+
+    .imageSide {
+        width: 54%;
+    }
+
+    .infoSide {
+
+        width: 46%;
+
+        padding-left:
+            34px;
+
+        padding-right:
+            28px;
+    }
+
+    .navigationArea { left: 50%; }
+
+    .classButton {
+
+        min-width:
+            92px;
+
+        padding:
+            9px 11px;
+
+        font-size:
+            9px;
+    }
+
+}
+
+
+/* Kisebb asztali kijelzők és fekvő táblagépek */
+@media (max-width: 1000px) {
+    .mainClassSelector { justify-content: flex-start; }
+    .infoSide { padding-left: 25px; padding-right: 22px; }
+    #className { font-size: clamp(27px, 3.3vw, 41px); letter-spacing: 1px; }
+    .infoGrid { gap: 6px 8px; }
+}
+
+/* Mobil / álló táblagép: a képet és az ismertetőt egymás alá helyezzük */
+@media (max-width: 820px) {
+    #page { flex-direction: column; }
+    .imageSide { width: 100%; height: 33vh; height: 33dvh; flex: 0 0 auto; }
+    #classImage { object-position: center 35%; }
+    .infoSide {
+        width: 100%;
+        height: 67vh; height: 67dvh;
+        flex: 1 1 auto;
+        padding: 24px 22px 150px;
+    }
+    .infoSide::after { display: none; }
+    .topBar { top: 16px; left: 18px; right: 18px; }
+    .chapter { display: none; }
+    #className { font-size: clamp(30px, 6vw, 48px); letter-spacing: 1.5px; }
+    .navigationArea { bottom: 8px; width: calc(100vw - 16px); }
+    .mainClassSelector { justify-content: flex-start; }
+    .classSelector { justify-content: flex-start; }
+}
+
+@media (max-width: 460px) {
+    .imageSide { height: 28vh; height: 28dvh; }
+    .infoSide { height: 72vh; height: 72dvh; padding: 17px 15px 148px; }
+    .infoGrid { grid-template-columns: 1fr 1fr; gap: 4px; }
+    .infoCard { padding-left: 30px; padding-right: 4px; min-height: 76px; }
+    .infoIcon { width: 22px; height: 22px; font-size: 10px; left: 2px; }
+    .infoText { font-size: 10.5px; }
+    .extraRow { grid-template-columns: 1fr; gap: 5px; }
+    #mainClass { min-width: 0; max-width: 100%; padding: 7px 15px; font-size: 12px; }
+    #className { font-size: clamp(20px, 6vw, 26px); letter-spacing: .3px; }
+    .chapter { display: none; }
+    .musicPanel span { display: none; }
+}
+
+@media (max-height: 670px) and (min-width: 821px) {
+    .infoSide { padding-top: 65px; padding-bottom: 125px; }
+    .mainClassButton { padding-top: 6px; padding-bottom: 6px; }
+    .classButton { padding-top: 7px; padding-bottom: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="pageIntro"></div>
+
+
+<div id="page">
+
+
+<!-- =========================================================
+     BAL OLDAL
+========================================================= -->
+
+<section class="imageSide">
+
+    <img
+        id="classImage"
+        src=""
+        alt=""
+    >
+
+</section>
+
+
+
+<!-- =========================================================
+     JOBB OLDAL
+========================================================= -->
+
+<section class="infoSide">
+
+<div
+    class="codex"
+    id="codex"
+>
+
+
+<div class="mainClassWrap">
+
+    <div class="mainClassLabel">
+        FŐKASZT
+    </div>
+
+    <br>
+
+    <div id="mainClass"></div>
+
+</div>
+
+
+
+<div class="classTitle">
+
+    <h1 id="className"></h1>
+
+    <p id="classQuote"></p>
+
+</div>
+
+
+<div class="ornament"></div>
+
+
+<p id="classIntro"></p>
+
+
+
+<div class="infoGrid">
+
+
+<div class="infoCard">
+
+    <div class="infoIcon">
+        ◈
+    </div>
+
+    <div class="infoLabel">
+        Szerepe
+    </div>
+
+    <div
+        class="infoText"
+        id="classRole"
+    ></div>
+
+</div>
+
+
+<div class="infoCard">
+
+    <div class="infoIcon">
+        ✦
+    </div>
+
+    <div class="infoLabel">
+        Erősségei
+    </div>
+
+    <div
+        class="infoText"
+        id="classStrength"
+    ></div>
+
+</div>
+
+
+<div class="infoCard">
+
+    <div class="infoIcon">
+        ⚔
+    </div>
+
+    <div class="infoLabel">
+        Felszerelés
+    </div>
+
+    <div
+        class="infoText"
+        id="classGear"
+    ></div>
+
+</div>
+
+
+<div class="infoCard">
+
+    <div class="infoIcon">
+        ♜
+    </div>
+
+    <div class="infoLabel">
+        Yneven
+    </div>
+
+    <div
+        class="infoText"
+        id="classWorld"
+    ></div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     EXTRA
+========================================================= -->
+
+<div class="extraBox">
+
+
+<button id="extraToggle" type="button" aria-expanded="false" aria-controls="extraContent">
+
+
+<span class="extraLeft">
+
+    <span class="extraPlus">
+        +
+    </span>
+
+    TOVÁBBI INFORMÁCIÓK
+
+</span>
+
+
+<span id="extraArrow">
+    ⌄
+</span>
+
+
+</button>
+
+
+
+<div id="extraContent">
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Jellemző képzettségek
+    </div>
+
+    <div
+        class="extraText"
+        id="classSkills"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Játékstílus
+    </div>
+
+    <div
+        class="extraText"
+        id="classStyle"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Rendek / kapcsolatok
+    </div>
+
+    <div
+        class="extraText"
+        id="classRelated"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Motivációk
+    </div>
+
+    <div
+        class="extraText"
+        id="classMotivation"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Harci profil
+    </div>
+
+    <div
+        class="extraText"
+        id="classCombat"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Védekezés / Fp
+    </div>
+
+    <div
+        class="extraText"
+        id="classVitality"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Fejlődés
+    </div>
+
+    <div
+        class="extraText"
+        id="classKp"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+
+    <div class="extraLabel">
+        Különleges képesség
+    </div>
+
+    <div
+        class="extraText"
+        id="classMagic"
+    ></div>
+
+</div>
+
+
+<div class="extraRow">
+    <div class="extraLabel">Elsődleges forrás</div>
+    <div class="extraText" id="classSource"></div>
+</div>
+
+<p class="ruleNote">A leírások tájékoztató jellegűek, a mottók saját hangulati szövegek. A kasztokat a klasszikus Első Törvénykönyv és a Titkos Fóliáns alapján különböztetjük meg. A pontos KÉ/TÉ/VÉ/CÉ, Ép/Fp, Kp és Mp értékekhez, illetve a részletes karakteralkotáshoz a megjelölt kiadvány táblázatai az irányadók.</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     FELSŐ SÁV
+========================================================= -->
+
+<div class="topBar">
+
+
+<button
+    class="backButton"
+    onclick="goBack()"
+>
+    ← FŐMENÜ
+</button>
+
+
+<div class="chapter">
+
+    II • KASZTOK
+
+</div>
+
+
+<div class="musicPanel">
+
+    <span>
+        ♫ KASZTOK
+    </span>
+
+    <button id="musicButton"
+    aria-label="Zene be- és kikapcsolása"
+    title="Zene be- és kikapcsolása">
+        ⏸
+    </button>
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     ALSÓ NAV
+========================================================= -->
+
+<div class="navigationArea">
+
+
+<div
+    class="mainClassSelector"
+    id="mainClassSelector"
+></div>
+
+
+<div
+    class="classSelector"
+    id="classSelector"
+></div>
+
+
+</div>
+
+
+
+<audio
+    id="classMusic"
+    loop
+    preload="auto"
+    src="audio/kasztok.mp3"
+></audio>
+
+
+
+<script>
+
+/* =========================================================
+   FŐKASZTOK
+========================================================= */
+
+const mainClasses = [
+
+    "HARCOS",
+    "SZERENCSEVADÁSZ",
+    "PAP",
+    "HARCMŰVÉSZ",
+    "VARÁZSHASZNÁLÓ"
+
+];
+
+
+
+/* =========================================================
+   KASZTOK
+========================================================= */
+
+const classes = [
+
+
+/* =========================================================
+   HARCOS
+========================================================= */
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "HARCOS",
+
+image:
+    "images/kasztok/harcos.png",
+
+quote:
+    "„A harc az élete, a fegyver pedig a mestersége.”",
+
+intro:
+    "A harcos a fegyveres küzdelem sokoldalú mestere. Tudását hadseregben, zsoldoscsapatban, egy mester mellett vagy kalandos életútján szerezhette; nem köti a lovagok eskürendje vagy a gladiátorok arénakiképzése. Képzettségeit és harcmodorát saját múltjához alakíthatja.",
+
+role:
+    "A csapat fegyveres támasza: védekezik, támad és helytáll a változó harci helyzetekben.",
+
+strength:
+    "Sokféle fegyver, rugalmas képzettségválasztás és megbízható harci fejlődés.",
+
+gear:
+    "Kard, bárd, lándzsa, íj, pajzs és a feladathoz illő vértezet; a felszerelésnek nincs egyetlen kötelező mintája.",
+
+world:
+    "Eren katonáitól az abasziszi zsoldosokon át a déli városállamok őrségéig Ynev minden táján találkozhatunk harcosokkal.",
+
+skills:
+    "Fegyverhasználat, páncélviselés, lovaglás vagy túlélés: a választott előtörténet szerint fejlődhet. Nem egyetlen harci iskola képviselője.",
+
+style:
+    "Kezdők számára is átlátható, mégis jól személyre szabható. A fegyverzet és a haditapasztalat alakítja a taktikáját.",
+
+related:
+    "Őrségek, seregek, zsoldostársaságok, nemesi házak, határvidéki bajtársi közösségek.",
+
+motivation:
+    "Szolgálat, pénz, dicsőség, hatalom, kalandozás vagy személyes cél.",
+
+combat:
+    "Jó általános harci alapok; a konkrét KÉ, TÉ, VÉ és CÉ a képességekkel, a fegyverrel és a fejlődéssel együtt értelmezendő.",
+
+vitality:
+    "A fegyveres szerepre alkalmas túlélőképesség, amelyet a karakter állóképessége, vértezete és szerzett tapasztalatai is befolyásolnak.",
+
+kp:
+    "Szabadabban fejleszthető, mint a szigorú iskolai vagy rendi képzéshez kötött kasztok.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Harcos főkaszt",
+
+magic:
+    "Nem rendelkezik saját kasztmágiával; mágikus adottságot csak külön forrásból vagy szabály szerint szerezhet."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "GLADIÁTOR",
+
+image:
+    "images/kasztok/gladiator.png",
+
+quote:
+    "„Az aréna nem kérdez. Csak eldönti, ki marad állva.”",
+
+intro:
+    "A gladiátor a nézők előtt vívott, szabályokkal keretezett vagy életre-halálra menő viadalok szakembere. Ismeri a különféle arénaküzdelmek szokásait, fegyvereit és fogásait; a közönség, a mester és az ellenfél figyelme egyaránt formálja a harcmodorát. Nem pusztán „erős harcos”, hanem tudatosan képzett párviadal-specialista.",
+
+role:
+    "Arénaharc, páros vagy egyéni viadal, közelharci nyomás alatt való helytállás.",
+
+strength:
+    "Párviadalra csiszolt technikák, különböző fegyverekhez való alkalmazkodás és állóképesség.",
+
+gear:
+    "Arénánként eltérő fegyverek, pajzsok és védőfelszerelések; nincs minden viadalra egységes, nehéz páncélos szerelés.",
+
+world:
+    "Abaszisz és Toron híres arénái mellett másutt is élnek saját viadalhagyományok, például Haonwellben és Gro-Ugonban.",
+
+skills:
+    "Birkózás, ökölharc, fegyverkezelés, pajzs és a választott viadalrendszer különleges fogásai.",
+
+style:
+    "Az ellenfél ritmusának kiismerése és a küzdelem uralása számít; nyílt párharcban mutatja meg igazán a tudását.",
+
+related:
+    "Gladiátoriskolák, arénák, viadalszervezők, patrónusok; a részletes hagyományokat a Titkos Fóliáns is bemutatja.",
+
+motivation:
+    "Szabadság, hírnév, pénz, túlélés vagy a győzelem.",
+
+combat:
+    "A különféle viadalrendszerekhez kötött, helyzetfüggő előnyök; a pontos bónuszokat a választott szabályforrás rögzíti.",
+
+vitality:
+    "A hosszú, megterhelő küzdelmekhez szükséges fegyelem és fájdalomtűrés emeli ki.",
+
+kp:
+    "A fegyveres és mozgásos képzettségeket elsősorban az arénában való helytállás szolgálatába állítja.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Harcos főkaszt",
+
+magic:
+    "Nem varázshasználó; különleges előnyei a harci kiképzéshez és a viadalhelyzetekhez kötődnek."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "FEJVADÁSZ",
+
+image:
+    "images/kasztok/fejvadasz.png",
+
+quote:
+    "„A legveszélyesebb penge az, amelyet nem látsz.”",
+
+intro:
+    "A fejvadász titkos feladatokra, megfigyelésre és gyors, célzott összecsapásokra képzett harcos. Kiképzése gyakran klánhoz vagy szigorú mesteri hagyományhoz kötődik. Feladata lehet felderítés, behatolás, kíséret, elfogás vagy gyilkosság is; nem minden fejvadász puszta bérgyilkos.",
+
+role:
+    "Lopakodó felderítés, rejtett behatolás, célzott támadás és veszélyes megbízások.",
+
+strength:
+    "Fegyveres jártasság, gyors helyzetfelismerés, álcázás és alvilági vagy katonai technikák.",
+
+gear:
+    "Rejthető és dobófegyverek, könnyű felszerelés, a küldetéshez szükséges eszközök.",
+
+world:
+    "Gorvik fejvadászklánjai különösen nevezetesek; Toron és más hatalmak is alkalmaznak hasonló kiképzésű specialistákat.",
+
+skills:
+    "Lopózás, rejtőzködés, álcázás, csapdák, hátbatámadás és többféle fegyver használata; az egyes klánok hangsúlyai eltérhetnek.",
+
+style:
+    "Az előkészület és a meglepetés fontosabb a becsületesnek nevezett párviadalnál. Az észrevétlen távozás gyakran a siker része.",
+
+related:
+    "Gorviki és más fejvadászklánok, hírszerző hálózatok, katonai különítmények.",
+
+motivation:
+    "Klánhűség, küldetés, pénz, bosszú vagy személyes kötelesség.",
+
+combat:
+    "Kezdeményezésre és célzott támadásra építő stílus; nem helyettesíti a lopakodás, előkészítés és terepismeret használatát.",
+
+vitality:
+    "Nem nehézpáncélos fal: túlélésében a mozgékonyság, a fedezék és a helyzet megválasztása is fontos.",
+
+kp:
+    "Sok, egymásra épülő speciális képzettséget igényel; különösen kötődik a klán vagy iskola kiképzéséhez.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Harcos főkaszt",
+
+magic:
+    "Alapvetően nem mágikus kaszt; egyes iskolák pszi- és más különleges módszerekkel egészítik ki a kiképzést."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "LOVAG",
+
+image:
+    "images/kasztok/lovag.png",
+
+quote:
+    "„A kardot bárki felemelheti. Az esküt már nem mindenki.”",
+
+intro:
+    "A lovag fegyveres neveltetése mellé társadalmi és erkölcsi kötelességeket is kap. Egy úr, egy rend vagy egy személyes becsületkódex szolgálata éppúgy meghatározhatja, mint a lovagi fegyverzet. A lovag és a paplovag nem azonos: utóbbi hatalmának vallási és mágikus alapjai is vannak.",
+
+role:
+    "Fegyveres védelem, lovas harc, hadvezetés és eskühöz kötött szolgálat.",
+
+strength:
+    "Képzett fegyverforgatás, páncélhasználat, lovaglás, etikett és vezetői ismeretek.",
+
+gear:
+    "Lovagi fegyverek, pajzs, vértezet és gyakran harci ló; a pontos felszerelést a rendi szokások és a vagyon szabja meg.",
+
+world:
+    "Eren és Erigow lovagi körei, Shadon nemesi hagyományai és más északi-déli fejedelmi udvarok.",
+
+skills:
+    "Lovaglás, fegyverhasználat, pajzshasználat, nehézvértviselet, etikett, heraldika és hadvezetés.",
+
+style:
+    "Fegyelmezett frontvonalbeli szerep; a becsület, az eskü és a kötelesség a döntésekre is hatással van.",
+
+related:
+    "Lovagrendek, hűbérurak, nemesi családok, fegyveres kíséretek.",
+
+motivation:
+    "Becsület, hűség, eskü, szolgálat vagy hit.",
+
+combat:
+    "Közelharcban és megfelelő felszereléssel, lóháton különösen hatásos; a fegyverhasználat rendi megkötésektől függhet.",
+
+vitality:
+    "A védőfegyverzet és a képzett védekezés éppoly fontos, mint a fizikai ellenállás.",
+
+kp:
+    "A fegyverforgatás mellett társadalmi és hadvezetői képzésre is szüksége van.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Harcos főkaszt",
+
+magic:
+    "Önmagában nincs papi mágiája. Aki istenétől litániákat kap, az rendszerint paplovag, nem egyszerű lovag."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "AMAZON",
+
+image:
+    "images/kasztok/amazon.png",
+
+quote:
+    "„A szabadságot nem kérik. Megvédik.”",
+
+intro:
+    "Az amazon Emreal harcosnőinek hagyományaiból kinőtt kaszt. Nem csupán női harcost jelent: közösségi neveltetés, sajátos társadalmi rend és fegyveres fegyelem áll mögötte. A kalandozó amazon az emrelin hagyományokat az otthonától távol is képviselheti.",
+
+role:
+    "Mozgékony fegyveres harc, felderítés és közössége védelme.",
+
+strength:
+    "Önállóság, fegyveres gyakorlottság, mozgékonyság és túlélési tudás.",
+
+gear:
+    "Hagyományos emrelin fegyverek és az úticélnak megfelelő könnyebb felszerelés.",
+
+world:
+    "Emreal, az amazonok országa; a szülőföldjükről útra kelő harcosnők más ynevi országokban is feltűnnek.",
+
+skills:
+    "Fegyverhasználat, vadászat, mozgás és a hazai közösségben elsajátított gyakorlati tudás.",
+
+style:
+    "A gyors helyzetváltoztatást és az összeszokott harci együttműködést részesíti előnyben.",
+
+related:
+    "Emreal harcosközösségei, nemzetségek és a kivándorolt vagy kalandozó amazonok.",
+
+motivation:
+    "Közössége védelme, szabadság, hagyományőrzés, kalandozás vagy személyes küldetés.",
+
+combat:
+    "A fegyveres és mozgásos iskolázottságra épít; szabályait a Titkos Fóliáns kasztleírása adja meg.",
+
+vitality:
+    "Az állóképesség, önfegyelem és mozgékonyság a jellemző védelmi erőforrásai.",
+
+kp:
+    "A kaszt a klasszikus ETK-n túli kiegészítőből származik, ezért a fejlődést annak adatai szerint kell kezelni.",
+
+source:
+    "Titkos Fóliáns (1999) – Harcosok, Barbárok, Gladiátorok kézikönyve; Amazon",
+
+magic:
+    "Az amazon nem önálló máguskaszt; jellemzői elsősorban a harci kiképzéshez kötődnek."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "BARBÁR",
+
+image:
+    "images/kasztok/barbar.png",
+
+quote:
+    "„A túléléshez nem kell korona.”",
+
+intro:
+    "A barbár a civilizált birodalmak szemében gyakran vadnak tartott, hagyományaikhoz ragaszkodó harcos népek képviselője. Kasztja nem jelent ostobaságot vagy erkölcsi alacsonyabbrendűséget. A természet, a törzsi kötelékek és a kíméletlen mindennapok formálják harcmodorát és világlátását.",
+
+role:
+    "Kemény közelharc, túlélés és helytállás a vadonban.",
+
+strength:
+    "Szívósság, ösztönös harci gyakorlat, a terephez és nélkülözéshez való alkalmazkodás.",
+
+gear:
+    "A népére jellemző fegyverek és tartós útifelszerelés; a felszerelés a szülőföldtől függ.",
+
+world:
+    "Ynev törzsi társadalmaiban és hegységeinek, pusztáinak elzártabb vidékein fordul elő.",
+
+skills:
+    "Fegyverhasználat, természetjárás, állatismeret és a hagyományos túlélési készségek.",
+
+style:
+    "Közvetlen, kitartó küzdelem; a vadon és a törzsi becsület szabályai gyakran meghatározzák a döntéseit.",
+
+related:
+    "Harcos nemzetségek, törzsfők, vándorló és letelepült barbár közösségek.",
+
+motivation:
+    "Törzsi kötelesség, túlélés, dicsőség, személyes próbatétel vagy vándorlás.",
+
+combat:
+    "A testközeli, erőt és kitartást igénylő küzdelmet részesíti előnyben; egyedi szabályait a Titkos Fóliáns tárgyalja.",
+
+vitality:
+    "Kiemelt hangsúly jut a fájdalom és a nélkülözés elviselésének.",
+
+kp:
+    "A kiegészítő kaszt fejlődési szabályait nem célszerű az ETK harcoséra átvezetni.",
+
+source:
+    "Titkos Fóliáns (1999) – Harcosok, Barbárok, Gladiátorok kézikönyve; Barbár",
+
+magic:
+    "Nem varázshasználó kaszt; a törzsi vallások szertartásai a sámánokhoz és papokhoz kapcsolódhatnak."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCOS",
+
+name:
+    "BAJVÍVÓ",
+
+image:
+    "images/kasztok/bajvivo.png",
+
+quote:
+    "„A párbajban egyetlen rossz mozdulat is elég.”",
+
+intro:
+    "A bajvívó az egyéni fegyveres párharc fegyelmezett specialistája. A shadoni párbajhagyományban a mozdulatok mellett a kihívás, az elfogadott fegyvernem, a tanúk és a becsület kérdése is számít. Nem ugyanaz, mint a gladiátor: számára a szabályozott párbaj nem feltétlenül szórakoztatás.",
+
+role:
+    "Pontos, gyors párbajtechnika és személyes összecsapás.",
+
+strength:
+    "Időzítés, fegyverismeret, taktikus védekezés és a párbaj szokásainak ismerete.",
+
+gear:
+    "A választott vívóiskolához illő egykezes pengék és mozgást engedő viselet.",
+
+world:
+    "Különösen jól kapcsolódik Shadon párbajkultúrájához, de a vívómesterek és bajvívók más ynevi udvarokban is megjelenhetnek.",
+
+skills:
+    "Vívótechnikák, fegyverhasználat, etikett, helyzetfelismerés és a párbajra vonatkozó hagyományok.",
+
+style:
+    "Az ellenfél hibájának kihasználására épít; a kifárasztás, az időzítés és a szabályok is taktikai eszközei.",
+
+related:
+    "Shadoni párbajkódex, vívóiskolák, nemesi udvarok, kihívások tanúi és segédei.",
+
+motivation:
+    "Szakmai hírnév, becsület, önbizonyítás, mesterségbeli tökéletesség.",
+
+combat:
+    "Párviadalban kidolgozott előnyei vannak; a pontos speciális szabályok a Titkos Fóliánshoz kötődnek.",
+
+vitality:
+    "Nem kizárólag a vastag vértben bízik: távolságtartás, pontos védekezés és gyors reagálás segíti.",
+
+kp:
+    "Fejlődése a fegyveres finomtechnikához és a párbaj feltételeihez igazodik.",
+
+source:
+    "Titkos Fóliáns (1999) – Bajvívó és Shadoni párbajkódex",
+
+magic:
+    "Nincs saját kasztmágiája; technikai fölényét fegyverforgató tudása adja."
+
+},
+
+
+
+/* =========================================================
+   SZERENCSEVADÁSZ
+========================================================= */
+
+{
+
+mainClass:
+    "SZERENCSEVADÁSZ",
+
+name:
+    "TOLVAJ",
+
+image:
+    "images/kasztok/tolvaj.png",
+
+quote:
+    "„Ahol mások falat látnak, ő lehetőséget.”",
+
+intro:
+    "A tolvaj az akadályok megkerülésének és a tiltott utak megtalálásának specialistája. Zárakat nyit, információt szerez, csapdát keres, rejtőzködik és megfigyel; nem szükségszerűen kegyetlen vagy rosszindulatú. A fejvadásszal szemben elsősorban a csel, nem a célpont megölése a mestersége.",
+
+role:
+    "Besurranás, zárnyitás, lopakodás, felderítés és alvilági kapcsolattartás.",
+
+strength:
+    "Sokféle százalékos és gyakorlati képzettség; különösen hasznos a harcon kívüli helyzetekben.",
+
+gear:
+    "Zárnyitó eszközök, kötelek, rejthető fegyverek és könnyű ruha.",
+
+world:
+    "Erion, Abaszisz és más nagyvárosok alvilágában, kereskedőútjain vagy kikötőiben is megélhet.",
+
+skills:
+    "Zárnyitás, zsebmetszés, mászás, lopózás, rejtőzködés, csapdafelfedezés és értékbecslés.",
+
+style:
+    "A veszélyt lehetőleg felkészüléssel és ügyességgel kerüli el, nem erőből oldja meg.",
+
+related:
+    "Tolvajcéhek, informátorok, orgazdák, városi alvilág és kereskedelmi kapcsolatok.",
+
+motivation:
+    "Pénz, szabadság, túlélés, rang vagy személyes ambíció.",
+
+combat:
+    "A gyors helyzetfelismerés és a könnyű felszerelés előnyös, de nyílt harcban nem a harcos helyettesítője.",
+
+vitality:
+    "A mozgékonyság, a rejtőzködés és a helyes pillanat megválasztása fontos védelmi eszköz.",
+
+kp:
+    "A tolvaj szakmája sok gyakorlati képzettségre épül, ezért fejlődésében a specializáció fontos.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Szerencsevadász főkaszt",
+
+magic:
+    "Nem rendelkezik önálló kasztmágiával; sikerei többnyire tudásból, kapcsolatokból és ügyességből fakadnak."
+
+},
+
+
+
+{
+
+mainClass:
+    "SZERENCSEVADÁSZ",
+
+name:
+    "BÁRD",
+
+image:
+    "images/kasztok/bard.png",
+
+quote:
+    "„A történetek ajtókat nyitnak, amelyeket a kulcs nem.”",
+
+intro:
+    "A bárd nem pusztán vándormuzsikus: költő, mesemondó, udvari ember és titkok őrzője is lehet. Műveltsége, társasági tehetsége és sajátos bárdmágiája egyaránt fontos. Dallal, hanggal és fénnyel is képes hatni környezetére; ezért a társasági és mágikus helyzetekben másféle eszközöket használ, mint a varázsló.",
+
+role:
+    "Tárgyalás, történetmondás, információszerzés, támogatás és bárdmágia.",
+
+strength:
+    "Dalmágia, hang- és fénymágia, előadói tehetség és széles körű világi műveltség.",
+
+gear:
+    "Hangszer, könnyű fegyverzet, jegyzetek és az előadásokhoz szükséges holmik.",
+
+world:
+    "Erigow bárdhagyományai, a Legendák tornya, valamint királyi udvarok, fogadók és vándortársulatok.",
+
+skills:
+    "Éneklés és zenélés, legendaismeret, etikett, nyelvtudás, társasági és gyakorlati fortélyok.",
+
+style:
+    "Előbb beszél, énekel, megfigyel vagy befolyásol; a harc gyakran csak az utolsó lehetőség.",
+
+related:
+    "Bárdkörök, udvari zenészek, történetmondók, mesterek és mecénások.",
+
+motivation:
+    "Hírnév, kíváncsiság, művészet, kaland vagy befolyás.",
+
+combat:
+    "A bárd fegyvert is forgathat, de ereje a változatos helyzetkezelésben és a mágikus támogatásban van.",
+
+vitality:
+    "Nem páncélos élharcos: a távolság, a társak és az előkészület segíti.",
+
+kp:
+    "Előadói, kulturális és mágikus jártasságait egymás mellett fejleszti.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Szerencsevadász főkaszt és bárdmágia",
+
+magic:
+    "Az ETK bárdmágiája dal-, hang- és fénymágiát, illetve más sajátos varázslatokat különböztet meg."
+
+},
+
+
+
+/* =========================================================
+   PAP
+========================================================= */
+
+{
+
+mainClass:
+    "PAP",
+
+name:
+    "PAP",
+
+image:
+    "images/kasztok/pap.png",
+
+quote:
+    "„A hit nem fegyver. De néha erősebb annál.”",
+
+intro:
+    "A pap az isteni hatalom szolgálója: hitét, tanításait és mindennapi döntéseit választott istensége határozza meg. A papi mágia nem minden vallásnál egyforma: a litániák, rituálék és elérhető szférák az adott isten természetéhez és egyházához igazodnak.",
+
+role:
+    "Isteni mágia, szertartás, közösségi vezetés és az istenének megfelelő segítség vagy ítélet.",
+
+strength:
+    "A Kis és Nagy Arkánum istenének engedélyezett részéből meríthet; vallási tudás és rituális tekintély.",
+
+gear:
+    "Szent szimbólum és rituális eszközök; a fegyverek és vértek használata az isten előírásaitól függ.",
+
+world:
+    "Pyarron és Shadon templomai éppúgy otthont adnak papoknak, mint Arel, Ranagol vagy más ynevi istenségek kultuszai.",
+
+skills:
+    "Vallásismeret, írás-olvasás, történeti és szertartási ismeretek; a konkrét egyházi képzés további tudást adhat.",
+
+style:
+    "Nem minden pap gyógyító: némelyik hit védelmező, ítélkező, harcias vagy éppen ártó erőkhöz kötődik.",
+
+related:
+    "Templomok, papságok, rendek, hívőközösségek és egyházi hierarchiák.",
+
+motivation:
+    "Hit, szolgálat, istene érdekeinek képviselete és küldetés.",
+
+combat:
+    "A fegyveres szerep istenenként nagyon különböző; a varázslati szférákból érkező segítség meghatározó.",
+
+vitality:
+    "Nem minden pap azonosan ellenálló: felszerelése és mágikus lehetőségei a hitbéli kerethez kötődnek.",
+
+kp:
+    "Vallási és tanult képzettségeit az egyházi hagyomány és a karakter céljai alakítják.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Pap főkaszt és papmágia",
+
+magic:
+    "Papi mágia: Kis és Nagy Arkánum, az istenség által engedélyezett szférákkal és egyedi varázslatokkal."
+
+},
+
+
+
+{
+
+mainClass:
+    "PAP",
+
+name:
+    "PAPLOVAG",
+
+image:
+    "images/kasztok/paplovag.png",
+
+quote:
+    "„A hitet nemcsak hirdetni lehet. Meg is lehet védeni.”",
+
+intro:
+    "A paplovag az istenség szolgálatára felesküdött fegyveres rendtag. A hagyományos lovaggal ellentétben papi mágikus képességgel is rendelkezik, ám a pap szélesebb vallási varázslatkészletét nem kapja meg. Erkölcsi szabályai, szent szimbóluma és feladatai a választott istentől függenek.",
+
+role:
+    "A vallás fegyveres védelme, lovagrendi szolgálat és Kis Arkánumhoz kötődő segítség.",
+
+strength:
+    "Lovagi fegyverforgatás, rendi fegyelem és isten által engedélyezett papi litániák.",
+
+gear:
+    "Vért, fegyver, szent szimbólum és rendi jelvények; használatukat az adott egyház szabályozhatja.",
+
+world:
+    "Darton, Uwel, Domvik, Ranagol és más istenek paplovagjai különböző hagyományokat követnek.",
+
+skills:
+    "Fegyverhasználat, lovaglás, vallásismeret, etikett, heraldika és rendi vagy hadvezetői tudás.",
+
+style:
+    "A csatában is a hitét képviseli; nem választhat szabadon minden papi szférából.",
+
+related:
+    "Darton-lovagok, Uwel-lovagok, Domvik-lovagrendek és más istenek fegyveres közösségei.",
+
+motivation:
+    "Hit, eskü, becsület, egyház és védelem.",
+
+combat:
+    "Fegyveres harcra képzett karakter, aki hitbéli támogatást is igénybe vehet.",
+
+vitality:
+    "Védőfelszerelése és rendi kiképzése támogatja a túlélést; egyéni értékeit a karakteralkotás adja.",
+
+kp:
+    "Fegyveres, egyházi és lovagi tudását egyaránt fejlesztenie kell.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Pap főkaszt és papmágia",
+
+magic:
+    "A paplovag az adott isten engedélyezett Kis Arkánumából merít, nem a papi Nagy Arkánum teljes köréből."
+
+},
+
+
+
+{
+
+mainClass:
+    "PAP",
+
+name:
+    "SZERZETES",
+
+image:
+    "images/kasztok/szerzetes.png",
+
+quote:
+    "„A test fegyelme a lélek csendjével kezdődik.”",
+
+intro:
+    "A szerzetes kolostori élethez, tanításhoz és szolgálathoz kötődő karakter. A Titkos Fóliáns benignus rendi és pyarronita szerzeteseket is ismertet: hagyományaik nem azonosak, ezért a kasztot nem szabad egyszerűen a Slan harcművészekkel összemosni. Szertartás, önfegyelem és a rend iránti elkötelezettség kapcsolja össze képviselőit.",
+
+role:
+    "Vallási vagy kolostori szolgálat, tanulás, segítségnyújtás és rendi kötelességek.",
+
+strength:
+    "Fegyelem, vallási műveltség és a választott rend sajátos ismeretei vagy képességei.",
+
+gear:
+    "Egyszerű vagy rendi viselet, szertartási eszközök; egyes rendeknek különleges harci eszközeik is lehetnek.",
+
+world:
+    "Pyarronita vallási közösségek és más, saját hagyományokat őrző szerzetesrendek.",
+
+skills:
+    "Rendtől függő vallási, gyógyító, történeti vagy fegyelmezett testi képzés; nincs minden szerzetesre azonos képzettséglista.",
+
+style:
+    "A hit, a fogadalom és a rend feladatai irányítják, nem a kalandozói hírnév önmagában.",
+
+related:
+    "Benignus rendi és pyarronita szerzetesek, kolostorok, mesterek és tanítványok.",
+
+motivation:
+    "Hit, önfegyelem, rendi kötelesség és belső tökéletesedés.",
+
+combat:
+    "A rendhez illő képzésre és esetleges sajátos képességekre támaszkodhat; nem minden szerzetes Slan-közelharcos.",
+
+vitality:
+    "A fegyelem, a szolgálat és az életmód jellemzi; a számszerű fejlődési táblák rendfüggők.",
+
+kp:
+    "A különböző szerzetesváltozatokat a Titkos Fóliáns önállóan tárgyalja.",
+
+source:
+    "Titkos Fóliáns (1999) – Második Törvénykönyv; Benignus rendi / pyarronita szerzetes",
+
+magic:
+    "A szerzetesi mágia és egyéb kiváltságok rendenként különbözhetnek; nem egységes papi vagy Slan varázslatkészlet."
+
+},
+
+
+
+{
+
+mainClass:
+    "PAP",
+
+name:
+    "NOMÁD SÁMÁN",
+
+image:
+    "images/kasztok/saman.png",
+
+quote:
+    "„A szellemek szava halk. De aki érti, annak parancs.”",
+
+intro:
+    "A nomád sámán a törzsi közösség és a szellemvilág közötti közvetítő. Szertartásai, hagyományos tudása és szellemvarázsa eltér a pyarroni templomi mágiától. Beavatottsága közösségi feladat: gyógyító, jós, tanácsadó vagy a szellemekkel kapcsolatot kereső vezető is lehet.",
+
+role:
+    "Szertartások, szellemvarázs és törzsi közösségének spirituális vezetése.",
+
+strength:
+    "Ősi rítusok, hagyományismeret, természetközeli tapasztalat és szellemi kapcsolatok.",
+
+gear:
+    "Sámándob, jelképek, áldozati vagy szertartási tárgyak az adott nép hagyománya szerint.",
+
+world:
+    "Ynev nomád és törzsi közösségeiben élő, hagyományokhoz kötött vallási specialisták.",
+
+skills:
+    "Természetismeret, szertartási és törzsi hagyományok; a pontos képzettségeket a Titkos Fóliáns tartalmazza.",
+
+style:
+    "Szellemi előkészülettel és a törzs támogatásával dolgozik; nem a varázsló mozaikmágiáját alkalmazza.",
+
+related:
+    "Törzsek, beavató mesterek, szellemtisztelő közösségek és szóbeli hagyományok.",
+
+motivation:
+    "A közösség segítése, szellemi kötelesség és a hagyomány továbbadása.",
+
+combat:
+    "Nem elsődlegesen fegyveres kaszt; erejét inkább a szellemvilággal való kapcsolat és a szertartások adják.",
+
+vitality:
+    "Életmódja a közösség és a természet kihívásaihoz kapcsolódik.",
+
+kp:
+    "A Titkos Fóliáns nomád sámánja külön kasztszabályokat használ.",
+
+source:
+    "Titkos Fóliáns (1999) – Második Törvénykönyv; Nomád sámán",
+
+magic:
+    "Sámánmágia és szellemekkel kapcsolatos rítusok; eltér a papi és a varázslói rendszer működésétől."
+
+},
+
+
+
+/* =========================================================
+   HARCMŰVÉSZ
+========================================================= */
+
+{
+
+mainClass:
+    "HARCMŰVÉSZ",
+
+name:
+    "HARCMŰVÉSZ",
+
+image:
+    "images/kasztok/harcmuvesz.png",
+
+quote:
+    "„A harc nem eszköz. Út.”",
+
+intro:
+    "A harcművész a Slan hagyomány követője, amelyben a test és a lélek fegyelme összetartozik. A pusztakezes technikákat különleges testi képzéssel és a Pszi Slan útjával erősíti. Nem ugyanaz, mint a kardművész: nála a test elsődleges fegyver.",
+
+role:
+    "Pusztakezes harc, kitérés, mozgás, koncentráció és Slan pszi.",
+
+strength:
+    "Chi-harc, fegyelmezett önuralom és különleges mozgásos vagy pszi-diszciplínák.",
+
+gear:
+    "Elsősorban a saját teste; mozgását nem korlátozó ruha és szükség szerint egyszerű fegyverek.",
+
+world:
+    "Niare hagyományaihoz kötődő Slan-iskolák; Tiadlan ismert központja a harcművészeti tanításnak.",
+
+skills:
+    "Puszta kézre épülő harcmodor, fegyelmezett mozgás és a Pszi Slan útja.",
+
+style:
+    "A megfelelő pillanat, a mozdulat tisztasága és a szellemi összpontosítás fontosabb a nehézpáncélnál.",
+
+related:
+    "Slan mesterek, tiadlani iskolák és magányos tanítók.",
+
+motivation:
+    "Tökéletesedés, Beavatottság, mesteri tudás vagy a győzelem szeretete.",
+
+combat:
+    "Harci ereje a pusztakezes technikák és a pszi együttes alkalmazásával bontakozik ki.",
+
+vitality:
+    "Nem a vértezett ellenállás a fő védelme: kitérés, fegyelem és összpontosítás segíti.",
+
+kp:
+    "A különleges képességek a Slan képzés fokozatos elsajátításához kötődnek.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Harcművész főkaszt és pszi",
+
+magic:
+    "A Pszi Slan útjának diszciplínáit használja; a Chi-harc nem azonos a varázslói mozaikmágiával."
+
+},
+
+
+
+{
+
+mainClass:
+    "HARCMŰVÉSZ",
+
+name:
+    "KARDMŰVÉSZ",
+
+image:
+    "images/kasztok/kardmuvesz.png",
+
+quote:
+    "„A penge nem különálló tárgy. A mozdulat folytatása.”",
+
+intro:
+    "A kardművész a Slan út egyik legkülönösebb fegyverforgatója. Tanításának központjában a Slan-kard és a Slan-tőr, a tiszta mozdulat és a tudatos összpontosítás áll. Küzdelme a harcművészével rokon, de nem pusztakezes harcot, hanem szigorúan kialakított pengés technikát tökéletesít.",
+
+role:
+    "Slan-karddal vívott precíz fegyveres harc, koncentráció és pszi-diszciplínák.",
+
+strength:
+    "Kifinomult időzítés, gyors pengés technika és a Slan módszereinek használata.",
+
+gear:
+    "Slan-kard, Slan-tőr és a mozgást nem akadályozó viselet.",
+
+world:
+    "Tiadlan kardművészeti hagyományai és mestereinek iskolái; másutt ritka, de ismert alakok.",
+
+skills:
+    "Slan-kardhasználat, fegyverforgatás, testi fegyelem, harci mozgás és Slan pszi.",
+
+style:
+    "Nem a puszta erővel, hanem az ellenfél ritmusának pontos megtörésével győz.",
+
+related:
+    "Tiadlani Slan iskolák, kardmesterek és beavató tanítványi láncok.",
+
+motivation:
+    "Tökéletesedés, becsület, mesteri út és önuralom.",
+
+combat:
+    "A fegyveres Slan-technika és a különleges pszi összhangja adja harci előnyét.",
+
+vitality:
+    "A könnyű mozgás, kitérés és fegyelmezett védekezés az elsődleges erőforrása.",
+
+kp:
+    "Tudása nehezen sajátítható el, és hosszú mester–tanítvány képzéshez kötődik.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Harcművész főkaszt és pszi",
+
+magic:
+    "A Pszi Slan útjának használója; képességei nem helyettesítik a varázslói mágiarendszert."
+
+},
+
+
+
+/* =========================================================
+   VARÁZSHASZNÁLÓ
+========================================================= */
+
+{
+
+mainClass:
+    "VARÁZSHASZNÁLÓ",
+
+name:
+    "BOSZORKÁNY",
+
+image:
+    "images/kasztok/boszorkany.png",
+
+quote:
+    "„Nem minden hatalom látható a szem számára.”",
+
+intro:
+    "A boszorkány az alkalmazói mágia különleges, gyakran rejtőzködő művelője. Az érzelmek, gondolatok és emberi kapcsolatok befolyásolásában jártas; bájitalok, szimpatikus mágia és más sajátos eljárások egészítik ki tudását. A boszorkánynak nem kell feltétlenül gonosznak lennie.",
+
+role:
+    "Befolyásolás, asztrál- és mentálmágia, bájolás, rituális és társasági praktikák.",
+
+strength:
+    "Érzelemre és tudatra ható varázslatok, bájitalok, átkok és szimpatikus mágia.",
+
+gear:
+    "Varázslati kellékek, bájitalok, személyes tárgyak és könnyű felszerelés.",
+
+world:
+    "Ynev több térségében találhatóak boszorkányhagyományok; Alidax boszorkányuralma különösen nevezetes.",
+
+skills:
+    "Herbalizmus, bájitalok, gyógyító vagy méregismeretek, írás-olvasás és a mágikus beavatáshoz illő tanulmányok.",
+
+style:
+    "Közvetett befolyásolás és gondos előkészítés; a szociális helyzetekben különösen veszélyes lehet.",
+
+related:
+    "Boszorkányközösségek, mesterek, tanítványok, Alidax és más helyi hagyományok.",
+
+motivation:
+    "Hatalom, befolyás, rendi célok és személyes ambíció.",
+
+combat:
+    "Nem fegyveres élharcos; hatásait varázslatokkal, előkészítéssel és befolyásolással éri el.",
+
+vitality:
+    "A kiszolgáltatott közvetlen harcot inkább elkerüli, védekezését mágiával is támogatja.",
+
+kp:
+    "Mágikus és gyakorlati képzettségeit az alkalmazói módszerekhez igazítja.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Varázshasználó főkaszt és boszorkánymágia",
+
+magic:
+    "Boszorkánymágia: asztrál- és mentálmágia, szexuálmágia, bájitalok, átkok és szimpatikus módszerek."
+
+},
+
+
+
+{
+
+mainClass:
+    "VARÁZSHASZNÁLÓ",
+
+name:
+    "BOSZORKÁNYMESTER",
+
+image:
+    "images/kasztok/boszorkanymester.png",
+
+quote:
+    "„A tudás akkor ér valamit, ha hatalmat ad.”",
+
+intro:
+    "A boszorkánymester az alkalmazói mágia ártó és pusztító ágainak specialistája. Átokkal, rontással, méreg- és betegségmágiával, valamint nekromantikus eljárásokkal is élhet. Nem egyszerű mágikus fejvadász: erejét a gondosan megválasztott varázslatok és az ellenfél gyenge pontjainak ismerete adja.",
+
+role:
+    "Ártó mágia, rontások, mérgek, betegségek és nekromantikus hatások.",
+
+strength:
+    "Átokmágia, méregmágia, betegségmágia, nekromancia és más alkalmazói varázslatok.",
+
+gear:
+    "Mágikus kellékek, ritkább összetevők, jegyzetek, mérgek és védekezéshez szükséges eszközök.",
+
+world:
+    "Ynev titkolt vagy megtűrt mágikus köreiben, mestereknél, egyes toroni és más sötétebb hagyományokban is előfordul.",
+
+skills:
+    "Rontásokhoz, mérgekhez és mágikus kutatáshoz kapcsolódó gyakorlat; rejtőzködési vagy alvilági képzettségek is segíthetik.",
+
+style:
+    "Előkészület, megtévesztés és időzítés. A rontás következménye néha csak jóval a varázslat után mutatkozik meg.",
+
+related:
+    "Titkos mesterek, mágikus tanítványi körök és a törvényes vagy tiltott boszorkánymesteri hagyományok.",
+
+motivation:
+    "Hatalom, bosszú, tudás, uralom vagy személyes ambíció.",
+
+combat:
+    "Fegyverrel is boldogulhat, de harcértékét nem szabad összetéveszteni a fejvadászéval; fő ereje varázslataiban rejlik.",
+
+vitality:
+    "Közvetlen csatában sérülékenyebb lehet, ezért védelmet, távolságot és előkészített hatásokat keres.",
+
+kp:
+    "A mágikus és gyakorlati ismeretek ötvözése fontosabb az egyetlen fegyverre való szakosodásnál.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Varázshasználó főkaszt és boszorkánymesteri mágia",
+
+magic:
+    "ETK boszorkánymesteri mágia: elemi és anyagmágia, rontás, átkok, méreg-, betegség- és nekromancia."
+
+},
+
+
+
+{
+
+mainClass:
+    "VARÁZSHASZNÁLÓ",
+
+name:
+    "TŰZVARÁZSLÓ",
+
+image:
+    "images/kasztok/tuzvarazslo.png",
+
+quote:
+    "„A tűz nem vitatkozik.”",
+
+intro:
+    "A tűzvarázsló a tűz eleméhez kötődő, különleges alkalmazói mágus. Tudása nem a varázslók minden mágiaágát fogja át, hanem a láng megidézését, formálását és a tűzzel szembeni védekezést tökéletesíti. Az ordani hagyomány Sogron tiszteletéhez és több belső rendhez kapcsolja mesterségét.",
+
+role:
+    "Tűzmágia támadásra, védelemre és különleges tűzalakzatok létrehozására.",
+
+strength:
+    "Alapvető és magasiskolájú tűzmágia, lángformázás, tűz elleni védekezés.",
+
+gear:
+    "Rendi hagyomány szerint viselt fegyverek, különösen kard, valamint mágikus és utazóeszközök.",
+
+world:
+    "Ordan a legismertebb központja, Sogron kultuszával; a Titkos Fóliáns több tűzvarázslói rendet és utat is leír.",
+
+skills:
+    "Fegyverforgatás, írás-olvasás, mágikus eljárások és az ordani tanításokhoz szükséges ismeretek.",
+
+style:
+    "Gyorsan képes uralni a harcteret, ám a tűz alkalmazásának körülményeit és következményeit mérlegelnie kell.",
+
+related:
+    "Ordani Tűzvarázsló Rend; Tűz Táplálói, Tűz Hordozói és Tűz Harcosai; Sogron tisztelete.",
+
+motivation:
+    "Rendi szolgálat, mágikus tudás, hatalom és a tűz művészetének tökéletesítése.",
+
+combat:
+    "A mágikus támadás és védekezés elsődleges; egyes irányzatokban a kardvívás is nagyobb hangsúlyt kap.",
+
+vitality:
+    "A túlélést főként a védekező tűzvarázslatok és a megfelelő harcmodor segítik.",
+
+kp:
+    "Az alapkasztot az ETK mutatja be, míg az ordani rendek és utak részleteit a Titkos Fóliáns egészíti ki.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Varázshasználó főkaszt és tűzmágia; Titkos Fóliáns: Ordan rendjei",
+
+magic:
+    "ETK tűzmágia: közönséges tüzek befolyásolása, védőmágia, iskolaformák és a tűzmágia magasiskolája."
+
+},
+
+
+
+{
+
+mainClass:
+    "VARÁZSHASZNÁLÓ",
+
+name:
+    "VARÁZSLÓ",
+
+image:
+    "images/kasztok/varazslo.png",
+
+quote:
+    "„Aki érti a törvényt, annak a lehetetlen csak bonyolult.”",
+
+intro:
+    "A varázsló a Magas Mágia elméletét és törvényeit tanulja, nem csupán kész varázslatokat ismétel. A mozaikmágia segítségével hatásokból, formázásokból és jelekből tudatosan alkot mágikus megoldásokat. Széles lehetőségei komoly felkészülést, összpontosítást és tudományos műveltséget igényelnek.",
+
+role:
+    "Mágikus kutatás, változatos varázslatok, védelem, felderítés és kreatív problémamegoldás.",
+
+strength:
+    "Mozaikmágia, Elemi Mágia, Jelmágia, Mentál- és Asztrálmágia, valamint más Magas Mágia-ágak.",
+
+gear:
+    "Varázslóbot vagy más mágikus eszköz a megfelelő hagyomány szerint, feljegyzések és tudományos felszerelés.",
+
+world:
+    "Doran és Pyarron híres varázslóiskolái eltérő szokásokat és a tiltott ismeretekhez való viszonyt képviselnek.",
+
+skills:
+    "Mágiaelmélet, írás-olvasás, nyelvek, tudományos ismeretek, pszi és a képzéshez kötődő mágikus gyakorlat.",
+
+style:
+    "Tervezésre és megfigyelésre épülő, sokoldalú; a tapasztalatlan varázsló különösen óvatos a közvetlen közelharcban.",
+
+related:
+    "Doran, a pyarroni varázslóiskola, mágikus kollégiumok, könyvtárak és kutatóközösségek.",
+
+motivation:
+    "Tudás, kutatás, a mágia megértése és személyes vagy iskolai célok.",
+
+combat:
+    "A fizikai harcban általában kevésbé jártas, viszont előkészített és jól összeállított mágiával sokféle helyzetet uralhat.",
+
+vitality:
+    "Mágikus védelemre, taktikus távolságtartásra és társaira támaszkodik.",
+
+kp:
+    "Tudományos és mágikus tanulmányai folyamatos fejlődést kívánnak.",
+
+source:
+    "Első Törvénykönyv (klasszikus ETK) – Varázshasználó főkaszt és Magas Mágia",
+
+magic:
+    "Magas Mágia és mozaikmágia: az ETK külön tárgyalja az elemi, anyagi, mentál-, asztrál-, jel-, idő-, tér- és egyéb mágiaágakat."
+
+}
+
+];
+
+
+
+/* =========================================================
+   ELEMEK
+========================================================= */
+
+const el =
+    id =>
+        document.getElementById(id);
+
+
+const classImage =
+    el("classImage");
+
+const codex =
+    el("codex");
+
+const mainClass =
+    el("mainClass");
+
+const className =
+    el("className");
+
+const classQuote =
+    el("classQuote");
+
+const classIntro =
+    el("classIntro");
+
+const classRole =
+    el("classRole");
+
+const classStrength =
+    el("classStrength");
+
+const classGear =
+    el("classGear");
+
+const classWorld =
+    el("classWorld");
+
+const classSkills =
+    el("classSkills");
+
+const classStyle =
+    el("classStyle");
+
+const classRelated =
+    el("classRelated");
+
+const classMotivation =
+    el("classMotivation");
+
+const classCombat =
+    el("classCombat");
+
+const classVitality =
+    el("classVitality");
+
+const classKp =
+    el("classKp");
+
+const classMagic =
+    el("classMagic");
+
+const classSource =
+    el("classSource");
+
+const mainClassSelector =
+    el("mainClassSelector");
+
+const classSelector =
+    el("classSelector");
+
+const extraToggle =
+    el("extraToggle");
+
+const extraContent =
+    el("extraContent");
+
+const extraArrow =
+    el("extraArrow");
+
+const music =
+    el("classMusic");
+
+const musicButton =
+    el("musicButton");
+
+
+
+let activeMainClass =
+    "HARCOS";
+let classSwitchTimer = null;
+
+
+
+/* =========================================================
+   LENYÍLÓ
+========================================================= */
+
+extraToggle.addEventListener(
+    "click",
+    () => {
+
+        extraContent
+            .classList
+            .toggle(
+                "open"
+            );
+
+        extraArrow
+            .classList
+            .toggle(
+                "open"
+            );
+        extraToggle.setAttribute("aria-expanded", extraContent.classList.contains("open") ? "true" : "false");
+
+    }
+);
+
+
+
+/* =========================================================
+   FŐKASZT GOMBOK
+========================================================= */
+
+mainClasses.forEach(
+    group => {
+
+
+        const button =
+            document.createElement(
+                "button"
+            );
+
+
+        button.className =
+            "mainClassButton";
+
+
+        button.textContent =
+            group;
+
+
+        button.addEventListener(
+            "click",
+            () => {
+
+
+                activeMainClass =
+                    group;
+
+
+                renderMainClassButtons();
+
+
+                renderClassButtons();
+
+
+                const firstClass =
+                    classes.findIndex(
+                        item =>
+                            item.mainClass ===
+                            group
+                    );
+
+
+                showClass(
+                    firstClass
+                );
+
+
+            }
+        );
+
+
+        mainClassSelector
+            .appendChild(
+                button
+            );
+
+
+    }
+);
+
+
+
+/* =========================================================
+   FŐKASZT AKTÍV
+========================================================= */
+
+function renderMainClassButtons() {
+
+
+    mainClassSelector
+        .querySelectorAll(
+            ".mainClassButton"
+        )
+        .forEach(
+            button => {
+
+
+                button.classList.toggle(
+                    "active",
+                    button.textContent ===
+                    activeMainClass
+                );
+
+
+            }
+        );
+
+}
+
+
+
+/* =========================================================
+   KASZTGOMBOK
+========================================================= */
+
+function renderClassButtons() {
+
+
+    classSelector.innerHTML =
+        "";
+
+
+    classes.forEach(
+        (item,index) => {
+
+
+            if (
+                item.mainClass !==
+                activeMainClass
+            ) {
+
+                return;
+
+            }
+
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "classButton";
+
+
+            button.textContent =
+                item.name;
+
+
+            button.dataset.index =
+                index;
+
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    showClass(
+                        index
+                    );
+
+                }
+            );
+
+
+            classSelector.appendChild(
+                button
+            );
+
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   KASZT MEGJELENÍTÉS
+========================================================= */
+
+function showClass(index) {
+
+    const data = classes[index];
+    if (!data) return;
+    clearTimeout(classSwitchTimer);
+
+
+    activeMainClass =
+        data.mainClass;
+
+
+    renderMainClassButtons();
+
+
+    const visible =
+        Array.from(
+            classSelector.children
+        )
+        .map(
+            button =>
+                Number(
+                    button.dataset.index
+                )
+        );
+
+
+    if (
+        !visible.includes(index)
+    ) {
+
+        renderClassButtons();
+
+    }
+
+
+    classImage.classList.add(
+        "switching"
+    );
+
+
+    codex.classList.add(
+        "switching"
+    );
+
+
+    classSwitchTimer = setTimeout(
+        () => {
+
+            document.querySelector(".infoSide").scrollTop = 0;
+            extraContent.classList.remove("open");
+            extraArrow.classList.remove("open");
+            extraToggle.setAttribute("aria-expanded", "false");
+            classImage.src =
+                data.image;
+
+
+            classImage.alt =
+                data.name;
+
+
+            mainClass.textContent =
+                data.mainClass;
+
+
+            className.textContent =
+                data.name;
+
+
+            classQuote.textContent =
+                data.quote;
+
+
+            classIntro.textContent =
+                data.intro;
+
+
+            classRole.textContent =
+                data.role;
+
+
+            classStrength.textContent =
+                data.strength;
+
+
+            classGear.textContent =
+                data.gear;
+
+
+            classWorld.textContent =
+                data.world;
+
+
+            classSkills.textContent =
+                data.skills;
+
+
+            classStyle.textContent =
+                data.style;
+
+
+            classRelated.textContent =
+                data.related;
+
+
+            classMotivation.textContent =
+                data.motivation;
+
+
+            classCombat.textContent = data.combat || "";
+            classVitality.textContent = data.vitality || "";
+            classKp.textContent = data.kp || "";
+
+            for (const field of [classCombat, classVitality, classKp]) {
+                field.closest(".extraRow").hidden = !field.textContent.trim();
+            }
+
+
+            classMagic.textContent =
+                data.magic;
+
+            classSource.textContent =
+                data.source || "A felhasznált kiadvány nincs megjelölve.";
+
+
+
+            classSelector
+                .querySelectorAll(
+                    ".classButton"
+                )
+                .forEach(
+                    button => {
+
+
+                        button.classList.toggle(
+                            "active",
+                            Number(
+                                button.dataset.index
+                            ) ===
+                            index
+                        );
+
+
+                    }
+                );
+
+
+            classImage.classList.remove(
+                "switching"
+            );
+
+
+            codex.classList.remove(
+                "switching"
+            );
+
+
+        },
+        340
+    );
+
+}
+
+
+
+/* =========================================================
+   VISSZA
+========================================================= */
+
+function goBack() {
+
+
+    el("page").style.opacity =
+        "0";
+
+
+    const fade =
+        setInterval(
+            () => {
+
+
+                if (
+                    music.volume >
+                    .04
+                ) {
+
+
+                    music.volume -=
+                        .04;
+
+
+                }
+
+                else {
+
+
+                    music.volume =
+                        0;
+
+
+                    music.pause();
+
+
+                    clearInterval(
+                        fade
+                    );
+
+
+                }
+
+
+            },
+            40
+        );
+
+
+    setTimeout(
+        () => {
+
+
+            window.location.href =
+                "index.html";
+
+
+        },
+        700
+    );
+
+}
+
+
+
+/* =========================================================
+   ZENE
+========================================================= */
+
+music.volume =
+    .30;
+
+
+music.play()
+
+    .then(
+        () => {
+
+
+            musicButton.textContent =
+                "⏸";
+
+
+        }
+    )
+
+    .catch(
+        () => {
+
+
+            musicButton.textContent =
+                "▶";
+
+
+        }
+    );
+
+
+
+musicButton.addEventListener(
+    "click",
+    () => {
+
+
+        if (
+            music.paused
+        ) {
+
+
+            music.play();
+
+
+            musicButton.textContent =
+                "⏸";
+
+
+        }
+
+        else {
+
+
+            music.pause();
+
+
+            musicButton.textContent =
+                "▶";
+
+
+        }
+
+
+    }
+);
+
+
+
+/* =========================================================
+   INDÍTÁS
+========================================================= */
+
+renderMainClassButtons();
+
+
+renderClassButtons();
+
+
+const startIndex =
+    classes.findIndex(
+        item =>
+            item.name ===
+            "FEJVADÁSZ"
+    );
+
+
+showClass(
+    startIndex
+);
+
+
+</script>
+
+
+</body>
+
+</html>

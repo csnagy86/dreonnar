@@ -1,0 +1,3062 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.A.G.U.S. – Ynev világa</title>
+
+<style>
+/* ======================================
+   ALAPOK
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050807;
+    color: #d8c39b;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 1px solid #d7b675;
+    outline-offset: 3px;
+}
+
+#page {
+    position: fixed;
+    inset: 0;
+    background: #050807;
+    transition: opacity .7s;
+}
+
+#page::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    z-index: 500;
+    pointer-events: none;
+    border: 1px solid rgba(178,137,72,.52);
+    box-shadow: inset 0 0 30px rgba(0,0,0,.55);
+}
+
+#page::after {
+    content: "✦";
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #3f9c7f;
+    z-index: 501;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+/* ======================================
+   FELSŐ SÁV
+====================================== */
+
+.topBar {
+    position: fixed;
+    z-index: 700;
+    top: 22px;
+    left: 27px;
+    right: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.backButton {
+    padding: 11px 18px;
+    color: #dfc693;
+    background: rgba(4,5,4,.76);
+    border: 1px solid rgba(190,145,72,.47);
+    font-size: 12px;
+    letter-spacing: 2px;
+    backdrop-filter: blur(7px);
+    transition: .25s;
+}
+
+.backButton:hover {
+    color: #f0d6a1;
+    border-color: #e0b262;
+    transform: translateX(-3px);
+}
+
+.chapter {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: rgba(218,190,137,.86);
+    text-shadow: 0 2px 7px #000;
+}
+
+.musicPanel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    background: rgba(5,5,5,.7);
+    border: 1px solid rgba(180,135,65,.36);
+    backdrop-filter: blur(7px);
+}
+
+.musicPanel span {
+    font-size: 10px;
+    color: #c3a874;
+    letter-spacing: 1px;
+}
+
+#musicButton {
+    color: #dfbd78;
+    border: 0;
+    background: transparent;
+    font-size: 16px;
+}
+
+/* ======================================
+   YNEV FŐMENÜ
+====================================== */
+
+#worldView {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity .55s, transform .7s;
+}
+
+#worldView.hidden {
+    opacity: 0;
+    transform: scale(1.025);
+    pointer-events: none;
+}
+
+.worldBackground {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(2,5,4,.10),
+            rgba(2,5,4,.60)
+        ),
+        url("images/ynev/ynev-map.png")
+        center / cover no-repeat;
+    animation: worldBreath 16s ease-in-out infinite alternate;
+}
+
+.worldBackground::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        transparent 35%,
+        rgba(0,0,0,.38) 72%,
+        rgba(0,0,0,.80)
+    );
+}
+
+@keyframes worldBreath {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.055); }
+}
+
+.worldTitle {
+    position: absolute;
+    z-index: 10;
+    top: 11%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    max-width: 86%;
+    text-align: center;
+}
+
+.worldOverline {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: #9e875f;
+    margin-bottom: 10px;
+}
+
+.worldTitle h1 {
+    color: #efd59d;
+    font-weight: normal;
+    font-size: clamp(58px,7vw,105px);
+    letter-spacing: 13px;
+    text-shadow: 0 8px 28px #000;
+}
+
+.worldTitle p {
+    max-width: 680px;
+    margin: 17px auto 0;
+    color: #c8b895;
+    font-size: 16px;
+    line-height: 1.62;
+    font-style: italic;
+    text-shadow: 0 3px 12px #000;
+}
+
+.worldChoices {
+    position: absolute;
+    z-index: 20;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1160px,90vw);
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+
+.worldChoice {
+    position: relative;
+    min-height: 112px;
+    padding: 23px 28px;
+    overflow: hidden;
+    text-align: left;
+    color: #d4bc8e;
+    background: linear-gradient(
+        110deg,
+        rgba(4,8,7,.92),
+        rgba(10,17,14,.70)
+    );
+    border: 1px solid rgba(190,145,72,.36);
+    backdrop-filter: blur(8px);
+    transition: .28s;
+}
+
+.worldChoice::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(#c19751,#3d997b);
+}
+
+.worldChoice::after {
+    content: "›";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 34px;
+    color: rgba(222,184,112,.55);
+}
+
+.worldChoice:focus-visible {
+    outline: 2px solid #58aa88;
+    outline-offset: 3px;
+}
+
+.worldChoice:hover {
+    transform: translateY(-4px);
+    border-color: rgba(220,173,91,.76);
+    background: rgba(20,30,25,.94);
+    box-shadow: 0 10px 32px rgba(0,0,0,.42);
+}
+
+.choiceNumber {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #4f9b80;
+    margin-bottom: 5px;
+}
+
+.choiceTitle {
+    font-size: 23px;
+    letter-spacing: 3px;
+    color: #e1c690;
+}
+
+.choiceText {
+    margin-top: 7px;
+    max-width: 82%;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #a19882;
+}
+
+/* ======================================
+   RÉSZLETES HELYSZÍNNÉZET
+====================================== */
+
+#detailView {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .55s;
+}
+
+#detailView.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.detailImageSide {
+    position: relative;
+    width: 58%;
+    height: 100%;
+    overflow: hidden;
+    background: #090e0c;
+}
+
+#locationImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    transform: scale(1.01);
+    transition: opacity .4s, transform .8s;
+}
+
+#locationImage.switching {
+    opacity: .12;
+    transform: scale(1.045);
+}
+
+.detailImageSide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            transparent 55%,
+            rgba(5,8,7,.24) 80%,
+            #050807 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.40),
+            transparent 34%
+        );
+}
+
+#imageMissing {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #a78b59;
+    background: radial-gradient(circle,#17231c,#050807);
+}
+
+#imageMissing.visible {
+    display: flex;
+}
+
+.detailInfoSide {
+    position: relative;
+    width: 42%;
+    height: 100%;
+    padding: 76px 45px 195px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #655138 transparent;
+    background:
+        radial-gradient(
+            circle at 82% 19%,
+            rgba(44,103,81,.075),
+            transparent 37%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(14,20,17,.98),
+            rgba(5,8,7,.995)
+        );
+}
+
+.locationCodex {
+    position: relative;
+    z-index: 10;
+    transition: opacity .35s, transform .4s;
+}
+
+.locationCodex.switching {
+    opacity: 0;
+    transform: translateX(22px);
+}
+
+.regionWrap {
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.regionLabel {
+    display: block;
+    color: #947f59;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 9px;
+}
+
+#regionName {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 20px;
+    border-top: 1px solid rgba(178,137,72,.34);
+    border-bottom: 1px solid rgba(178,137,72,.34);
+    color: #d6bd8b;
+    background: rgba(33,82,67,.16);
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.locationTitle {
+    margin-top: 12px;
+    text-align: center;
+}
+
+#locationName {
+    font-weight: normal;
+    color: #ead09a;
+    font-size: clamp(35px,3.4vw,66px);
+    letter-spacing: 5px;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+    text-shadow: 0 5px 20px #000;
+}
+
+#locationSubtitle {
+    margin-top: 10px;
+    color: #b7a071;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.ornament {
+    position: relative;
+    height: 28px;
+    margin: 10px 0 11px;
+}
+
+.ornament::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,transparent,rgba(190,145,75,.48),transparent
+    );
+}
+
+.ornament::after {
+    content: "✦";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    padding: 0 14px;
+    color: #3f9477;
+    background: #070b09;
+}
+
+#locationIntro {
+    color: #c8b99a;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: justify;
+    margin-bottom: 18px;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px 18px;
+}
+
+.infoCard {
+    position: relative;
+    min-height: 82px;
+    padding: 13px 12px 12px 43px;
+    border-top: 1px solid rgba(185,142,74,.20);
+    border-bottom: 1px solid rgba(185,142,74,.13);
+    background: rgba(50,82,68,.045);
+}
+
+.infoIcon {
+    position: absolute;
+    left: 6px;
+    top: 13px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(183,142,75,.45);
+    border-radius: 50%;
+    color: #d2ae6c;
+    font-size: 12px;
+}
+
+.infoLabel {
+    color: #d3ae6d;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.infoText {
+    color: #b6ab94;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ======================================
+   TOVÁBBI INFORMÁCIÓK
+====================================== */
+
+.extraBox {
+    margin-top: 18px;
+    border: 1px solid rgba(185,141,72,.34);
+    background: rgba(7,9,8,.56);
+}
+
+#extraToggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border: 0;
+    color: #d7b675;
+    background: rgba(68,42,18,.24);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#extraToggle:hover {
+    background: rgba(90,55,23,.34);
+}
+
+#extraArrow {
+    transition: transform .3s;
+}
+
+#extraArrow.open {
+    transform: rotate(180deg);
+}
+
+#extraContent {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 15px;
+    transition: max-height .4s, opacity .3s, padding .3s;
+}
+
+#extraContent.open {
+    max-height: 430px;
+    overflow-y: auto;
+    opacity: 1;
+    padding: 9px 15px 13px;
+}
+
+.extraRow {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 14px;
+    padding: 10px 4px;
+    border-top: 1px solid rgba(180,140,75,.14);
+}
+
+.extraLabel {
+    color: #b9965f;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.extraText {
+    color: #a59b84;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ======================================
+   ALSÓ NAVIGÁCIÓ
+====================================== */
+
+.navigationArea {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 700;
+    width: min(1160px,94vw);
+    background: linear-gradient(
+        rgba(8,11,9,.97),
+        rgba(3,5,4,.96)
+    );
+    border: 1px solid rgba(190,145,75,.43);
+    backdrop-filter: blur(9px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.55);
+    transition: opacity .4s;
+}
+
+.navigationArea.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.navigationArea::before {
+    content: "◆";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 8px;
+    color: #3d9a7a;
+    background: #050807;
+    font-size: 10px;
+}
+
+.sectionSelector,
+.locationSelector {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #67533a transparent;
+    overscroll-behavior-x: contain;
+}
+
+.sectionSelector {
+    gap: 5px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(177,136,69,.18);
+    justify-content: space-between;
+}
+
+.locationSelector {
+    gap: 7px;
+    padding: 10px;
+}
+
+.sectionButton,
+.locationButton {
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.sectionButton {
+    flex: 1 0 auto;
+    padding: 10px 11px;
+    color: #9e8b6a;
+    background: transparent;
+    border: 1px solid transparent;
+    font-size: 10px;
+    letter-spacing: .7px;
+}
+
+.sectionButton:hover {
+    color: #dec18a;
+    background: rgba(45,65,55,.2);
+}
+
+.sectionButton.active {
+    color: #e3c791;
+    border-bottom: 1px solid #43b891;
+    background: rgba(31,82,65,.24);
+}
+
+.locationButton {
+    min-width: 105px;
+    padding: 10px 13px;
+    color: #a99a78;
+    background: linear-gradient(
+        rgba(21,24,20,.92),
+        rgba(8,10,9,.92)
+    );
+    border: 1px solid rgba(155,116,64,.28);
+    font-size: 10px;
+    letter-spacing: .6px;
+}
+
+.locationButton:hover {
+    color: #efd29b;
+    border-color: rgba(212,164,85,.62);
+    transform: translateY(-2px);
+}
+
+.locationButton.active {
+    color: #f1d69a;
+    border-color: #43b891;
+    background: rgba(38,94,75,.45);
+}
+
+/* ======================================
+   IDŐVONAL
+====================================== */
+
+.timeline {
+    margin-top: 12px;
+    padding-left: 21px;
+    border-left: 1px solid rgba(173,133,69,.32);
+}
+
+.timelineItem {
+    position: relative;
+    padding: 10px 0 12px;
+}
+
+.timelineItem::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 14px;
+    width: 9px;
+    height: 9px;
+    background: #0a110e;
+    border: 1px solid #b58a48;
+    transform: rotate(45deg);
+}
+
+.timelineAge {
+    color: #c4a56d;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.timelineText {
+    color: #aaa08a;
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* TÖRTÉNELMI OLDAL: OLVASHATÓ, GÖRGETHETŐ KRÓNIKA */
+.detailInfoSide.historyMode {
+    padding-bottom: 62px;  /* itt nincs alsó navigáció */
+    scroll-behavior: smooth;
+}
+.detailInfoSide.historyMode .locationTitle {
+    margin-top: 8px;
+}
+.detailInfoSide.historyMode #locationName {
+    font-size: clamp(33px, 3vw, 55px);
+}
+.detailInfoSide.historyMode .ornament {
+    height: 22px;
+    margin: 9px 0 11px;
+}
+.detailInfoSide.historyMode #locationIntro {
+    font-size: 13.6px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+    color: #cabea5;
+}
+.detailInfoSide.historyMode .timeline {
+    margin-top: 3px;
+    padding-left: 25px;
+    border-left-color: rgba(192,151,83,.45);
+}
+.detailInfoSide.historyMode .timelineItem {
+    padding: 10px 0 14px;
+}
+.detailInfoSide.historyMode .timelineItem::before {
+    top: 14px;
+    left: -30px;
+    width: 10px;
+    height: 10px;
+}
+.detailInfoSide.historyMode .timelineAge {
+    color: #d4b17b;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.42;
+    letter-spacing: 1.1px;
+}
+.detailInfoSide.historyMode .timelineText {
+    margin-top: 5px;
+    color: #c0b39a;
+    font-size: 13.4px;
+    line-height: 1.57;
+}
+/* A görgetési útmutató csak a történelmi oldalon látható. */
+.historyScrollNote { display: none; }
+.detailInfoSide.historyMode .historyScrollNote {
+    display: block;
+    margin: -5px 0 12px;
+    color: #927f5c;
+    font-size: 10px;
+    letter-spacing: 1.65px;
+    text-align: right;
+}
+
+/* A hosszú idővonal görgethető marad, nincs mesterséges szövegzsugorítás. */
+.detailInfoSide.historyMode::-webkit-scrollbar {
+    width: 8px;
+}
+.detailInfoSide.historyMode::-webkit-scrollbar-thumb {
+    background: rgba(155,120,65,.46);
+    border-radius: 8px;
+}
+@media (max-height: 780px) {
+    .detailInfoSide.historyMode .timelineItem { padding: 9px 0 12px; }
+    .detailInfoSide.historyMode .timelineText { font-size: 13px; }
+}
+
+
+/* ======================================
+   ANIMÁCIÓ / KISEBB KÉPERNYŐ
+====================================== */
+
+.pageIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    pointer-events: none;
+    animation: pageFade 1s forwards;
+}
+
+@keyframes pageFade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (max-width:1000px) {
+    .sectionButton { flex: 0 0 auto; }
+}
+
+@media (max-width:1200px) {
+    .detailImageSide { width: 54%; }
+    .detailInfoSide {
+        width: 46%;
+        padding-left: 28px;
+        padding-right: 25px;
+    }
+    #locationIntro { font-size: 12px; }
+    .infoText { font-size: 11px; }
+}
+
+@media (max-height:800px) {
+    .detailInfoSide {
+        padding-top: 65px;
+        padding-bottom: 158px;
+    }
+    #locationName {
+        font-size: clamp(30px,3vw,45px);
+    }
+    #locationIntro {
+        font-size: 12px;
+        line-height: 1.45;
+        margin-bottom: 10px;
+    }
+    .infoCard { min-height: 62px; }
+    .ornament { height: 20px; margin: 5px 0; }
+    .sectionButton { padding: 7px 12px; }
+    .locationButton { padding: 8px 10px; }
+}
+
+@media (max-width:760px) {
+    .topBar { left: 17px; right: 17px; }
+    .chapter { display: none; }
+    .worldChoices { width: 92vw; gap: 8px; }
+    .worldChoice { padding: 15px; min-height: 95px; }
+    .choiceTitle { font-size: 17px; letter-spacing: 1px; }
+    .choiceText { font-size: 10px; }
+    .detailImageSide { width: 40%; }
+    .detailInfoSide {
+        width: 60%;
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+    .infoGrid { grid-template-columns: 1fr; }
+    .navigationArea { width: 97vw; }
+    .extraRow { grid-template-columns: 1fr; gap: 5px; }
+}
+</style>
+
+
+<style id="mobile-safety-pass-20261129">
+/* =========================================================
+   MOBIL BIZTONSÁGI JAVÍTÁS – Ynev
+   Telefonon a részletes nézet egymás alá kerül.
+========================================================= */
+@media (max-width: 760px) {
+    #detailView {
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .detailImageSide {
+        width: 100%;
+        height: 34vh;
+        height: 34dvh;
+        flex: 0 0 34vh;
+        flex-basis: 34dvh;
+    }
+
+    .detailImageSide::after {
+        background:
+            linear-gradient(0deg, #050807 0%, rgba(5,8,7,.45) 18%, transparent 58%),
+            linear-gradient(90deg, rgba(0,0,0,.12), transparent 50%, rgba(0,0,0,.12));
+    }
+
+    .detailInfoSide {
+        width: 100%;
+        height: 66vh;
+        height: 66dvh;
+        flex: 1 1 auto;
+        padding: 22px 18px 190px;
+        overflow-y: auto;
+    }
+
+    .musicPanel span {
+        display: none;
+    }
+
+    #locationName {
+        font-size: clamp(30px, 8vw, 46px);
+        letter-spacing: 2px;
+    }
+
+    #locationIntro {
+        text-align: left;
+    }
+
+    .navigationArea {
+        bottom: 8px;
+        width: calc(100vw - 16px);
+        max-width: none;
+    }
+
+    .sectionSelector {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .topBar {
+        top: 14px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .backButton {
+        padding: 9px 10px;
+        font-size: 10px;
+        letter-spacing: .5px;
+    }
+
+    .musicPanel {
+        padding: 7px 10px;
+    }
+
+    .detailImageSide {
+        height: 28vh;
+        height: 28dvh;
+        flex-basis: 28vh;
+        flex-basis: 28dvh;
+        min-height: 190px;
+    }
+
+    .detailInfoSide {
+        height: 72vh;
+        height: 72dvh;
+        padding: 18px 15px 178px;
+    }
+
+    .infoGrid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .extraRow {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    #locationName {
+        font-size: clamp(27px, 9vw, 39px);
+        letter-spacing: 1px;
+    }
+
+    #locationSubtitle {
+        font-size: 12px;
+    }
+
+    .navigationArea {
+        width: calc(100vw - 12px);
+    }
+
+    .sectionButton,
+    .locationButton {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        font-size: 9px;
+    }
+
+    .locationButton {
+        min-width: 92px;
+    }
+}
+
+/* Fekvő telefon: a kép kisebb sáv, az infó kapja a magasságot. */
+@media (max-width: 950px) and (max-height: 600px) and (orientation: landscape) {
+    .detailImageSide {
+        height: 30dvh;
+        flex-basis: 30dvh;
+        min-height: 0;
+    }
+
+    .detailInfoSide {
+        height: 70dvh;
+        padding-top: 18px;
+        padding-bottom: 145px;
+    }
+
+    .navigationArea {
+        bottom: 5px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+<div class="pageIntro"></div>
+
+<div id="page">
+
+    <div class="topBar">
+        <button class="backButton" id="backButton">
+            ← FŐMENÜ
+        </button>
+        <div class="chapter">I • YNEV VILÁGA</div>
+        <div class="musicPanel">
+            <span>♫ YNEV</span>
+            <button id="musicButton"
+    aria-label="Zene be- és kikapcsolása"
+    title="Zene be- és kikapcsolása">▶</button>
+        </div>
+    </div>
+
+    <section id="worldView">
+        <div class="worldBackground"></div>
+
+        <div class="worldTitle">
+            <div class="worldOverline">
+                A KALANDOZÓK VILÁGA
+            </div>
+            <h1>YNEV</h1>
+            <p>
+                Évezredes birodalmak, elfeledett civilizációk,
+                istenek, mágia és háborúk kontinense.
+                Válaszd ki, mely vidék krónikáit kívánod megismerni. A leírások elsősorban a Hetedkor világát mutatják be.
+            </p>
+        </div>
+
+        <div class="worldChoices">
+            <button class="worldChoice" data-world="north">
+                <div class="choiceNumber">I • ÉSZAK</div>
+                <div class="choiceTitle">ÉSZAK-YNEV</div>
+                <div class="choiceText">
+                    Kyria öröksége, az Északi Szövetség,
+                    Toron, Erion, Niare és számtalan ősi hatalom.
+                </div>
+            </button>
+
+            <button class="worldChoice" data-world="south">
+                <div class="choiceNumber">II • DÉL</div>
+                <div class="choiceTitle">DÉL-YNEV</div>
+                <div class="choiceText">
+                    Pyarron, Krán, Shadon, Gorvik,
+                    Ordan és a Délvidék sokszínű államai.
+                </div>
+            </button>
+
+            <button class="worldChoice" data-world="sheral">
+                <div class="choiceNumber">III • A NAGY VÁLASZTÓ</div>
+                <div class="choiceTitle">SHERAL</div>
+                <div class="choiceText">
+                    A Világ Tengelye – Ynev monumentális hegylánca,
+                    amely kettéválasztja Északot és Délt.
+                </div>
+            </button>
+
+            <button class="worldChoice" data-world="history">
+                <div class="choiceNumber">IV • KRÓNIKÁK</div>
+                <div class="choiceTitle">YNEV TÖRTÉNELME</div>
+                <div class="choiceText">
+                    Kyria öröksége, a Zászlóháborúk, a Dúlás,
+                    a Manifesztációs háború és a Hetedkor.
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <section id="detailView">
+        <div class="detailImageSide">
+            <img id="locationImage" src="" alt="">
+            <div id="imageMissing">
+                MÉG NINCS KÉP EHHEZ A HELYSZÍNHEZ
+            </div>
+        </div>
+
+        <div class="detailInfoSide" id="detailInfoSide">
+            <div class="locationCodex" id="locationCodex">
+
+                <div class="regionWrap">
+                    <span class="regionLabel">RÉGIÓ</span>
+                    <div id="regionName"></div>
+                </div>
+
+                <div class="locationTitle">
+                    <h1 id="locationName"></h1>
+                    <p id="locationSubtitle"></p>
+                </div>
+
+                <div class="ornament"></div>
+                <p id="locationIntro"></p>
+                <p class="historyScrollNote">↓ A KRÓNIKA LEJJEBB FOLYTATÓDIK</p>
+
+                <div class="infoGrid" id="infoGrid">
+                    <div class="infoCard">
+                        <div class="infoIcon">◈</div>
+                        <div class="infoLabel" id="label1"></div>
+                        <div class="infoText" id="info1"></div>
+                    </div>
+                    <div class="infoCard">
+                        <div class="infoIcon">♜</div>
+                        <div class="infoLabel" id="label2"></div>
+                        <div class="infoText" id="info2"></div>
+                    </div>
+                    <div class="infoCard">
+                        <div class="infoIcon">✦</div>
+                        <div class="infoLabel" id="label3"></div>
+                        <div class="infoText" id="info3"></div>
+                    </div>
+                    <div class="infoCard">
+                        <div class="infoIcon">⚔</div>
+                        <div class="infoLabel" id="label4"></div>
+                        <div class="infoText" id="info4"></div>
+                    </div>
+                </div>
+
+                <div class="timeline" id="timeline" hidden></div>
+
+                <div class="extraBox" id="extraBox">
+                    <button id="extraToggle" type="button">
+                        <span>+ TOVÁBBI INFORMÁCIÓK</span>
+                        <span id="extraArrow">⌄</span>
+                    </button>
+                    <div id="extraContent"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <nav class="navigationArea hidden" id="navigationArea">
+        <div class="sectionSelector" id="sectionSelector"></div>
+        <div class="locationSelector" id="locationSelector"></div>
+    </nav>
+
+</div>
+
+<audio id="worldMusic"
+       src="audio/ynev.mp3"
+       loop
+       preload="auto">
+</audio>
+
+<script>
+"use strict";
+
+/*
+  FORRÁSELLENŐRZÉSI JEGYZET — az ismertető oktatási célú, önálló összefoglalás.
+  Fő tájékozódási alapok:
+  - M.A.G.U.S.: Summarium – A Teremtés Könyvei (Valhalla Páholy, 1996),
+    különösen Ynev Könyve, az Észak-Ynev és Dél-Ynev fejezetek.
+  - Gáspár András: Korok és korfordulók (Ynev.hu, 2011),
+    https://www.kalandozok.hu/magus/ynev/geoframia/tortenelem/korok/korokeskorfordulok(gasparandras)ynev.pdf
+  - Kisokos kalandozóknak (Krónikák.hu, rendezvényes világösszefoglaló):
+    https://www.kalandozok.hu/magus/kronikak/kiegeszitok/kisokoskalandozoknak(kronikak)kronikak.pdf
+    Figyelem: maga a kiadvány is jelzi, hogy helyenként eltér a hivatalos könyvektől.
+  - Malcolm J. Hunt: Kígyószív (Enoszuke P. sz. 3699-es pusztulása),
+    valamint M.A.G.U.S. Wiki (idézett, könyvhöz visszavezetett szócikkek).
+  - A Dúlás P. sz. 3676: klasszikus könyvek / időrendi összevetések.
+  A források között lehetnek ellentmondások. A vitatott tényeket, legendákat és
+  másodlagos világkiegészítéseket a tájékoztató ennek megfelelően jelöli.
+*/
+
+/* ======================================
+   ADATSEGÉDEK
+
+   Képek: images/ynev/FAJLNEV.png
+   Világadatok: Summarium / ETK / Rúna hivatkozásokat követő, önálló összefoglalók.
+   Ritkábban leírt és rajongói helyszíneknél csak ellenőrzött részek szerepelhetnek.
+====================================== */
+
+function P(name, image, subtitle, intro, facts, more = {}) {
+    return {
+        name,
+        image: "images/ynev/" + image + ".png",
+        subtitle,
+        intro,
+        facts: facts.map(item => {
+            const index = item.indexOf("|");
+            return {
+                label: index < 0 ? "INFORMÁCIÓ" : item.slice(0,index),
+                text: index < 0 ? item : item.slice(index + 1)
+            };
+        }),
+        more
+    };
+}
+
+function S(name, locations) {
+    return { name, locations };
+}
+
+/* ======================================
+   ÉSZAK-YNEV
+   6 CSOPORT / 45 HELYSZÍN
+   Minden korábbi oldal és képfájlnév megtartva.
+====================================== */
+
+const northSections = [
+S("ÁTTEKINTÉS", [
+    P(
+        "ÉSZAK-YNEV",
+        "eszak-ynev",
+        "Kyria örökségének földje",
+        "A Sheral hegyláncától északra elterülő Észak-Ynev arculatát ma is a hajdani Kyr Birodalom öröksége határozza meg. A régi birodalom romjain hercegségek, királyságok és városállamok jöttek létre. A kontinensrész hatalmi viszonyait a Toron és az Északi Szövetség közötti Zászlóháborúk formálják, miközben az elfek, törpék és keleti kultúrák saját hagyományaikat őrzik.",
+        [
+                "MÚLT|Kyria és a Káosz Évezredei.",
+                "HATALMAK|Északi Szövetség, Toron és önálló államok.",
+                "KULTÚRÁK|Erv, kyr, dwoon, törpe és keleti hagyományok.",
+                "KONFLIKTUS|Zászlóháborúk."
+            ],
+        {
+            history: "A kyrek uralma mély nyomot hagyott Észak-Ynev műveltségében és politikai hagyományaiban. A későbbi Zászlóháborúk a hajdani egység helyén kialakult hatalmak vetélkedését tükrözik.",
+            government: "Észak-Ynev nem egységes ország. Az egymással szövetségben vagy háborúban álló államok berendezkedése a magiokráciától a királyságig terjed.",
+            people: "Emberek, törpék, elfek, orkok és más népek.",
+            religion: "Pyarroni, kyr és helyi vallások.",
+            schools: "Doran mágiája, Tiadlan harcművészete, Kahre gépészete."
+        }
+    )
+]),
+
+S("ÉSZAKI SZÖVETSÉG", [
+    P(
+        "ÉSZAKI SZÖVETSÉG",
+        "eszaki-szovetseg",
+        "A Vörös Lobogók hadurai",
+        "Az Északi Szövetség önálló államok együttműködése, amely Toron politikai és katonai nyomásával szemben szerveződött meg. Tagjai megőrzik saját államformájukat, társadalmukat és hitüket, hadba vonulásukkor azonban a Vörös Lobogók oldalán állnak. A szövetségen belül így az erv hercegségek, a törpe királyság, Doran varázslói és más népek érdekei találkoznak.",
+        [
+                "TAGOK|Eren, Erigow, Haonwell, Gianag, Doran, Dwyll, Tarin, Ilanor és Tiadlan.",
+                "ELLENFÉL|Toron és a Fekete Lobogók hatalmai.",
+                "EREJE|Lovagok, mágusok, törpék és harcművészek.",
+                "FORMA|Független államok érdekszövetsége."
+            ],
+        {
+            government: "A tagok önálló országok, nem egyetlen uralkodó alá rendelt tartományok. A közös fellépés alapja elsősorban Toron ellensúlyozása.",
+            history: "A Zászlóháborúk visszatérő konfliktusai adnak keretet a szövetség katonai történetének."
+        }
+    ),
+
+    P(
+        "ERIGOW",
+        "erigow",
+        "Észak kulturális fővárosa",
+        "Erigow hercegsége Enrawell romjain emelkedett fel, és Észak-Ynev műveltségének egyik legfontosabb központjává vált. Udvari életét a lovagi etikett, a pompa, a divat és a pyarroni hit határozza meg. A Sigranomoi Egyetem messze földön nevezetes, a Legendák tornya pedig a bárdok számára különleges jelentőségű. Fővárosa ugyancsak Erigow nevet viseli.",
+        [
+                "ÁLLAMFORMA|Hercegség.",
+                "KULTÚRA|Lovagság és udvari etikett.",
+                "TUDOMÁNY|Sigranomoi Egyetem.",
+                "NEVEZETESSÉG|Legendák tornya."
+            ],
+        {
+            history: "A hercegség az egykori Enrawell területén fejlődött ki. Kulturális súlya túlmutat saját határain.",
+            schools: "A Sigranomoi Egyetem és a Legendák tornya nevezetes intézményei. A lovagi és bárdhagyományok egyaránt erősek.",
+            religion: "Pyarroni vallás.",
+            people: "Lakóinak életében az udvari műveltség, a lovagi neveltetés és a művészetek hangsúlyosak. A pyarroni vallás északi központjai közé tartozik."
+        }
+    ),
+
+    P(
+        "EREN",
+        "eren",
+        "A várak és haditudományok hercegsége",
+        "Eren harcias erv hercegség, amelynek fővárosa az ország nevét viseli. Fegyveresei, különösen a kékköpenyesek, az északi hadviselés ismert szereplői. Az ország nagy hangsúlyt helyez erődvárosaira és védműveire, miközben társadalmában a dicsőség és a személyes bátorság kiemelt érték. A Zászlóháborúkban a Vörös Lobogók táborához tartozik.",
+        [
+                "ÁLLAMFORMA|Hercegség.",
+                "HADERŐ|Lovagok és kékköpenyesek.",
+                "ÉPÍTÉSZET|Várak és erődvárosok.",
+                "KULTÚRA|Harci hagyományok."
+            ],
+        {
+            people: "Az erv lakosság a hadi erényt és a vendégszeretetet egyaránt nagyra tartja. Az elfekhez fűződő viszony történelmileg ellenséges is volt.",
+            government: "A hercegség katonai hagyományait a fejedelmi vezetés és az erődített települések hálózata határozza meg.",
+            schools: "Az ereni kékköpenyesek és a hercegség erődítési hagyományai különösen nevezetesek."
+        }
+    ),
+
+    P(
+        "HAONWELL",
+        "haonwell",
+        "A művészetek és ünnepek hercegsége",
+        "Haonwell északi hercegségét a művészetek, ünnepek és kifinomult társasági élet teszi egyedivé. Alborne kultusza széles körben elterjedt, ezért a zene, a színház és más előadóművészetek támogatottak. Az országban az elfek és az emberek viszonylag békés együttélése is nevezetes. Gazdaságában a drága kézművesáruk és az ékszerek fontos szerepet töltenek be.",
+        [
+                "ÁLLAMFORMA|Hercegség.",
+                "VALLÁS|Alborne.",
+                "KULTÚRA|Zene, színház és ünnepek.",
+                "NÉPEK|Emberek és elfek."
+            ],
+        {
+            trivia: "Haonwell ritka pegazusok tenyésztéséről is ismert.",
+            religion: "Alborne tisztelete szorosan összefonódik az ország művészeti életével. Az előadókat és alkotókat különleges megbecsülés övezi.",
+            people: "A társasági élethez a gyakori ünnepségek és művészi bemutatók tartoznak. A gladiátori viadalok egy része is inkább színpadi művészetre hasonlít, mint véres küzdelemre."
+        }
+    ),
+
+    P(
+        "GIANAG",
+        "gianag",
+        "A törpék által formált hercegség",
+        "Gianag Tarinnal határos erv hercegség, amelynek kultúrájára és építészetére a törpék erős hatást gyakoroltak. Fővárosa Sinog Kul, amelynek neve törpe nyelven kőkoponyát jelent. Az ország Gilron ortodox egyházának jelentős központja, a gianagi alabárdosok pedig közismert harcosok. Sajátos társadalmi berendezkedését a „Gianagban mindenki úr” mondás érzékelteti.",
+        [
+                "ÁLLAMFORMA|Hercegség.",
+                "FŐVÁROS|Sinog Kul.",
+                "VALLÁS|Gilron.",
+                "HADERŐ|Gianagi alabárdosok."
+            ],
+        {
+            trivia: "Gianagban mindenki úr.",
+            government: "Az ország társadalmi viszonyai az északi monarchiák között szokatlanul nagy személyes önállóságot engednek. A „mindenki úr” kifejezés ennek közismert jelképe.",
+            religion: "Sinog Kul Gilron ortodox egyházának fontos központja. A törpe kapcsolatok a vallási és mesterségbeli hagyományokban is megmutatkoznak."
+        }
+    ),
+
+    P(
+        "DORAN",
+        "doran",
+        "A varázslók városállama",
+        "Doran az Arawin hegységben fekvő, varázslók irányította városállam. Itt működik a Magas Stúdiumok Kollégiuma, Ynev egyik nevezetes mágikus oktatási központja. A híres Szarvtorony a nekromancia tanulmányozásához kötődik. Doran hatalma nem csupán fegyvereken, hanem a képzett mágusok tudásán és intézményein alapul.",
+        [
+                "ÁLLAMFORMA|Magiokrácia.",
+                "HATALOM|Dorani Nagytanács.",
+                "MÁGIA|Mozaikmágia.",
+                "NEVEZETESSÉG|Szarvtorony."
+            ],
+        {
+            schools: "A Magas Stúdiumok Kollégiuma szervezett varázslóképzést folytat. A Szarvtorony a nekromancia tudományának ismert helyszíne.",
+            government: "Doran államformája magiokrácia: a mágikus tudás birtokosai meghatározó szerepet játszanak a város kormányzásában."
+        }
+    ),
+
+    P(
+        "DWYLL UNIÓ",
+        "dwyll",
+        "Ranil lovagjainak földje",
+        "A Dwyll Unió a dwoon nép állama, amelyet Ranil lovagrendje és vallása határoz meg. Fővárosa Davalon, társadalmában a harci fegyelem és a lovagi szolgálat különleges jelentőségű. A lovagrendek nem kizárólag nemesi származású tagokat fogadnak soraikba. Ranil hívei a napisten különleges kegyét is emlegetik országuk fölött.",
+        [
+                "ÁLLAMFORMA|Teokrácia.",
+                "VALLÁS|Ranil.",
+                "HADERŐ|Dwoon vértesek és lovagok.",
+                "KÖZPONT|Davalon."
+            ],
+        {
+            government: "Az Unió teokratikus berendezkedésű, amelyben Ranil Lovagrendje vezető szerepet tölt be. A katonai és vallási kötelezettségek elválaszthatatlanok.",
+            religion: "Ranil tisztelete az állami rend alapja. A hagyomány szerint az istenség saját napot ajándékozott híveinek, amely különös félhomályt ad számukra."
+        }
+    ),
+
+    P(
+        "TARIN",
+        "tarin",
+        "A törpék hegyvidéki királysága",
+        "Tarin az északi törpék hegyvidéki királysága, amely a Beriquelről elvándorolt nép új hazájává vált. Fővárosa Gromthikarr Khazad, a törpék lakóhelyei pedig gyakran többszintes, hegyekbe mélyített tárnavárosok. A királyság bányászata, kőfaragása és kovácsmestersége messze földön ismert. Tarin az északi kereskedelemben is jelentős szerepet játszik.",
+        [
+                "FORMA|Törpe királyság.",
+                "FŐVÁROS|Gromthikarr Khazad.",
+                "MESTERSÉG|Bányászat és kovácsolás.",
+                "HADERŐ|Törpe harcosok."
+            ],
+        {
+            history: "A tarini törpék ősei Beriquel szigetéről érkeztek. Az új otthont a Tarini-hegység mélyén alakították ki.",
+            people: "A föld alatti településeken elsősorban törpék élnek. A királyság széles kereskedelmi kapcsolatai ellenére társadalmuk erősen hagyományőrző."
+        }
+    ),
+
+    P(
+        "ILANOR",
+        "ilanor",
+        "Szépmező lovasainak országa",
+        "Ilanort Szépmező néven is emlegetik; fővárosa Dorian. Az egykor nomád, lovas nép fokozatosan megtelepedett, de életében továbbra is központi helyet foglal el a ló. A hagyományokat az építészet is őrzi: még a fővárosi uralkodói palotát is fából emelték. A régi szellemhitet idővel a pyarroni panteon isteneinek tisztelete váltotta fel.",
+        [
+                "FORMA|Királyság.",
+                "FŐVÁROS|Dorian.",
+                "NÉP|Iovas eredet.",
+                "HADERŐ|Dhúnin lovasok."
+            ],
+        {
+            history: "A nomád elődökből kialakult állam a letelepüléssel sem szakított lovas hagyományaival.",
+            people: "A lótenyésztés, lovaglás és lovas hadviselés Ilanor gazdaságát és haderejét egyaránt meghatározza.",
+            religion: "A régebbi szellemhit helyét a pyarroni istenek tisztelete vette át."
+        }
+    ),
+
+    P(
+        "TIADLAN",
+        "tiadlan",
+        "A harc- és kardművészek királysága",
+        "Tiadlan királyságát sajátos háromtagú vezetés irányítja: a király, a Duin és a Dorcha. Az ország harc- és kardművészeti iskolái Ynev-szerte híresek. Három tisztelt istenének neve Ville, Velar és Nastar, akiket másutt Arel, Kyel és Krad néven ismernek. Az országnak régóta fegyveres konfliktusai vannak Gro-Ugon ork népeivel.",
+        [
+                "FORMA|Királyság.",
+                "VEZETÉS|Király, Duin és Dorcha.",
+                "TUDÁS|Slan harcművészet.",
+                "KULTÚRA|Keleti örökség."
+            ],
+        {
+            government: "A három vezetői tisztség együtt alkotja Tiadlan sajátos uralmi rendjét. Ez megkülönbözteti a környező királyságoktól.",
+            religion: "Ville, Velar és Nastar tisztelete uralkodó. A hagyomány a pyarroni panteon egyes istenségeivel azonosítja őket.",
+            schools: "Tiadlan a Slan-út harc- és kardművészeinek egyik híres központja."
+        }
+    )
+]),
+
+S("TORON ÉS QUIRONEIA", [
+    P(
+        "TORON",
+        "toron",
+        "A Fekete Hadurak birodalma",
+        "Toron az egykori Kyria örökségére épülő császárság, Észak-Ynev egyik legerősebb hatalma. Fővárosa Shulur, társadalma szigorú rendekre és származási különbségekre tagolódik; a kyr eredet a vezető rétegben különösen fontos. Toron célja a hajdani kyr nagyság helyreállítása, s ennek jegyében újra meg újra hadba száll az Északi Szövetséggel. Saját, évezredes udvari és vallási kultúrájának középpontjában Tharr kultusza is jelen van.",
+        [
+                "FORMA|Császárság.",
+                "FŐVÁROS|Shulur.",
+                "KULTÚRA|Kyr örökség.",
+                "KONFLIKTUS|Zászlóháborúk."
+            ],
+        {
+            government: "A császári dinasztia a kyr örökség letéteményesének tartja magát. A nemesség, a kasztrendszer és az ősi házak meghatározó szerepet töltenek be.",
+            religion: "A toroni istenek között Tharr kitüntetett szerepet tölt be. Mellette több más istenség kultusza is része a toroni vallási világnak.",
+            history: "A Zászlóháborúk Toron és az északi hatalmak tartós vetélkedésének legfontosabb fejezetei."
+        }
+    ),
+
+    P(
+        "ABASZISZ",
+        "abaszisz",
+        "A Quiron-tenger kereskedelmi nagyhatalma",
+        "Abaszisz a Quiron-tenger nagy hajós és kereskedőhatalmai közé tartozik, központja Ifin. A nagykirály alá rendelt hercegkapitányok egy-egy tartományt irányítanak. Az Onpor hegység abbitérce, az abbittal kapcsolatos fémművesség és a híres falanxharcosok az ország jellegzetességei. Az arénákban gladiátorviadalokat rendeznek, vallási élete pedig különösen sokszínű.",
+        [
+                "FŐVÁROS|Ifin.",
+                "GAZDASÁG|Tengeri kereskedelem.",
+                "KULTÚRA|Gladiátorok.",
+                "HADERŐ|Szervezett gyalogság."
+            ],
+        {
+            government: "Az ország élén nagykirály áll, a tartományok vezetése a hercegkapitányokhoz kötődik.",
+            religion: "Nem egyetlen államvallás jellemzi: a pyarroni istenek és Ranagol kultusza egyaránt jelen lehet.",
+            schools: "Az abasziszi falanxharcosok és gladiátorok az ország nevezetes fegyverforgatói."
+        }
+    ),
+
+    P(
+        "GRO-UGON",
+        "gro-ugon",
+        "Az orkok északi hatalma",
+        "Gro-Ugon a Gro és Ugon hegység között élő ork és goblin közösségek országa. Az uralom a törzsek közötti erőviszonyoktól függ, a legerősebb törzs ragadhatja magához a vezetést. A hegyek érceit rabszolgamunkával is kitermelik. Az ország történetét Toronnal és a Zászlóháborúkkal való kapcsolata, valamint az ork törzsek belső vetélkedése is alakította.",
+        [
+                "NÉP|Orkok.",
+                "HADERŐ|Törzsi harcosok.",
+                "VALLÁS|Sámáni hagyományok.",
+                "KULTÚRA|Önálló ork közösségek."
+            ],
+        {
+            government: "Nem emberi típusú egységes királyság, hanem törzsi hatalomra épülő ország. A vezető törzs befolyása az erőviszonyokkal együtt változhat.",
+            people: "A vadorkok mellett goblinok is élnek a vidéken. A harcosok és sámánok a törzsi élet fontos szereplői."
+        }
+    ),
+
+    P(
+        "ALIDAX",
+        "alidax",
+        "A boszorkánykirálynők városa",
+        "Alidax a Quiron-tenger vidékének gazdag, sajátos hatalmi központja. Az Iridan hegyén épült Boszorkánypalotából a Boszorkányúrnő uralkodik, aki a Fekete Hadurak egyikeként is ismert. Az ország kereskedelme és ércbányászata jelentős, hatalmi rendje pedig erősen kötődik a boszorkánymágiához. A város történetét a quironi államokkal és a Zászlóháborúkkal fennálló kapcsolatai is formálják.",
+        [
+                "HATALOM|Boszorkánykirálynők.",
+                "TÁJ|Quiron-tenger.",
+                "NEVEZETESSÉG|Boszorkánypalota.",
+                "KONFLIKTUS|Fekete Hadurak."
+            ],
+        {
+            government: "A Boszorkányúrnő a Boszorkánypalotából gyakorolja hatalmát. A Fekete Hadúri cím különleges szerepet biztosít neki az északi konfliktusokban.",
+            schools: "A boszorkánymágia hagyományai az ország politikai és kulturális arculatához tartoznak."
+        }
+    ),
+
+    P(
+        "ROWON",
+        "rowon",
+        "Darton prófétájának városa",
+        "Rowon a Quiron-tenger vidékének városállama, amelynek vallási jelentősége szorosan kapcsolódik Airun al Marem próféta örökségéhez. Darton híveinek Maremita irányzata itt talált meghatározó központra. A XIV. Zászlóháború idején a várost a Fekete Hadurak egyike elfoglalta, ám különleges vallási arculata tovább élt. Rowon ezért nem pusztán kereskedelmi kikötőként, hanem egy vallási irányzat központjaként nevezetes.",
+        [
+                "FORMA|Városállam.",
+                "VALLÁS|Darton hagyományai.",
+                "KULTÚRA|Önálló városi élet.",
+                "RÉGIÓ|Quironeia."
+            ],
+        {
+            history: "A XIV. Zászlóháború közvetlenül érintette a város sorsát. A vallási központ szerepe a hadjáratokat is túlélte.",
+            religion: "A Darton-hit Maremita irányzata Airun al Marem próféta tanításaira vezethető vissza."
+        }
+    ),
+
+    P(
+        "SINEMOSI LIGA",
+        "sinemosi-liga",
+        "A tengeri kereskedők szövetsége",
+        "A Sinemosi Liga a Quironeiából kivezető Sinemos-szoros szigeteit uraló tengeri hatalom. Számos kisebb szigetből áll, központja Hesterdan. Hadiflottája jelentős, gazdagságát nagyrészt a tengerszoros kereskedelmének ellenőrzéséből és a vámokból szerzi. A térség történetében a tengeri összecsapások és a kalózkodás is szerepet játszanak.",
+        [
+                "FORMA|Városszövetség.",
+                "GAZDASÁG|Tengeri kereskedelem.",
+                "HADERŐ|Flották.",
+                "MESTERSÉG|Hajóépítés."
+            ],
+        {
+            government: "A Liga több szigetből és tengeri központból álló politikai egység. Hatalmának alapját a szoros ellenőrzése biztosítja.",
+            history: "A hajóforgalom megadóztatása és az erős flotta régóta a Liga gazdasági és katonai erejének fontos forrása."
+        }
+    ),
+
+    P(
+        "YANKAR",
+        "yankar",
+        "Az alabástromtornyok városa",
+        "Yankar a Quiron-tenger térségének önálló városa, amelynek történetét toroni száműzöttek és az általuk megőrzött hagyományok formálták. Az alabástromtornyairól híres település katonai múltját a Yankaraon légió neve is idézi. Bár kyr és toroni hatások jellemzik, nem azonos Toron valamelyik tartományával: a száműzöttek öröksége saját városi arculatot alakított ki.",
+        [
+            "HELYZET|Önálló quironi városállam.",
+            "MÚLT|Toroni száműzöttek hagyományai.",
+            "NEVEZETESSÉG|Alabástromtornyok.",
+            "KATONASÁG|Yankaraon légió."
+        ],
+        {
+            history: "Yankar történetében meghatározó szerepet kapott a Toronból érkezők emlékezete. A katonai hagyomány a város önállóságának egyik jelképe.",
+            people: "A toroni-kyr örökség helyi városi hagyományokkal keveredik."
+        }
+    ),
+
+    P(
+        "CAEDON",
+        "caedon",
+        "Az Istenek Forrásának városa",
+        "Caedon a Quiron-tenger mentén fekvő városállam, amelyet mindenekelőtt az Istenek Forrásáról szóló hagyomány tett nevezetessé. A forrás vizének különleges gyógyító és tisztító hatásokat tulajdonítanak; erről részletesebb, rajongói világkiegészítés is született. A kikötő és a kereskedelmi kapcsolatok mellett ez a természeti csoda határozza meg Caedon arculatát és vonzerejét.",
+        [
+            "FORMA|Quironi városállam.",
+            "NEVEZETESSÉG|Az Istenek Forrása.",
+            "TÖRTÉNETEK|A forrás vizének gyógyító ereje.",
+            "KAPCSOLAT|Tengeri kereskedelem."
+        ],
+        {
+            trivia: "Az Istenek Forrásának részletes, csodás hatásairól Caedon rajongói világkidolgozása is ír; ezeket nem minden kiadvány rögzíti azonos részletességgel.",
+            history: "A város saját története elkülönül a Quiron-tenger nagyobb hatalmainak háborúitól, bár kereskedelmi kapcsolatai révén azok hatása alól sem vonhatja ki magát."
+        }
+    ),
+
+    P(
+        "EGYÉB QUIRONI VÁROSÁLLAMOK",
+        "quironi-varosallamok",
+        "A tengerpart kisebb hatalmai",
+        "A Quiron-tenger körül kisebb, különálló városállamok és uradalmak osztoznak a partvidéken. Ezek politikai sorsa gyakran változik, a szomszédos hatalmak vetélkedése és a területi háborúk rendszeresen alakítják határaikat. Némelyik kereskedelmi kikötőként, másik vallási vagy katonai központként vált ismertté. A gyűjtőnév nem jelöl egységes szövetséget vagy közös uralkodót.",
+        [
+                "FORMA|Több városállam.",
+                "GAZDASÁG|Tengeri kereskedelem.",
+                "POLITIKA|Helyi hatalmak.",
+                "KULTÚRA|Változatos hagyományok."
+            ],
+        {
+            government: "Önálló kisebb hatalmakról van szó, nem egységes országról. A területi viszonyok gyakori változása jellemző rájuk.",
+            history: "A Quiron-tenger partvidékének helyi konfliktusai összefonódnak a nagy északi hatalmak háborúival."
+        }
+    )
+]),
+
+S("ÖNÁLLÓ HATALMAK", [
+    P(
+        "ERION",
+        "erion",
+        "A Városok Városa",
+        "Erion, a Városok Városa a hajdani Godorai Birodalom fennmaradt központja, és Ynev kalandozóinak egyik legfontosabb találkozóhelye. Negyedeiben különböző népek, vallások és társadalmi rétegek élnek egymás mellett. A Fogadónegyedben található Torozon híres tavernája és a Kapuk tere, a térkapuhálózat fontos csomópontja. A Palotanegyed, a kereskedelmi dokkok és a Nekropolisz egészen eltérő arcait mutatják ugyanannak a városnak.",
+        [
+                "JELLEG|Kozmopolita város.",
+                "NEVEZETESSÉG|Kapuk Tere.",
+                "FOGADÓ|Torozon tavernája.",
+                "KÜLÖNLEGESSÉG|Nekropolisz."
+            ],
+        {
+            history: "Erion a Godorai Birodalom örökségét őrzi. Később a kalandozók, kereskedők és vallási rendek egyik központjává vált.",
+            people: "A városban sok nép, vallás és foglalkozás képviselői megtalálhatók. A társadalmi különbségek az egyes városnegyedek jellegében is megmutatkoznak.",
+            trivia: "A Kapuk tere a térmágia egyik nevezetes központja. A nekropolisz sajátos túlvilági és papi kapcsolatai miatt is híres."
+        }
+    ),
+
+    P(
+        "SIRENAR SZÖVETSÉG",
+        "sirenar",
+        "Az északi elfek hatalma",
+        "Sirenar az északi elfek erdővidékének nagy, önálló közössége. Lakói különösen óvják ősi hagyományaikat, és a határokon túli világgal korlátozott kapcsolatot tartanak. Az idegeneket nem fogadják szívesen az erdők mélyén, a terület védelmében pedig kiváló erdőjárók és harcosok vesznek részt. Az elzárkózás a hosszú életű elf nép fennmaradását is szolgálja.",
+        [
+                "NÉP|Elfek.",
+                "FORMA|Szövetség.",
+                "KULTÚRA|Ősi hagyományok.",
+                "TÁJ|Erdőségek."
+            ],
+        {
+            people: "A sirenari elfek a külvilágtól viszonylag elszigetelten élnek. Hazájukat csak kivételes okból hagyják el.",
+            schools: "Az erdőjárók és más elf harcosok ismeretei az erdők védelmét és a közösség fennmaradását szolgálják."
+        }
+    ),
+
+    P(
+        "KAHRE",
+        "kahre",
+        "A különös gépezetek városa",
+        "Kahre a Zedur hegységben fekvő, technikai tudásáról ismert városállam. Mesterei szokatlan gépezeteket, finom mechanikai szerkezeteket és mérnöki találmányokat készítenek. Népességében az emberek mellett sok gnóm él. Gilron tisztelete és a műszaki alkotás megbecsülése különösen erős összefüggést mutat a város életében.",
+        [
+                "FORMA|Városállam.",
+                "TUDÁS|Gépészet.",
+                "NÉPEK|Emberek és gnómok.",
+                "VALLÁS|Gilron."
+            ],
+        {
+            government: "A városállam berendezkedésében a technikai tudás és a mesterségek fontos szerepet töltenek be.",
+            religion: "Gilron tisztelete Kahre egyik jellegzetessége. A kézművesség, mérnökség és vallási hagyomány összekapcsolódik."
+        }
+    ),
+
+    P(
+        "RIEGOY ÁLLAMOK",
+        "riegoy",
+        "A tengeri városállamok vidéke",
+        "A Riegoy-öböl keleti partján kisebb városállamok szövetsége található. Elszigetelt fekvése és szerényebb gazdasági ereje miatt a szövetség nem tartozik Észak-Ynev nagyhatalmai közé. Helyi hagyományaikban a pyarroni istenek tisztelete sajátos alakban maradt fenn. Politikai életükhöz a Barrakudák tolvajcéh befolyásáról is szólnak történetek.",
+        [
+                "FORMA|Városállamok.",
+                "GAZDASÁG|Kereskedelem.",
+                "JELLEG|Elszigetelt államszövetség.",
+                "KULTÚRA|Sokszínű tengeri közösségek."
+            ],
+        {
+            government: "Önálló városi közösségek együttműködéséről van szó. A helyi hatalom és a tolvajcéhek befolyása sajátos viszonyokat alakít ki.",
+            religion: "A pyarroni panteon istenségeit helyi nevükön és helyi szokások szerint is tisztelik."
+        }
+    ),
+
+    P(
+        "ALIDAR",
+        "alidar",
+        "A hírhedt kereskedőváros",
+        "Alidar független, gazdag városállam Észak-Yneven. Hírnevét részben a rabszolgasághoz és a mágikus befolyásoláshoz kapcsolódó kereskedelme adja. Az ország előkelői és kereskedői olyan különleges árukkal is foglalkoznak, amelyek más ynevi államokban komoly erkölcsi és politikai vitákat váltanak ki. A város hatalma ezért nem pusztán a hagyományos árumozgáson alapul.",
+        [
+                "FORMA|Városállam.",
+                "JELLEG|Független városállam.",
+                "GAZDASÁG|Mágikus befolyásoláshoz kötődő kereskedelem.",
+                "TÁJ|Észak-Ynev."
+            ],
+        {
+            government: "Alidar önálló városállam. Kereskedelmi jelentőségében a mágiával összefüggő, másutt vitatott szolgáltatások is szerepet játszanak.",
+            trivia: "A város különösen hírhedt a mágikusan befolyásolt rabszolgák kereskedelme miatt."
+        }
+    ),
+
+    P(
+        "EMREAL",
+        "emrelin",
+        "Az amazonok országa",
+        "Emreal Észak-Ynevnek az emrelin amazonokhoz kötődő országa. Önálló női harcos hagyományairól és sajátos társadalmi szokásairól ismert. Az itt élők életét nem lehet pusztán valamely északi birodalom szokásaival leírni: külön hagyományt őriznek. Az amazonok világa saját hagyományokra épül; politikai viszonyaikat más északi államokhoz mérve nem lehet egyszerűen leírni.",
+        [
+            "JELLEG|Az amazonok országa.",
+            "NÉPESSÉG|Emrelin amazonok.",
+            "HADERŐ|Harcosnők és íjászok.",
+            "KULTÚRA|Önálló, ősi hagyományok."
+        ],
+        {
+            government: "Az emrelin amazonok önálló harcos közösségekben őrzik szokásaikat és saját társadalmi hagyományaikat.",
+            people: "Az amazonok társadalma és katonai szerepe sajátos, a környező emberi államok lovagi rendszereitől eltérő rendet követ.",
+            trivia: "Az emrelin elnevezés a helyi amazonkultúrához kapcsolódik."
+        }
+    )
+]),
+
+S("PEREMVIDÉKEK", [
+    P(
+        "KELETI BARBÁR VIDÉKEK",
+        "keleti-barbarok",
+        "A törzsi fejedelemségek határvidéke",
+        "A keleti barbár vidékeken egymástól eltérő törzsi közösségek élnek, elsősorban a Sinemos-tenger déli partvidékéhez kapcsolódó hegyek között. Életükben a vadászat, a halászat és a tengerhez kötődő portyák fontos szerepet játszanak. A törzsek hierarchikus rendjében a kán vezetése meghatározó lehet. A Zászlóháborúkban egyes közösségeik Toron oldalán vonultak hadba.",
+        [
+                "FORMA|Több törzsi közösség.",
+                "KULTÚRA|Nomád hagyományok.",
+                "HADERŐ|Törzsi harcosok.",
+                "POLITIKA|Változó szövetségek."
+            ],
+        {
+            government: "Nem egyetlen városi ország, hanem törzsi közösségek vidéke. A helyi uralmi rend kánok és törzsi vezetők tekintélyére épül.",
+            people: "Vadászatból, halászatból és portyázásból élő népek lakják. Hagyományaik a keleti peremvidékhez kötődnek."
+        }
+    ),
+
+    P(
+        "NIARE",
+        "niare",
+        "A császárok elzárkózó birodalma",
+        "Niare az észak-ynevi keleti kultúrák közé tartozó, elzárkózó ország. Vallási és szellemi hagyományaiban Kaoraku, a Fekete Sárkány tisztelete különösen fontos. A Slan-úthoz kapcsolódó pszíhasználat és harcművészeti tudás eredetét is ehhez a kulturális térséghez kötik. Niare különbözik a szigetországi Enoszuke hagyományaitól, még ha távol-keleti eredetű vonásokat egyaránt őriznek is.",
+        [
+                "FORMA|Császárság.",
+                "KULTÚRA|Keleti örökség.",
+                "HADERŐ|Császári katonák.",
+                "JELLEG|Elzárkózó birodalom."
+            ],
+        {
+            religion: "Kaorakut, a Fekete Sárkányt tisztelik. A vallás és a szellemi önfegyelem összefonódik az ország hagyományaival.",
+            schools: "A Slan-út pszí- és harcművészeti gyakorlata különösen jelentős kapcsolódási pont."
+        }
+    ),
+
+    P(
+        "ENOSZUKE",
+        "enoszuke",
+        "A távoli szigetország",
+        "Enoszuke, az Ég Alatti Birodalom a Jindao-tenger egyik nagy szigetén kialakult keleti állam volt. A niarei eredetű Enogai Watan és követői P. sz. 1176-ban alapították; uralkodója a tennó címet viselte. P. sz. 3699-ben beteljesedett a hódoltatott riana-aték átka, és a birodalom nagy pusztítás közepette összeomlott. A Hetedkor későbbi évtizedeiben így inkább elveszett hazaként és diaszpóraként emlékeznek rá.",
+        [
+            "ÁLLAPOT|P. sz. 3699-ben elpusztult birodalom.",
+            "EREDET|Niarei gyökerek.",
+            "URALKODÓ|Tennó.",
+            "KATASZTRÓFA|A riana-aték átkához kötik."
+        ],
+        {
+            history: "A birodalom alapítását P. sz. 1176-ra, pusztulását 3699-re teszik. A két esemény nem azonos a XIV. Zászlóháború eseményeivel.",
+            people: "A túlélők és kivándorlók a külvilágban tovább örökíthetik az enoszukei hagyományokat.",
+            religion: "Keleti istenségek és helyi hagyományok jellemezték a birodalom vallását."
+        }
+    ),
+
+    P(
+        "NYUGATI VÁROSÁLLAMOK",
+        "nyugati-varosallamok",
+        "A kisebb nyugati hatalmak",
+        "Az Ekbír-sivatag térségében elszigetelt városi és törzsi közösségek alakultak ki, távol Észak-Ynev legismertebb hatalmi központjaitól. A nyugati vidékeket bemutató játékosvilág-összeállítások a Salamboo Kereskedelmi Szövetséget, a Drake Királyságot és az Emlékező Kánságot nevezik meg. Ezekről a területekről lényegesen kevesebb ellenőrizhető, részletes adat áll rendelkezésre, mint Toronról vagy az Északi Szövetségről.",
+        [
+            "TÉRSÉG|Ekbír-sivatag és környéke.",
+            "HATALMAK|Salamboo, Drake, Emlékező Kánság.",
+            "JELLEG|Elszigetelt, eltérő közösségek.",
+            "FORRÁSHELYZET|Főleg rövid ismertetők."
+        ],
+        {
+            history: "A nyugati települések múltjáról és pontos politikai kapcsolatairól nem áll rendelkezésre mindenhol részletes, egymással összhangban álló kiadványanyag.",
+            trivia: "Az itt felsorolt államok egyes ismertetései rendezvényes és rajongói világösszefoglalókon alapulnak; nem tekinthetők teljes államlexikonnak."
+        }
+    ),
+
+    P(
+        "SALAMBOO KERESKEDELMI SZÖVETSÉG",
+        "salamboo",
+        "A wierek kereskedővárosai",
+        "Salamboo a nyugati, Ekbír-sivataghoz kapcsolódó államvilág egyik kereskedelmi szövetségeként szerepel a rövid ynevi országismertetőkben. Az ide tartozó közösségek erejét nem egyetlen király vagy hadsereg, hanem a városok közötti árucsere és a kereskedői érdekek adják. A wiérekhez fűződő történetek a régió sajátos hangulatának részei, ám a belső államrend részletei forrásonként eltérhetnek.",
+        [
+            "FORMA|Kereskedelmi szövetség.",
+            "HELY|Nyugat-Ynev, Ekbír térsége.",
+            "GAZDASÁG|Kereskedővárosok kapcsolatai.",
+            "FORRÁSHELYZET|Rövid, másodlagos ismertetés."
+        ],
+        {
+            government: "Az itt ismert forrásanyag Salamboo nevét kereskedőszövetségként adja meg, de a részt vevő városok pontos listáját nem egységesen részletezi.",
+            trivia: "A wiérekhez kötődő történetek mellett a szövetség kereskedővárosainak lakossága és szervezete kevéssé részletezett."
+        }
+    ),
+
+    P(
+        "DRAKE KIRÁLYSÁG",
+        "drake-kiralysag",
+        "A fehér lovagok országa",
+        "A Drake Királyság a nyugati ynevi államok között említett, lovagi hagyományokkal azonosított kisebb hatalom. A névhez a fehér lovagok motívuma kapcsolódik, amely megkülönbözteti a szomszédos kereskedő- és törzsi közösségektől. A királyság történelmének, uralkodóinak és határainak részletei a széles körben hozzáférhető világanyagban kevésbé kidolgozottak, ezért ez az ismertető csak a biztosabb alapvonásokat foglalja össze.",
+        [
+            "FORMA|Királyság.",
+            "TÉRSÉG|Nyugat-Ynev.",
+            "HAGYOMÁNY|Fehér lovagok.",
+            "FORRÁSHELYZET|Kevés részletes leírás."
+        ],
+        {
+            schools: "A fehér lovagokként emlegetett hagyomány a királyság legismertebb sajátossága.",
+            trivia: "Az uralkodóház és az állami intézmények történetéről csak töredékes leírások ismertek."
+        }
+    ),
+
+    P(
+        "EMLÉKEZŐ KÁNSÁG",
+        "emlekezo-kansag",
+        "A múlt őrzőinek földje",
+        "Az Emlékező Kánság a nyugati államvidék egyik, nomád hagyományokhoz kötött politikai közössége. Neve a múlt, az elődök és a szóbeli emlékezet jelentőségét hangsúlyozza. A rendelkezésre álló rövid világismertetők a Kánságot Salamboo és Drake mellett sorolják fel, de részletes történetét és uralkodói névsorát nem közlik. Ezért itt a származtatott, nem bizonyított részletek helyett a régióban betöltött szerepe jelenik meg.",
+        [
+            "FORMA|Kánság.",
+            "TÉRSÉG|Nyugati ynevi államvidék.",
+            "HAGYOMÁNY|Nomád és emlékezeti kultúra.",
+            "FORRÁSHELYZET|Korlátozott részletesség."
+        ],
+        {
+            government: "A kánság megnevezés törzsi vagy kán által vezetett hatalmat jelez, de a helyi intézmények pontos leírását nem minden ismertető tartalmazza.",
+            trivia: "A vidék politikai részleteiről a rövid összefoglalókon túl kevés megbízható adat áll rendelkezésre."
+        }
+    )
+]),
+
+S("NEVEZETES HELYEK", [
+    P(
+        "TONGORIA",
+        "tongoria",
+        "Az elfeledett nyugati vadon",
+        "Tongoria Észak-Ynev kevéssé feltárt, nyugat felé eső vidékei közé tartozik. A róla szóló beszámolókban nem valamely nagy birodalom fővárosaként, hanem zárt, sajátos népességű területként jelenik meg. A tongoriaiakról szóló rövid népleírások különös, a megszokott északi embernépektől eltérő vonásokat említenek. A vidék történetéről és politikájáról kevés egységes, részletes adat maradt fenn.",
+        [
+            "JELLEG|Kevéssé ismert terület.",
+            "NÉP|Tongoriaiak említése.",
+            "TÁJ|Északnyugati peremvidék.",
+            "ISMERET|Hiányos történeti adatok."
+        ],
+        {
+            people: "A tongoriaiakról másodlagos játékosösszefoglalók is írnak; ezek alapján nem lehet teljes társadalmi vagy állami szerkezetet rekonstruálni.",
+            trivia: "A világleírás tudatosan nem rendel Tongoriához kitalált uralkodót, várost vagy részletes időrendet."
+        }
+    ),
+
+    P(
+        "ANURIA",
+        "anuria",
+        "Az elszigetelt fennsík",
+        "Anuria a Yigil kősivatagának külvilágtól elzárt fennsíkja. A Summarium nyomán elterjedt legendák szerint Anvariáról származó sárkányszabásúak leszármazottai is élhetnek vagy uralkodhatnak itt, de ezt az utazók nem tudják megbízhatóan ellenőrizni. A vidék különlegessége éppen az elzártság: földrajza ismert töredékekből, lakóinak világa pedig jórészt mondákból rajzolódik ki.",
+        [
+            "TÍPUS|Elszigetelt fennsík.",
+            "HELY|Yigil kősivataga.",
+            "LEGENDA|Anvariai sárkányok utódai.",
+            "ISMERET|Csak töredékes beszámolók."
+        ],
+        {
+            people: "Az Anvariából eredő sárkányutódok hatalmáról szóló történeteket az ynevi utazók legendaként ismerik.",
+            history: "A fennsík elzártsága miatt az ottani hatalom időrendjéről nincsen egységesen ismert krónika."
+        }
+    ),
+
+    P(
+        "DOARDON-HEGYSÉG",
+        "doardon",
+        "A rejtett kolostorok vidéke",
+        "A Doardon-hegység Észak-Ynev elzárt, nehezen járható hegyvidékei közé tartozik. A magas csúcsokat szurdokok és elszigetelt völgyek választják el egymástól; a táj természetes menedéket adhat a külvilágtól visszahúzódó közösségeknek. Egyes világismertetések rejtőzködő rendeket és a Titkos Szektához kapcsolódó hagyományokat említenek, de ezek pontos helye és története nem minden forrásban azonos.",
+        [
+            "TÍPUS|Északi hegység.",
+            "TÁJ|Magas csúcsok, elszigetelt völgyek.",
+            "HAGYOMÁNY|Rejtett közösségekről szóló hírek.",
+            "BIZONYOSSÁG|Részben töredékes adatanyag."
+        ],
+        {
+            trivia: "A Doardon rejtett közösségei és a Shanice M.A.G.U.S.-kolostora külön hagyományokhoz kapcsolódnak.",
+            history: "A világtól elszigetelt kolostorokról és rendekről szóló információk részletessége eltérő."
+        }
+    ),
+
+    P(
+        "SHANICE-HEGYSÉG",
+        "shanice",
+        "A krónikák zord hegye",
+        "A Shanice-hegység elszigetelt északi vonulatát mindenekelőtt a M.A.G.U.S. krónikaíró szerzeteseinek titkos kolostora tette ismertté. A rend Ynev kalandozóinak tetteit, útjait és sorsfordulóit igyekszik megörökíteni egy folyamatosan gyarapodó műben. Magáról a kolostorról kevés utazó beszélhet biztos ismerettel, ezért a róla szóló történeteket nagyfokú titokzatosság övezi.",
+        [
+            "TÍPUS|Elzárt hegység.",
+            "NEVEZETESSÉG|A M.A.G.U.S. kolostora.",
+            "TUDÁS|Kalandozók krónikái.",
+            "HAGYOMÁNY|Titkos szerzetesrend."
+        ],
+        {
+            history: "A rend a krónikák szerint már hosszú ideje jegyzi a kalandozók történeteit. A kolostorhoz eljutók ritkasága magyarázza a hely homályos hírnevét.",
+            schools: "A szerzetesek tevékenysége történeti megfigyelés és krónikaírás; nem általános varázslóiskola."
+        }
+    ),
+
+    P(
+        "TRAIDLAN-HEGYSÉG",
+        "traidlan-hegyseg",
+        "Tarin és az északi hercegségek hegyei",
+        "A Traidlan-hegység Észak-Ynev nagy hegyvidéki rendszereinek része, amelynek völgyeiben emberi települések, meredekebb vonulataiban pedig a törpék ősi bányászati hagyományai jelennek meg. A kő és az ércek kitermelése a környező államok gazdaságában is szerepet játszik. A hegység nem azonos Tiadlan királyságával, még ha a két név hangzása hasonló is.",
+        [
+            "TÍPUS|Hegyvonulat.",
+            "NÉPEK|Törpe és emberi közösségek.",
+            "MESTERSÉG|Ércbányászat, kőművesség.",
+            "MEGKÜLÖNBÖZTETÉS|Nem Tiadlan állama."
+        ],
+        {
+            people: "A hegységhez kötődnek a törpék hegyi települései és mesterségei.",
+            trivia: "A Traidlan-hegység nevét könnyű összetéveszteni Tiadlan királyságával; két külön fogalomról van szó."
+        }
+    ),
+
+    P(
+        "ZEDUR-HEGYSÉG",
+        "zedur",
+        "A gnómok és mérnökök vidéke",
+        "A Zedur-hegység a nevezetes kahrei városállam természeti környezete. Hegyeinek kincseit és nyersanyagait a bányászok és kézművesek hasznosítják, míg Kahre mesterei a technikai tudás és a finommechanika különös ynevi hagyományát fejlesztik. A régióban gnóm közösségek is élnek. A táj jelentőségét ezért nemcsak a hegylánc természete, hanem a hozzá kapcsolódó mérnöki kultúra adja.",
+        [
+            "TÍPUS|Hegység.",
+            "KÖZPONT|Kahre városállama.",
+            "MESTERSÉG|Bányászat és gépészet.",
+            "NÉPEK|Gnómok és emberek."
+        ],
+        {
+            government: "Kahre önálló városállam a hegység térségében; nem egy teljes hegységet uraló, egységes ország.",
+            schools: "A kahrei mesterek mechanikai szerkezetei és Gilron-kultusza a terület legismertebb hagyományai."
+        }
+    ),
+
+    P(
+        "EDIOMAD",
+        "ediomad",
+        "Az aquirok ősi titkainak vidéke",
+        "Ediomad hegyei alatt az aquirokhoz kötött, hatalmas és veszélyes föld alatti üregrendszer húzódik. A világanyag itt a legősibb népek mágiáját, elfeledett építményeit és a Világfa gyökereihez kapcsolódó legendákat idézi fel. A hely nem hétköznapi állam vagy kereskedőváros: az odamerészkedő kalandozók számára a túlélés, az ismeretlen hatalom és a tiltott tudás próbája.",
+        [
+            "TÍPUS|Hegyek alatti mélyvilág.",
+            "NÉPEK|Ősi aquir közösségek.",
+            "HAGYOMÁNY|A Világfa gyökerei.",
+            "VESZÉLY|Elzárt katakombák és ősi mágia."
+        ],
+        {
+            history: "A helyhez kötődő aquirok Ynev legrégebbi népei közé tartoznak; velük kapcsolatban a világmagyarázatok sok mitikus részletet őriznek.",
+            trivia: "A krónikák elsősorban veszélyes föld alatti labirintusként és az ősi aquir hagyományok helyszíneként említik Ediomadot."
+        }
+    ),
+
+    P(
+        "ELÁTKOZOTT VIDÉK",
+        "elatkozott-videk",
+        "Orwella pusztításának öröksége",
+        "Az Elátkozott vidék Észak-Ynev egyik legveszélyesebb, mágiától és ősi pusztításoktól torzult tája. A kyr örökség és Orwella, a Rettenet Asszonya elleni küzdelem emléke kapcsolódik hozzá. Ingatag mocsarak, romok, természetellenes lények és a világ rendjét meghazudtoló jelenségek teszik hírhedtté. Nem egyszerű lakatlan pusztaság, hanem a régi korszakok sebeit magán viselő terület.",
+        [
+            "TÍPUS|Elátkozott északi térség.",
+            "MÚLT|Kyr örökség és Orwella.",
+            "VESZÉLY|Természetellenes lények és mágia.",
+            "TÁJ|Mocsarak, romok és torzult vidék."
+        ],
+        {
+            history: "A vidék története az Orwella körüli ősi konfliktusokhoz kötődik, különösen a kyr kor emlékeihez.",
+            trivia: "A változó táj és a természetellenes jelenések világleíró motívumok, nem hétköznapi földrajzi jelenségek."
+        }
+    ),
+
+    P(
+        "BERIQUEL",
+        "beriquel",
+        "Az elveszett népek szigete",
+        "Beriquel, amelyet egyes források Bórog néven is említenek, Ynev északi peremén fekvő zord, sziklás sziget. A tarini törpék eredetmondáiban őshazaként szerepel, más történetek ősi emberi népek és rejtélyes hatalmak nyomait kapcsolják hozzá. Belsejének nagy része alig feltárt; a régió szerepe jóval több egy ködös szigetnél, mert számos nép múltjához vezet vissza.",
+        [
+            "TÍPUS|Északi sziget.",
+            "MÁS NÉV|Bórog.",
+            "MÚLT|A tarini törpék őshazája.",
+            "JELLEG|Zord partok, rejtett belső területek."
+        ],
+        {
+            history: "A törpék régi hagyományai Beriquelhez kötik népük kivándorlását. A sziget sorsa ősi földrajzi átalakulásokhoz is kapcsolódik.",
+            people: "A szigeten élő népekről eltérő részletességű legendák maradtak fenn; a belső vidékeket kevesen ismerik."
+        }
+    ),
+
+    P(
+        "QUIRON-TENGER",
+        "quiron-tenger",
+        "Észak kereskedelmének tengere",
+        "A Quiron-tenger, más néven Quironeia, Észak-Ynev nagy beltengere és kereskedelmi útvonalainak egyik legfontosabb csomópontja. Partjain Toron, Abaszisz és sok kisebb városállam vetélkedik kikötőkért, vámbevételekért és tengeri befolyásért. A szigetek, kereskedőhajók, hadiflották és kalózok világa összeköti, de gyakran szembe is állítja az északi hatalmakat.",
+        [
+            "TÍPUS|Északi beltenger.",
+            "MÁS NÉV|Quironeia.",
+            "GAZDASÁG|Hajózás és kikötői kereskedelem.",
+            "KONFLIKTUS|Flották és partvidéki hatalmak."
+        ],
+        {
+            government: "A tenger nem politikai egység; partvidékén nagyhatalmak, városállamok és különböző szigeti közösségek osztoznak.",
+            history: "A Zászlóháborúk és a quironi városok viszályai gyakran tengeri hadműveleteket is eredményeznek."
+        }
+    ),
+
+    P(
+        "AZ ORÁKULUMOK",
+        "orakulumok",
+        "Az ősi jósdák",
+        "A Quiron-tenger átellenes partvidékein két legendás jóshelyről, az Orákulumokról beszélnek. A hagyomány szerint már az ősidőkben is léteztek, és a múlt, a jelen és a lehetséges jövő összefüggéseit minden halandónál mélyebben ismerik. Jóslataikért különös, előre meghatározott ellenszolgáltatást kérnek, semlegességüket pedig a legendák szerint éppen tudásuk és sajátos szabályaik őrzik.",
+        [
+            "TÍPUS|Két legendás jóshely.",
+            "TÉRSÉG|A Quiron-tenger két oldala.",
+            "TUDÁS|Jóslatok és titkos összefüggések.",
+            "FIZETSÉG|Különleges ellenszolgáltatás."
+        ],
+        {
+            history: "Az Orákulumok eredetét a hagyomány az első korokig vezeti vissza; ez vallási-legendaszerű adat, nem ellenőrzött évszám.",
+            trivia: "A jóshelyek függetlenségéről szóló történetekben a „hagyomány szerint” megjelölés fontos."
+        }
+    ),
+
+    P(
+        "M.A.G.U.S. KOLOSTOR",
+        "magus-kolostor",
+        "A kalandozók krónikáinak őrzői",
+        "A Shanice-hegység mélyén rejtőző M.A.G.U.S.-kolostor a játék címének világon belüli magyarázatához kapcsolódik. A szerzetesek a kalandozók származását, tetteit és nagy sorsfordulóit gyűjtik össze a folyamatosan bővülő krónikában, a Miracle Adeptia Guns Urrus Sorratéban. A rend eredetét és módszereit homály övezi; a kolostorba bejutni a történetek szerint rendkívüli kiváltság.",
+        [
+            "TÍPUS|Rejtett szerzeteskolostor.",
+            "HELY|Shanice-hegység.",
+            "KRÓNIKA|Miracle Adeptia Guns Urrus Sorrate.",
+            "FELADAT|Kalandozók tetteinek megörökítése."
+        ],
+        {
+            history: "A rend a korai forrásokban Dreinához kapcsolódó hagyományból indul ki, ám később elsősorban a krónikaírás vált küldetésévé.",
+            schools: "A szerzetesek nem minden kalandozót fogadnak személyesen; történeteiket saját, rejtélyes módszereikkel is kutatják."
+        }
+    )
+])
+
+];
+
+/* ======================================
+   DÉL-YNEV – ÚJ STRUKTÚRA
+   5 CSOPORT / 25 HELYSZÍN
+
+   Körülbelül P. sz. 3710.
+====================================== */
+
+const southSections = [
+
+/* --------------------------------------
+   1. ÁTTEKINTÉS
+-------------------------------------- */
+
+S("ÁTTEKINTÉS", [
+
+    P(
+        "DÉL-YNEV",
+        "del-ynev",
+        "Birodalmak, szövetségek és ősi vallások vidéke",
+        "Dél-Ynev földjén a hajdani Godoni Birodalom emléke és későbbi királyságok, városállamok, vallási hatalmak öröksége találkozik. A pyarroni hit jelentős központtá vált, ám Krán, Shadon, Gorvik és az Ibara eltérő kultúrái is meghatározzák a vidéket. A Dúlás során Ó-Pyarron elpusztult, később pedig a Manifesztációs háború rázta meg az ibarai államokat. Az országok ma is különböző politikai és vallási hagyományokat követnek.",
+        [
+            "KORSZAK|Hetedkor, a Dúlás után.",
+            "HATALMAK|Pyarron, Krán, Shadon, Gorvik és más államok.",
+            "VALLÁS|Pyarroni panteon, Domvik, Sogron és helyi kultuszok.",
+            "NÉPEK|Shadoniak, gorvikiak, dzsadok és más közösségek."
+        ],
+        {
+            history: "Dél múltjának nagy birodalmai között Godon különleges helyet foglal el. A Dúlás és a Manifesztációs háború a Hetedkor meghatározó fordulópontjai.",
+            government: "Dél-Ynev nem egységes állam: királyságok, vallási központok, hercegségek, városszövetségek és sivatagi emírségek osztoznak rajta.",
+            people: "Sokféle emberi nép és más közösség.",
+            religion: "Pyarroni istenek, Domvik, Sogron és más vallási hagyományok.",
+            trivia: "A bemutató körülbelül P. sz. 3710 állapotát veszi alapul."
+        }
+    )
+
+]),
+
+/* --------------------------------------
+   2. PYARRONI ÁLLAMKÖZÖSSÉG
+-------------------------------------- */
+
+S("PYARRONI ÁLLAMKÖZÖSSÉG", [
+
+    P(
+        "PYARRONI ÁLLAMKÖZÖSSÉG",
+        "pyarroni-allamkozosseg",
+        "A közös hit és érdek összetartó ereje",
+        "A Pyarroni Államközösség különböző dél-ynevi államok vallási, kulturális és politikai együttműködése. Kapcsolataik egyik alapja a pyarroni panteon, de tagjaik nem alkotnak egyetlen egységes királyságot. A Dúlás P. sz. 3676-ban elpusztította a régi szent várost, ezért a közösség új központot teremtett Új-Pyarronban. A szövetségi tagság és egyes országok pontos jogállása korszakonként változhat.",
+        [
+            "JELLEG|Államok politikai és vallási együttműködése.",
+            "KÖZPONT|Pyarron vallási intézményei.",
+            "ELLENFÉL|A déli fenyegetések, különösen Krán.",
+            "KULTÚRA|Pyarroni panteon és lovagrendek."
+        ],
+        {
+            history: "A Dúlás után Új-Pyarron lett a vallási élet meghatározó központja; a környező államok kapcsolatai viszont nem mindig azonosak minden korszakban.",
+            government: "A közösség önálló államok együttműködésére épül, nem központosított birodalom.",
+            religion: "A pyarroni panteon több ország intézményeit és kultúráját köti össze."
+        }
+    ),
+
+    P(
+        "PYARRON",
+        "pyarron",
+        "A pyarroni hit szíve",
+        "Új-Pyarron a Dúlásban elpusztult Ó-Pyarron utód-városállama és a pyarroni hit egyik legfontosabb központja. A Gályák-tengerének partján emelkedett fel, és az Államközösség vallási, politikai intézményeinek ad otthont. Templomai, rendházai és papi közösségei sok dél-ynevi ország életére hatást gyakorolnak. Az új város nem azonos a korábban megsemmisült Ó-Pyarronnal.",
+        [
+            "VALLÁS|A pyarroni panteon.",
+            "TÖRTÉNELEM|Ó-Pyarron pusztulása.",
+            "KÖZPONT|Új-Pyarron.",
+            "INTÉZMÉNYEK|Templomok, rendházak és iskolák."
+        ],
+        {
+            history: "Ó-Pyarron P. sz. 3676-ban pusztult el a Dúlás során. Új-Pyarron lett a közösség új vallási és politikai központja.",
+            religion: "A pyarroni panteon tisztelete határozza meg a város közéletét. Számos papi és paplovagi rend rendelkezik itt központtal vagy rendházzal.",
+            schools: "Papi, paplovagi és tudományos hagyományok.",
+            trivia: "Ó-Pyarron és Új-Pyarron nem ugyanaz a történelmi helyszín.",
+            government: "Teokratikus városállam, amelynek vallási intézményei kiemelt jelentőségűek."
+        }
+    ),
+
+    P(
+        "HAT VÁROS",
+        "hat-varos",
+        "Önálló városok délvidéki szövetsége",
+        "A Hat Város a Gályák-tengerének partján létrejött, kereskedelemre és tengeri kapcsolatokra épülő állam. A történelmi szövetséget Armen, Haddarennim, Immyn Hassyn, Equassel, Quesserthol és Sheradrat alkotja. Központja Equassel, lakóinak életében a hajózás és a külső megjelenésre fordított figyelem is jelentős. Vallásukban Antoh tisztelete különösen elterjedt.",
+        [
+            "FORMA|Városszövetség.",
+            "POLITIKA|Önálló városi vezetés.",
+            "GAZDASÁG|Piacok, műhelyek és kereskedelmi utak.",
+            "KAPCSOLAT|Pyarroni kulturális és politikai világ."
+        ],
+        {
+            government: "Szövetségi jellegű városi intézmények.",
+            people: "Sokszínű kereskedő- és városi közösségek.",
+            trivia: "A Gyöngykeresők nevű fejvadászklán és a dipada nevű fegyver is a vidék nevezetes hagyományai közé tartozik.",
+            history: "Hat város egykori szövetségéből jött létre az állam. A városok továbbra is fontos részei az ország szerkezetének.",
+            religion: "Antoh tisztelete elterjedt a tengeri kereskedelemből élő lakosság körében."
+        }
+    ),
+
+    P(
+        "LAR-DOR",
+        "lar-dor",
+        "A tudomány és mágia központja",
+        "Lar-Dor a dél-ynevi mágikus műveltség egyik legnevezetesebb központja, központi városa Syenas. Varázslóiskolája a magas mágia tanulmányozására ad lehetőséget, de a nekromancia nem tartozik az itt oktatott diszciplínák közé. A képzés kalandozók számára is nyitva állhat. Lar-Dor hagyományai élesen elkülönülnek az észak-ynevi Doran mágikus iskoláitól.",
+        [
+            "JELLEG|Mágikus és tudományos központ.",
+            "TUDÁS|Varázslói tanulmányok és kutatás.",
+            "KULTÚRA|Írástudók és mesterek.",
+            "KAPCSOLAT|A pyarroni kulturális világ."
+        ],
+        {
+            schools: "Lar-Dor varázslóiskolája a magas mágia tanításáról nevezetes. A nekromancia tanítása nem része a képzésnek.",
+            trivia: "Lar-Dor nem azonos az észak-ynevi Dorannal.",
+            government: "Az ország központja Syenas; a város és a mágikus intézmények története összefonódik."
+        }
+    ),
+
+    P(
+        "VIADOMO",
+        "viadomo",
+        "A pyarroni világhoz kapcsolódó délvidéki állam",
+        "Viadomo a Salumion-hegység fontos hágóját őrző erődített állam. Várát az Oroszlánszív Lovagrend székhelyeként ismerik, és Dreina tiszteletéhez kötődik. A rend tagjai a pyarroni világ védelmében különleges szerepet vállalnak. A viadomoi bankházak gazdasági tekintélyre is szert tettek, az országban pedig az átlagosnál több khál él.",
+        [
+            "FÖLDRAJZ|Salumion hágójának őrhelye.",
+            "LOVAGREND|Oroszlánszív Lovagrend.",
+            "VALLÁS|Dreina tisztelete.",
+            "GAZDASÁG|Viadomoi bankházak."
+        ],
+        {
+            history: "A hegyi hágó ellenőrzésére emelt vár az Oroszlánszív Lovagrend központja és stratégiai őrhely.",
+            religion: "Dreina tisztelete az itteni lovagrendi hagyományokhoz kötődik.",
+            people: "A vidék lakói között a khálok jelenléte is nevezetes.",
+            government: "Viadomo önálló állami berendezkedését a lovagrendi és védelmi szerep határozza meg."
+        }
+    ),
+
+    P(
+        "PREDOC",
+        "predoc",
+        "A predoci lovagok hercegsége",
+        "Predoc dél-ynevi hercegség, amelynek lovagi hagyományai és nemesi vérteslovassága a Pyarroni Államközösség körében is nevezetes. A katonai nevelés és a fegyveres szolgálat fontos szerepet kap az országban. A Dúlás közvetlen pusztításától megkímélt hercegség a pyarroni világ támasza maradt. Predoc borairól, lovairól és udvari kultúrájáról is ismert.",
+        [
+            "ÁLLAMFORMA|Hercegség.",
+            "HADERŐ|Nemesi vérteslovasság.",
+            "HAGYOMÁNY|Lovak és lovagi nevelés.",
+            "TÖRTÉNELEM|Megmenekült a Dúlás közvetlen pusztításától."
+        ],
+        {
+            government: "Hercegi vezetésű ország, haderejének fontos részét a nemesi vérteslovasság alkotja.",
+            schools: "A predoci vértes lovasság a hercegség jellegzetes haderőneme.",
+            history: "Predoc és Edorl megmenekült a Dúlás közvetlen pusztításától. Terményük és haderejük az Államközösség támaszává vált.",
+            people: "A lovak, borok és nemesi lovas hagyományok Predoc közismert sajátosságai."
+        }
+    ),
+
+    P(
+        "EDORL",
+        "edorl",
+        "A déli szövetséges állam",
+        "Edorl Predoc ikerhercegsége, együtt az Államközösség fontos élelmiszer-termelő vidékei közé tartoznak. Edorl elsősorban a gabona, gyümölcs és más mindennapi termények előállításában erős. Hadserege főként gyalogosokra és számszeríjászokra támaszkodik, nem a predoci nemesi lovasság mintáját követi. A Dúlás elkerülte a két hercegséget, így gazdasági erejük fennmaradt.",
+        [
+            "ÁLLAMFORMA|Hercegség.",
+            "KAPCSOLAT|Pyarroni világ és déli szövetségek.",
+            "KULTÚRA|Délvidéki hagyományok.",
+            "HADERŐ|Talpasok és számszeríjászok."
+        ],
+        {
+            history: "Edorl és Predoc területét a Dúlás nem pusztította el. Gazdasági hátországként mindkét állam kiemelkedő szerepet tölt be.",
+            trivia: "A térség fejedelmeinek és hercegeinek szövetségi kapcsolatai a különböző korszakokban módosultak.",
+            people: "A földművelés, gyümölcstermesztés és az élelmiszer-ellátás az ország jellegzetes tevékenysége.",
+            schools: "Az edorli haderőben a talpasok és számszeríjászok hangsúlyosak."
+        }
+    ),
+
+    P(
+        "SYBURR",
+        "syburr",
+        "Délvidéki védelem és határpolitika",
+        "Syburr a délvidék egyik harcias határállama, amelyet shadoni származású zsoldosok alapítottak. A Három Pajzs együttműködésében fontos szerepet játszott a pyarroni világ védelmében, különösen a nomád fenyegetésekkel szemben. Vörös sárkányos címere, vértes gyalogosai és kevert vallási hagyományai különböztetik meg a szomszédos országoktól. A pyarroni vallás mellett Domvik tiszteletének nyomai is fennmaradtak.",
+        [
+            "EREDET|Shadoni zsoldosok alapítása.",
+            "HADERŐ|Vértes gyalogosok.",
+            "CÍMER|Vörös sárkány.",
+            "VALLÁS|Pyarroni hit és Domvik-hagyományok."
+        ],
+        {
+            history: "Shadoni zsoldosok alapították az országot. A Három Pajzs együttműködésében a határvédelem egyik szereplője.",
+            government: "Saját állami intézmények.",
+            trivia: "Syburr a délvidék történetének több korszakában is a pyarroni védelem egyik fontos állama volt.",
+            religion: "A pyarroni vallás mellett Domvik tiszteletéhez kötődő hagyományok is megjelennek.",
+            schools: "Syburr nevezetes fegyveresei a vértes gyalogosok."
+        }
+    ),
+
+    P(
+        "SEMPYER",
+        "sempyer",
+        "A délvidéki államrendszer része",
+        "Sempyer a Három Pajzs Szövetség erődített állama, amelyet a nomádjárások elleni védelemre szántak. Hatalmas erődítéseinek kialakításában tarini törpe mesterek is részt vettek. A Dúlás során az ország településeinek többsége elpusztult, de a főváros erődje fennmaradt. Lakói a pyarroni vallás selmovita irányzatát követik nagy számban.",
+        [
+            "VÉDELEM|Nomádjárások ellen emelt várak.",
+            "ÉPÍTŐK|Tarini törpe mesterek.",
+            "TÖRTÉNELEM|A Dúlás súlyos pusztítása.",
+            "VALLÁS|Selmovita pyarroni hagyomány."
+        ],
+        {
+            trivia: "Sempyer erődítései a nomád hadjáratok elleni védekezés emlékei; a Dúlás pusztítása után a fennmaradt várak különösen fontossá váltak.",
+            history: "Sempyer erődítései a nomád hadjáratokkal szembeni védekezés céljából épültek. A Dúlás hatalmas veszteségeket okozott az országnak.",
+            people: "A lakosságban a nomádokkal keveredett közösségek és törpe családok is jelen vannak.",
+            religion: "A pyarroni hit selmovita irányzata különösen elterjedt."
+        }
+    ),
+
+    P(
+        "ENYSMON",
+        "enysmon",
+        "Történelmi déli kapcsolódás",
+        "Enysmon végvárát az Első Nomádjárás után emelték, a nasti nomádokkal kötött béke emlékére. A kezdetben vándorló életmódot követő nép fokozatosan birtokba vette az erőd és környéke földjeit. A térítők hatására az egykori szellemhit mellett egyre nagyobb teret nyert a pyarroni istenek tisztelete. A határvidék lovas hagyományai ma is fontosak.",
+        [
+            "EREDET|A nastiak letelepedéséhez kötődik.",
+            "ERŐD|Nomád béke nyomán emelt végvár.",
+            "HADERŐ|Lovas hagyományok.",
+            "VALLÁS|Régi szellemhit és pyarroni hatás."
+        ],
+        {
+            history: "A végvár egy régi nomád békekötéshez kapcsolódik. Az idők során a letelepedő nastiak politikai és vallási élete is változott.",
+            trivia: "Enysmon történelmi helyzete a nomádjárások, a letelepedés és a pyarroni befolyás változásával alakult.",
+            people: "A nasti hagyományokhoz a könnyűlovas hadviselés kapcsolódik.",
+            religion: "A régi szellemhit helyét nagyrészt a pyarroni panteon isteneinek tisztelete vette át."
+        }
+    )
+
+]),
+
+/* --------------------------------------
+   3. ÖNÁLLÓ HATALMAK
+-------------------------------------- */
+
+S("ÖNÁLLÓ HATALMAK", [
+
+    P(
+        "KRÁN",
+        "kran",
+        "A Sötét Birodalom",
+        "Krán Dél-Ynev egyik legrégibb és legrettegettebb hatalma, amelyet a Kráni Gyűrű hegyrendszere övez. A birodalom kívülről egységesnek tűnhet, de Külső, Középső és Tiltott Tartományokra tagolódik, és belső rendje eltér a külvilág megszokott államaitól. A Tizenhármak és az ősaquirok különleges hatalma, Ranagol erőelvű hite és a kráni hadjáratok mély nyomot hagytak Ynev történelmén.",
+        [
+            "HATALOM|A kráni Tizenhármak.",
+            "TERÜLET|Külső, Középső és Tiltott Tartományok.",
+            "VALLÁS|Ranagol tisztelete.",
+            "HADERŐ|Kráni hadak és fejvadászhagyományok."
+        ],
+        {
+            government: "A Külső Tartományok viszonylag önállóak; a Középső Tartományokat consularok irányítják, a belső Tiltott Tartományokról viszont a külvilág keveset tud.",
+            history: "Krán Godon ellen vívott ősi háborúi és későbbi hadjáratai, köztük a Dúlás, egész Dél-Ynev történetét befolyásolták.",
+            religion: "Ranagol tanaiban a hatalom, erő és túlélés alapvető szerepet kap.",
+            people: "Emberek mellett elfek, aquirok és más népek is élnek a különböző tartományokban."
+        }
+    ),
+
+    P(
+        "SHADON",
+        "shadon",
+        "Domvik hitének szent birodalma",
+        "Shadon Dél-Ynev egyik legjelentősebb emberi állama, amelynek életét Domvik egyistenhite határozza meg. Egyházi intézményei, lovagi hagyományai és világi hatalma sajátos, szoros kapcsolatban állnak egymással. A shadoniak vallási világa különbözik a pyarroni panteon sokistenhitétől. Története és a környező államokkal fennálló kapcsolatai a dél-ynevi politika fontos tényezői.",
+        [
+            "VALLÁS|Domvik egyistenhite.",
+            "HATALOM|A Triatos.",
+            "HADERŐ|Lovagi és hivatásos katonák.",
+            "KULTÚRA|Egyházi központok és nemesi udvarok."
+        ],
+        {
+            government: "Az állami és egyházi hatalom intézményei szorosan összefonódnak. A Triatos a shadoni uralmi rend fontos eleme.",
+            religion: "Shadon hivatalos vallási világa Domvik tiszteletén alapul. Az egyistenhit különíti el a pyarroni államok többségétől.",
+            schools: "Lovagi és egyházi intézmények.",
+            trivia: "Shadon vallása nem a pyarroni panteon követése."
+        }
+    ),
+
+    P(
+        "GORVIK",
+        "gorvik",
+        "A családok és fejvadászklánok vidéke",
+        "Gorvik a Gályák-tengeréhez kapcsolódó dél-ynevi ország, amelynek társadalmát befolyásos családok és helyi hatalmi érdekkörök formálják. Hírét a fejvadászklánok, a különös vallási hagyományok és a politikai vetélkedések is alakították. Ranagol kultusza fontos része az ország vallási életének. Gorvik azonban nem csupán bérgyilkosok földje, hanem kereskedelmi és városi közösségek otthona is.",
+        [
+            "HATALOM|Versengő családok.",
+            "FEJVADÁSZAT|Nagy múltú klánok.",
+            "TÁRSADALOM|Változatos városi és vidéki világ.",
+            "KONFLIKTUS|Intrikák és rivalizálás."
+        ],
+        {
+            government: "Gorvik társadalmi rendjében a hatalmas családok és helyi urak szerepe különösen fontos.",
+            people: "Gorviki közösségek, eltérő társadalmi rétegekkel.",
+            schools: "A gorviki fejvadászklánok a vidék egyik legismertebb harci hagyományát őrzik.",
+            trivia: "Nem minden gorviki fejvadász: az ország hétköznapi élete is változatos.",
+            religion: "Ranagol tisztelete jelentős. Vallási hagyományai eltérnek a pyarroni államokétól."
+        }
+    ),
+
+    P(
+        "ORDAN",
+        "ordan",
+        "A tűzvarázslók és Sogron országa",
+        "Ordan a Sheral és a Kráni-hegység találkozásához közeli szűk átjárónál fekvő városállam. A vízre épült Szigetváros fölött Sogron, a Tűzkobra tisztelete uralkodik, és az ország a tűzvarázslók nevezetes központja. Fekvése miatt fontos szerepe van az Észak- és Dél-Ynev közötti kereskedelmi út ellenőrzésében. Az ordani vallási élet és a mágia sajátos egységet alkot.",
+        [
+            "VALLÁS|Sogron.",
+            "MÁGIA|Tűzvarázslók.",
+            "KULTÚRA|Ősi gyökerű hagyományok.",
+            "JELLEG|Önálló dél-ynevi hatalom."
+        ],
+        {
+            religion: "Sogron tisztelete meghatározó. A tűzvarázslók és a hozzájuk kötődő hagyományok az ország különlegességei.",
+            schools: "Az ordani tűzvarázslók sajátos mágikus tudást őriznek.",
+            trivia: "A tűzmágia Ordan egyik legfontosabb megkülönböztető sajátossága.",
+            government: "Ordan városállami hatalma a fontos észak–déli átjáróhoz kötődik. Az útvonal ellenőrzése gazdasági előnyt biztosít."
+        }
+    ),
+
+    P(
+        "YLLINOR",
+        "yllinor",
+        "Chei királysága",
+        "Yllinor királyságát Mogorva Chei kalandozókirályhoz és az ilanori lovasok honfoglalásához kötik. A határvidék sokféle népnek ad otthont: ilanoriak, tarranok, elfek és más közösségek is élnek itt. Krán közelsége miatt erős katonaságra van szüksége. Az Anat-Akhan fejvadászklán Chei szolgálatába állt, és az ország hadi hagyományainak részévé vált.",
+        [
+            "ÁLLAMFORMA|Királyság.",
+            "URALKODÓ|Mogorva Chei.",
+            "HADERŐ|Lovasok és Anat-Akhan harcosok.",
+            "HELYZET|Krán közelségében fekvő határvidék."
+        ],
+        {
+            government: "Királyság.",
+            history: "Chei királysága az ilanori eredetű harcosok hódításai során született meg. A kráni határvidék közelsége azóta is meghatározza sorsát.",
+            trivia: "Chei uralkodása Yllinor megszilárdulásának egyik legismertebb történelmi fejezete.",
+            people: "Az országnak sokféle népessége van; nem kizárólag ilanori telepesek lakják.",
+            schools: "Az Anat-Akhan klán és a lovas alakulatok Yllinor nevezetes harcos közösségei."
+        }
+    ),
+P(
+        "ELFENDEL",
+        "elfendel",
+        "A déli elfek ősi királysága",
+        "Elfendel a déli elfek legjelentősebb fennmaradt országa, az ősi erdők és a Lasmosi-félsziget vidékén. Lakói között óelfek is találhatók, és a királyság nagy része elzárkózik az idegenek elől. A külvilággal folytatott kereskedelem fontos kapuja Ninheon kikötővárosa. Az elfek körében a régi hagyományok megőrzése és a külvilág felé való nyitás kérdése egyaránt jelen van.",
+        [
+        "ÁLLAMFORMA|Elf királyság.",
+        "ELHELYEZKEDÉS|Lasmosi-félsziget.",
+        "NÉPESSÉG|Elsősorban déli elfek.",
+        "JELLEG|Ősi erdők, rejtett városok és hagyományőrzés."
+    ],
+        {
+            history: "A déli elfek ősi örökségének egyik utolsó jelentős őrzője. A külvilág változásai az elszigeteltség fenntartását is próbára teszik.",
+            government: "Önálló elf királyság, amelynek uralkodói a hagyományok megőrzése és a külvilággal való kapcsolatok között keresik az egyensúlyt.",
+            people: "Az elf lakosság között óelfek is élnek. Az ország belső vidékei a kívülállók számára jórészt elzártak.",
+            religion: "Ősi elf vallási és szellemi hagyományok, szoros kapcsolatban a természettel.",
+            schools: "Elf erdőjárók, íjászok, ősi mágikus és harcművészeti hagyományok.",
+            trivia: "Ninheon a külvilággal folytatott kereskedelem nevezetes kapuja."
+        }
+    )
+]),
+
+/* --------------------------------------
+   4. DÉLI ÁLLAMCSOPORTOK
+-------------------------------------- */
+
+S("DÉLI ÁLLAMCSOPORTOK", [
+
+    P(
+        "KERESKEDŐ HERCEGSÉGEK",
+        "kereskedo-hercegsegek",
+        "A kalmárdinasztiák és hercegi udvarok világa",
+        "A Kereskedő Hercegségek kilenc kalmárdinasztia uralta állam együttese a Gályák-tengerének partján, Gorvik és az Ibara térségében. A dinasztiák gazdagságukat elsősorban a dél-ynevi kereskedelmi útvonalak ellenőrzéséből szerzik. Egymással folyamatosan vetélkednek, ezért a szövetségek és gazdasági érdekek gyorsan változhatnak. A diplomácia és a nyílt erőszak egyaránt szerepet játszhat a hatalmi küzdelmekben.",
+        [
+            "FORMA|Több önálló hercegség.",
+            "GAZDASÁG|Távolsági kereskedelem.",
+            "HATALOM|Uralkodócsaládok és kalmárérdekek.",
+            "KULTÚRA|Sokszínű városi világ."
+        ],
+        {
+            government: "Kilenc különálló hercegséget kalmárdinasztiák vezetnek. Nincs mindenki fölött álló, állandó, egységes hatalmi központ.",
+            people: "Kereskedők, kézművesek, városi és vidéki közösségek.",
+            trivia: "A kereskedőházak közötti rivalizálás a hercegségek külpolitikáját és belső békéjét egyaránt befolyásolja.",
+            history: "A terület kereskedelmi jelentősége meghatározó, ezért a dinasztiák közötti rivalizálás tartós."
+        }
+    ),
+
+    P(
+        "DÉLI VÁROSÁLLAMOK",
+        "deli-varosallamok",
+        "Önálló városok a nagyhatalmak között",
+        "A Déli Városállamok nem alkotnak egységes országot: kisebb, önálló hatalmak változó együttesei. Határaik, uralkodóik és szövetségeik gyakran változnak a helyi viszályok következtében. Egyes települések bukott királyok, menekült hercegek vagy eretnek vallási vezetők menedékévé válnak. A városállamok száma ezért nem állandó.",
+        [
+            "FORMA|Több különálló városállam.",
+            "HATALOM|Helyi tanácsok és vezetők.",
+            "GAZDASÁG|Kereskedelmi útvonalak.",
+            "POLITIKA|Nagyhatalmi érdekek és szövetségek."
+        ],
+        {
+            government: "Az önálló városok vezetői és szövetségei gyorsan változhatnak; nincs egységes dél-ynevi városállami kormányzat.",
+            history: "Az országok közötti vetélkedés, trónviszály és kereskedelem a kisebb városi hatalmak sorsát is formálja.",
+            trivia: "A különálló települések nem azonos jogállásúak: lehetnek szabad városok, fejedelmi székhelyek vagy helyi uradalmak."
+        }
+    ),
+
+    P(
+        "DZSAD ÁLLAMALAKULATOK",
+        "dzsad-allamok",
+        "Az Ibara népeinek sokszínű világa",
+        "Az Ibara lakható peremvidékein több, egymástól különböző dzsad állam és városi hatalom alakult ki. Az oázisok, karavánutak és piaci központok életében a kereskedelem meghatározó, miközben a nagy múltú dinasztiák és helyi uralkodók vetélkedése folyamatos. A dzsadok nem azonosak a dzsennekkel és az amundokkal. A Manifesztációs háború a sivatag politikai és vallási erőviszonyait is átalakította.",
+        [
+            "NÉPEK|Dzsad közösségek és más helyi népek.",
+            "TÁJ|Ibara és peremvidékei.",
+            "GAZDASÁG|Karavánkereskedelem.",
+            "KORSZAK|Manifesztációs háború utáni változások."
+        ],
+        {
+            history: "Amhe-Ramun visszatérése és a Manifesztációs háború a dzsad államok történetének meghatározó válsága volt.",
+            government: "A dzsad államalakulatok nem alkotnak egyetlen központosított országot; emírségek és más helyi hatalmak osztoznak a térségen.",
+            people: "A dzsad, dzsenn és amund külön nép, eltérő hagyományokkal és történeti szereppel.",
+            religion: "A vidék vallási hagyományai sokrétűek, és a manifesztációs események is hatottak rájuk."
+        }
+    )
+
+]),
+
+/* --------------------------------------
+   5. NEVEZETES HELYEK
+-------------------------------------- */
+
+S("NEVEZETES HELYEK", [
+
+    P(
+        "TABA EL-IBARA",
+        "taba-el-ibara",
+        "A homoktenger és az eltemetett múlt vidéke",
+        "Taba el-Ibara a délkeleti Ynev hatalmas, sivatagos vidéke, amelyet homoktengerek, sziklás fennsíkok, oázisok és hosszú karavánutak tagolnak. A dzsad városok és államok életében a sivatag egyszerre akadály és kereskedelmi összeköttetés. Mélyebb rétegeiben az amundok és más ősi népek öröksége rejtőzik. A Manifesztációs háború a vidék történetének egyik legfontosabb fordulópontja.",
+        [
+            "TÍPUS|Sivatagos földrajzi térség.",
+            "NÉPEK|Dzsadok, amundok és más népek.",
+            "KÖZLEKEDÉS|Karavánutak és oázisok.",
+            "MÚLT|Ősi romok, Manifesztációs háború."
+        ],
+        {
+            people: "A dzsadok és az amundok külön népek; a sivatag nem azonos egyetlen etnikum vagy állam teljes területével.",
+            history: "Az ősi amund vallási és birodalmi örökség a Hetedkor háborúiban is meghatározóvá vált."
+        }
+    ),
+
+    P(
+        "GÁLYÁK-TENGERE",
+        "galyak-tengere",
+        "A Délvidék hajózási útvonalai",
+        "A Gályák tengere Dél-Ynev nagy hajózási térsége, amely a kikötővárosok, part menti hatalmak és távolsági kereskedők életét kapcsolja össze. Vizein kereskedőhajók és hadigályák járnak; partjai mentén a Pyarroni Államközösség és más déli országok érdekei találkoznak. A kalandozók számára a tengeri utazás egyszerre jelent új lehetőséget és veszélyt, hiszen viharok, kalózok és háborúk is fenyegethetik a hajókat.",
+        [
+            "TÍPUS|Dél-ynevi tenger.",
+            "SZEREP|Kikötők és kereskedelmi útvonalak.",
+            "HADERŐ|Hadigályák és hajóhadak.",
+            "VESZÉLY|Viharok, kalózok, tengeri háborúk."
+        ],
+        {
+            history: "A tengermelléki államok kereskedelme és katonai vetélkedése hosszú ideje alakítja a térség politikáját.",
+            trivia: "A Gályák tengere vízrajzi fogalom, nem összetévesztendő valamely egyetlen dél-ynevi állammal."
+        }
+    ),
+
+    P(
+        "Ó-PYARRON ROMJAI",
+        "o-pyarron",
+        "A Dúlás emlékhelye",
+        "Ó-Pyarron a pyarroni hit régi szent városa volt, amely P. sz. 3676-ban a Dúlás során pusztult el. A kráni támadás és a város fölött emelkedő Égi Templom lezuhanása a pyarroni emlékezet egyik legmegrázóbb eseménye. A romok nem azonosak Új-Pyarronnal: az utódváros a megmaradás és az újjászerveződés új vallási és politikai központjaként épült fel.",
+        [
+            "TÍPUS|Elpusztult szent város romjai.",
+            "ESEMÉNY|Dúlás, P. sz. 3676.",
+            "TRAGÉDIA|Égi Templom lezuhanása.",
+            "ÖRÖKSÉG|Új-Pyarron létrejötte."
+        ],
+        {
+            history: "A Dúlás során a város fölött lebegő Égi Templom a településre zuhant; a város bukását hosszú háborús utóhatások követték.",
+            religion: "Ó-Pyarron pusztulása a pyarroni istencsalád hívei számára vallási és történelmi gyászhely."
+        }
+    ),
+
+    P(
+        "KRÁNI GYŰRŰ",
+        "krani-hegyseg",
+        "A Sötét Birodalmat övező hegyrendszer",
+        "A Kráni Gyűrű, más néven Gyűrűhegység Krán belső területei körül húzódó, hatalmas hegyvidék. A vonulatok és átjárók a birodalom elzártságát, védhetőségét és belső tagoltságát is meghatározzák. Krán politikai szerkezete nem pusztán egy vár vagy város uralmára épül: külső, középső és tiltott belső tartományai egymástól lényegesen különböző világot alkotnak.",
+        [
+            "TÍPUS|A Kránt körülölelő hegyrendszer.",
+            "MÁS NÉV|Gyűrűhegység.",
+            "KAPCSOLAT|Külső és belső kráni tartományok.",
+            "JELLEG|Elzártság, szorosok, hágók."
+        ],
+        {
+            history: "A Gyűrű a régi forrásokban a hajdani Kromarra hegyrendszer örökségéhez is kapcsolódik.",
+            government: "A Kráni Gyűrű földrajzi egység: a birodalom hatalmi rendjét nem magának a hegységnek kell tulajdonítani."
+        }
+    ),
+
+    P(
+        "DÉLI JÉGMEZŐK",
+        "deli-jegmezok",
+        "A távoli, fagyos határvidék",
+        "Ynev déli peremén hatalmas, összefüggő jégsivatag húzódik, ahol a fagy, a metsző szelek és a hóval borított pusztaság az élet legtöbb ismert formáját próbára teszik. A földrajzi leírások démoni eredetű legendákat és a hajdani isteni háborúk emlékeit is ide kapcsolják. A déli jégmezők nem politikai állam, hanem az ismert kontinens egyik legnehezebben megközelíthető határvidéke.",
+        [
+            "TÍPUS|Déli jégsivatag.",
+            "ÉGHAJLAT|Tartós fagy és dermesztő szelek.",
+            "MÍTOSZ|Ősi isteni háborúk emlékei.",
+            "JELLEG|Szélsőségesen ritkán lakott peremvidék."
+        ],
+        {
+            history: "A régi világmagyarázatok e térséghez kötik a Nagyok háborújának egyes mítoszait.",
+            trivia: "A jégmezők pontos kiterjedését és neveit a különböző térképek eltérő részletességgel mutatják."
+        }
+    )
+
+])
+
+];
+
+/* ======================================
+   TÖRTÉNELMI IDŐVONAL
+====================================== */
+
+const historyTimeline = [
+    { age: "ŐSKOROK ELŐTT · A NAGYOK HÁBORÚJA", text: "Ynev kialakulását az istenek előtti korok és a Nagyok háborújának mítoszaihoz kötik. A történetírók e korszakról elsősorban legendákból és későbbi krónikákból tudnak." },
+    { age: "ELSŐ–HARMADKOR · ŐSNÉPEK", text: "A korai korszakokban olyan ősnépek, mint az aquirok, valamint más, rég eltűnt fajok alakították a kontinens sorsát. A fajháborúk után sok túlélő a föld és a tenger mélyére húzódott." },
+    { age: "NEGYEDKOR · CRANTA", text: "Az emberi magaskultúra első nagy korszaka. Cranta istenkirályainak uralma messzire kiterjedt, örökségük pedig a későbbi birodalmak történetébe is beépült." },
+    { age: "ÖTÖDKOR · KYRIA FÉNYKORA", text: "Észak-Yneven a Kyr Birodalom hatalmas mágikus és politikai civilizációt épített. Városainak, származási hagyományainak és hatalmi szimbólumainak emléke Toronban és más északi államokban tovább élt." },
+    { age: "ÖTÖDKOR · AZ ELSŐ MANIFESZTÁCIÓ", text: "A régi krónikák az elfek és a dzsennek összefogásával vívott ősi küzdelmet említik az amund isten, Amhe-Ramun első megnyilvánulása ellen. Ez nem azonos a Hetedkor második Manifesztációs háborújával." },
+    { age: "HATODKOR · KYRIA BUKÁSA", text: "A Kyr Birodalom bukását hosszú káoszkorszak követte. Ryek és Dawa, valamint kisebb hadurak vetélkedései formálták Észak-Ynev későbbi történelmét." },
+    { age: "HATODKOR · GODORA ÉS GODON", text: "A kyr menekültek nyugaton Godora örökségét teremtették meg, keleten és délen pedig a korábbi gdon nép felemelkedéséből megszületett Godon, a magas mágia jelentős birodalma." },
+    { age: "HETEDKOR KEZDETE · PYARRON", text: "A pyarroni időszámítás kezdetével új történelmi korszakot jelölnek. A pyarroni vallás és az Államközösséghez kötődő kultúra az évszázadok során Dél-Ynev meghatározó szervezőerejévé vált." },
+    { age: "P. SZ. 1134 · GODON BUKÁSA", text: "A godoni örökség Kránnal vívott összecsapásaiban elveszítette birodalmi önállóságát. Mágikus és kulturális tudásának hagyatéka több későbbi államban tovább él." },
+    { age: "ÉSZAK ÚJ ÁLLAMAI ÉS A ZÁSZLÓHÁBORÚK", text: "A régi északi örökségre hercegségek, királyságok és városállamok épültek. Toron és az Északi Szövetség küzdelmét a Vörös és Fekete Lobogók évszázados háborúi kísérik." },
+    { age: "P. SZ. 3676 · A DÚLÁS", text: "A kráni támadás következtében Ó-Pyarron elpusztult, és az Égi Templom a városra zuhant. A Dúlás a pyarroni világ vallási és politikai emlékezetének egyik legsúlyosabb katasztrófája." },
+    { age: "A DÚLÁS UTÁN · ÚJ-PYARRON", text: "A régi szent város pusztulása után Új-Pyarron lett a pyarroni vallási és államközi kapcsolatok meghatározó központja; a romokat Ó-Pyarron néven őrzi az emlékezet." },
+    { age: "P. SZ. 3692–3697 · XIV. ZÁSZLÓHÁBORÚ", text: "A Toronhoz kötődő Fekete Lobogók és az északi Vörös Lobogók küzdelme újabb nagy hadjárathoz vezetett. A háború országok és városállamok sorának sorsát érintette." },
+    { age: "P. SZ. 3692–3703 · MÁSODIK MANIFESZTÁCIÓS HÁBORÚ", text: "Amhe-Ramun manifesztációja és az amund hatalmak visszatérése az Ibara és egész Dél-Ynev viszonyait megrázta. Dzsad államok, pyarroni haderők és más nagyhatalmak is részesei voltak a konfliktusnak; egyes források részleteiben eltérő dátumokat adnak." },
+    { age: "P. SZ. 3699 · ENOSZUKE PUSZTULÁSA", text: "A Jindao-tenger szigetén fekvő Ég Alatti Birodalmat a riana-aték átkához kapcsolódó katasztrófa sújtotta. Ez külön esemény, nem a XIV. Zászlóháború egyik csatája." },
+    { age: "P. SZ. 3710 KÖRÜL · A KALANDOK JELENKORA", text: "A kontinens országai a Dúlás és a közelmúlt nagy háborúinak emlékével élnek tovább. A bemutató ezt a hozzávetőleges hetedkori helyzetet használja, de Ynev regényei és szabálykönyvei nem minden adatban azonosak." }
+];
+
+/* ======================================
+   VILÁG ADATBÁZIS
+====================================== */
+
+const worldData = {
+    north: {
+        region: "ÉSZAK-YNEV",
+        sections: northSections
+    },
+
+    south: {
+        region: "DÉL-YNEV",
+        sections: southSections
+    },
+
+    sheral: {
+        region: "YNEV",
+        standalone: true,
+        locations: [
+            P(
+        "SHERAL",
+        "sheral",
+        "A Világ Tengelye",
+        "A Sheral, vagy Világgerinc Ynevet északi és déli kontinensfélre választó óriási hegylánc. Hóval és jéggel fedett magaslatait nehezen járható átjárók szakítják meg, miközben a hegyvidék nagy folyók vízgyűjtőjeként is fontos. Eredetét az ősi korok világformáló eseményeihez kötik. A magas hegylánc nem országhatár egyetlen állam körül: egész Ynev földrajzát, éghajlatát és útvonalait befolyásolja.",
+        [
+            "TÍPUS|Kontinensnyi hegylánc.",
+            "MÁS NÉV|Világgerinc.",
+            "SZEREP|Észak- és Dél-Ynev választója.",
+            "TERMÉSZET|Gleccserek és folyóforrások."
+        ],
+        {
+            history: "A Világgerinc keletkezését az ősi fajok és a Nagyok háborújának mítoszaihoz kapcsolják.",
+            trivia: "A Sheral földrajzi választóvonal és vízválasztó: a hegylánc körüli átjárók a kereskedelmi és hadjárati útvonalakat is meghatározzák."
+        }
+    )
+        ]
+    },
+
+    history: {
+        region: "YNEV KRÓNIKÁI",
+        standalone: true,
+        locations: [
+            {
+                name: "YNEV TÖRTÉNELME",
+                image: "images/ynev/tortenelem.png",
+                subtitle: "Birodalmak születése és bukása",
+                intro: "Ynev történelme ősi népek, felemelkedő birodalmak és pusztító háborúk krónikája. A Nagyok háborújának legendáitól Crantán, Kyrián, Godonon és az emberi államok felemelkedésén át a Hetedkor nagy háborúiig vezet.",
+                timeline: historyTimeline
+            }
+        ]
+    }
+};
+
+/* ======================================
+   NAVIGÁCIÓ ÉS MEGJELENÍTÉS
+====================================== */
+
+const el = id => document.getElementById(id);
+
+const worldView = el("worldView");
+const detailView = el("detailView");
+const backButton = el("backButton");
+const navigationArea = el("navigationArea");
+const sectionSelector = el("sectionSelector");
+const locationSelector = el("locationSelector");
+
+const locationImage = el("locationImage");
+const imageMissing = el("imageMissing");
+const locationCodex = el("locationCodex");
+const detailInfoSide = el("detailInfoSide");
+
+const regionName = el("regionName");
+const locationName = el("locationName");
+const locationSubtitle = el("locationSubtitle");
+const locationIntro = el("locationIntro");
+
+const infoGrid = el("infoGrid");
+const timeline = el("timeline");
+const extraBox = el("extraBox");
+const extraToggle = el("extraToggle");
+const extraContent = el("extraContent");
+const extraArrow = el("extraArrow");
+
+const music = el("worldMusic");
+const musicButton = el("musicButton");
+
+let currentWorld = null;
+let currentSection = 0;
+let currentLocation = 0;
+let locationTimer = null;
+let imageRequest = 0;
+
+/* HELYSZÍN LEKÉRÉSE */
+
+function getCurrentLocation() {
+    const world = worldData[currentWorld];
+
+    if (!world) return null;
+
+    if (world.standalone) {
+        return world.locations[0];
+    }
+
+    return world.sections[currentSection]
+        .locations[currentLocation];
+}
+
+/* VILÁG MEGNYITÁSA */
+
+function openWorld(key) {
+    if (!worldData[key]) return;
+
+    currentWorld = key;
+    currentSection = 0;
+    currentLocation = 0;
+
+    worldView.classList.add("hidden");
+
+    setTimeout(() => {
+        detailView.classList.add("active");
+        backButton.textContent = "← YNEV";
+        buildNavigation();
+        showCurrentLocation();
+    }, 260);
+}
+
+document.querySelectorAll(".worldChoice").forEach(button => {
+    button.addEventListener("click", () => {
+        openWorld(button.dataset.world);
+    });
+});
+
+/* CSOPORTNAVIGÁCIÓ */
+
+function buildNavigation() {
+    sectionSelector.replaceChildren();
+    locationSelector.replaceChildren();
+
+    const world = worldData[currentWorld];
+
+    if (!world || world.standalone) {
+        navigationArea.classList.add("hidden");
+        return;
+    }
+
+    navigationArea.classList.remove("hidden");
+
+    world.sections.forEach((section, index) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "sectionButton";
+        button.textContent = section.name;
+        button.title = section.name;
+
+        if (index === currentSection) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+            currentSection = index;
+            currentLocation = 0;
+
+            buildNavigation();
+            showCurrentLocation();
+        });
+
+        sectionSelector.appendChild(button);
+    });
+
+    buildLocationButtons();
+    centerActiveButton(sectionSelector);
+}
+
+/* HELYSZÍNGOMBOK */
+
+function buildLocationButtons() {
+    locationSelector.replaceChildren();
+
+    const section =
+        worldData[currentWorld].sections[currentSection];
+
+    section.locations.forEach((location, index) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "locationButton";
+        button.textContent = location.name;
+        button.title = location.name;
+
+        if (index === currentLocation) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+            currentLocation = index;
+            buildLocationButtons();
+            showCurrentLocation();
+        });
+
+        locationSelector.appendChild(button);
+    });
+
+    centerActiveButton(locationSelector);
+}
+
+function centerActiveButton(container) {
+    const active = container.querySelector(".active");
+
+    if (!active) return;
+
+    const center =
+        active.offsetLeft -
+        container.offsetLeft -
+        (container.clientWidth - active.offsetWidth) / 2;
+
+    container.scrollLeft = Math.max(0, center);
+}
+
+/* INFORMÁCIÓKÁRTYÁK */
+
+function fillInfoCards(location) {
+    const facts = location.facts || [];
+
+    for (let i = 0; i < 4; i++) {
+        const fact = facts[i] || {
+            label: "INFORMÁCIÓ",
+            text: "—"
+        };
+
+        el("label" + (i + 1)).textContent = fact.label;
+        el("info" + (i + 1)).textContent = fact.text;
+    }
+}
+
+/* TOVÁBBI INFORMÁCIÓK */
+
+const extraFields = [
+    ["history", "Történelem"],
+    ["government", "Államszervezet"],
+    ["people", "Nép / nyelv"],
+    ["religion", "Vallás"],
+    ["schools", "Iskolák / tudás"],
+    ["trivia", "Érdekesség"]
+];
+
+function fillExtra(location) {
+    extraContent.replaceChildren();
+
+    const more = location.more || {};
+    let hasContent = false;
+
+    extraFields.forEach(([key, label]) => {
+        if (!more[key]) return;
+
+        hasContent = true;
+
+        const row = document.createElement("div");
+        row.className = "extraRow";
+
+        const labelElement = document.createElement("div");
+        labelElement.className = "extraLabel";
+        labelElement.textContent = label;
+
+        const textElement = document.createElement("div");
+        textElement.className = "extraText";
+        textElement.textContent = more[key];
+
+        row.append(labelElement, textElement);
+        extraContent.appendChild(row);
+    });
+
+    if (!hasContent) {
+        const row = document.createElement("div");
+        row.className = "extraRow";
+
+        const textElement = document.createElement("div");
+        textElement.className = "extraText";
+        textElement.textContent =
+            "Ehhez a helyszínhez még nem került be részletes kiegészítő ismertető.";
+
+        row.appendChild(textElement);
+        extraContent.appendChild(row);
+    }
+}
+
+/* IDŐVONAL */
+
+function fillTimeline(items) {
+    timeline.replaceChildren();
+
+    items.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "timelineItem";
+
+        const age = document.createElement("div");
+        age.className = "timelineAge";
+        age.textContent = item.age;
+
+        const text = document.createElement("div");
+        text.className = "timelineText";
+        text.textContent = item.text;
+
+        row.append(age, text);
+        timeline.appendChild(row);
+    });
+}
+
+/* HELYSZÍN MEGJELENÍTÉSE */
+
+function showCurrentLocation() {
+    const world = worldData[currentWorld];
+    const location = getCurrentLocation();
+
+    if (!world || !location) return;
+
+    extraContent.classList.remove("open");
+    extraArrow.classList.remove("open");
+
+    locationImage.classList.add("switching");
+    locationCodex.classList.add("switching");
+
+    clearTimeout(locationTimer);
+
+    locationTimer = setTimeout(() => {
+        const requestId = ++imageRequest;
+
+        imageMissing.classList.remove("visible");
+
+        locationImage.onload = () => {
+            if (requestId !== imageRequest) return;
+
+            imageMissing.classList.remove("visible");
+            locationImage.style.opacity = "1";
+        };
+
+        locationImage.onerror = () => {
+            if (requestId !== imageRequest) return;
+
+            imageMissing.classList.add("visible");
+            locationImage.style.opacity = "0";
+        };
+
+        locationImage.alt = location.name;
+        locationImage.style.opacity = "1";
+        locationImage.src = location.image;
+
+        let group = "";
+
+        if (!world.standalone) {
+            group = world.sections[currentSection].name;
+        }
+
+        regionName.textContent =
+            group && group !== "ÁTTEKINTÉS"
+                ? world.region + " • " + group
+                : world.region;
+
+        locationName.textContent = location.name;
+        locationSubtitle.textContent = location.subtitle || "";
+        locationIntro.textContent = location.intro || "";
+
+        // A tömörített idővonal-stílus csak a történelmi oldalra vonatkozik.
+        detailInfoSide.classList.toggle("historyMode", Array.isArray(location.timeline));
+
+        if (Array.isArray(location.timeline)) {
+            infoGrid.style.display = "none";
+            extraBox.style.display = "none";
+
+            timeline.style.display = "block";
+            timeline.hidden = false;
+
+            fillTimeline(location.timeline);
+        } else {
+            timeline.style.display = "none";
+            timeline.hidden = true;
+
+            infoGrid.style.display = "grid";
+            extraBox.style.display = "block";
+
+            fillInfoCards(location);
+            fillExtra(location);
+        }
+
+        locationImage.classList.remove("switching");
+        locationCodex.classList.remove("switching");
+
+        detailInfoSide.scrollTop = 0;
+        extraContent.scrollTop = 0;
+    }, 230);
+}
+
+/* LENYITHATÓ INFORMÁCIÓK */
+
+extraToggle.addEventListener("click", () => {
+    extraContent.classList.toggle("open");
+    extraArrow.classList.toggle("open");
+});
+
+/* VISSZA */
+
+backButton.addEventListener("click", () => {
+    if (detailView.classList.contains("active")) {
+        clearTimeout(locationTimer);
+
+        detailView.classList.remove("active");
+        navigationArea.classList.add("hidden");
+
+        setTimeout(() => {
+            worldView.classList.remove("hidden");
+        }, 150);
+
+        backButton.textContent = "← FŐMENÜ";
+        extraContent.classList.remove("open");
+        extraArrow.classList.remove("open");
+    } else {
+        goBackToMenu();
+    }
+});
+
+function goBackToMenu() {
+    el("page").style.opacity = "0";
+
+    const fade = setInterval(() => {
+        music.volume = Math.max(0, music.volume - 0.04);
+
+        if (music.volume <= 0) {
+            music.pause();
+            clearInterval(fade);
+        }
+    }, 40);
+
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 700);
+}
+
+/* HÁTTÉRZENE */
+
+music.volume = 0.30;
+
+music.play()
+    .then(() => {
+        musicButton.textContent = "⏸";
+    })
+    .catch(() => {
+        musicButton.textContent = "▶";
+    });
+
+musicButton.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.textContent = "⏸";
+        } catch {
+            musicButton.textContent = "▶";
+        }
+    } else {
+        music.pause();
+        musicButton.textContent = "▶";
+    }
+});
+
+</script>
+</body>
+</html>

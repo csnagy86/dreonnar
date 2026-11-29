@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>M.A.G.U.S.</title>
+
+
+    <style>
+
+        /* =========================================================
+           ALAP
+        ========================================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            background: #000;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            color: #ddc38c;
+        }
+
+
+        /* =========================================================
+           BELÉPŐ KÉPERNYŐ
+        ========================================================= */
+
+        #startScreen {
+            position: fixed;
+            inset: 0;
+
+            z-index: 20000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(15, 30, 27, 0.28),
+                    rgba(0, 0, 0, 0.96) 70%
+                );
+
+            transition:
+                opacity 0.8s ease;
+        }
+
+        #startScreen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+
+        #startButton {
+            position: relative;
+            overflow: hidden;
+
+            padding:
+                18px 34px;
+
+            border:
+                1px solid
+                rgba(195, 151, 80, 0.7);
+
+            background:
+                rgba(5, 5, 5, 0.72);
+
+            color:
+                #e0c48d;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size:
+                16px;
+
+            letter-spacing:
+                4px;
+
+            cursor:
+                pointer;
+
+            backdrop-filter:
+                blur(5px);
+
+            box-shadow:
+                0 0 30px
+                rgba(60, 160, 130, 0.06);
+
+            transition:
+                color 0.35s ease,
+                border-color 0.35s ease,
+                background 0.35s ease,
+                box-shadow 0.35s ease,
+                transform 0.35s ease;
+        }
+
+
+        #startButton::before {
+            content: "";
+
+            position: absolute;
+
+            top: -30%;
+            left: -80%;
+
+            width: 45%;
+            height: 160%;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    transparent,
+                    rgba(225, 195, 125, 0.11),
+                    transparent
+                );
+
+            transform:
+                skewX(-20deg);
+
+            transition:
+                left 0.7s ease;
+        }
+
+
+        #startButton:hover::before {
+            left: 140%;
+        }
+
+
+        #startButton:hover {
+            color:
+                #fff0bd;
+
+            border-color:
+                rgba(220, 175, 90, 0.95);
+
+            background:
+                rgba(70, 45, 20, 0.45);
+
+            box-shadow:
+                0 0 24px
+                rgba(70, 190, 150, 0.16);
+
+            transform:
+                scale(1.03);
+        }
+
+
+        /* =========================================================
+           INTRO
+        ========================================================= */
+
+        #intro {
+            position: fixed;
+            inset: 0;
+
+            z-index: 9999;
+
+            background: #000;
+
+            opacity: 1;
+
+            transition:
+                opacity 1s ease;
+        }
+
+
+        #intro.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+
+        #introVideo {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        /* =========================================================
+           INTRO ÁTUGRÁSA
+        ========================================================= */
+
+        #skipIntro {
+            position: absolute;
+
+            right: 35px;
+            bottom: 32px;
+
+            z-index: 5;
+
+            padding:
+                12px 22px;
+
+            border:
+                1px solid
+                rgba(194, 148, 76, 0.55);
+
+            background:
+                rgba(0, 0, 0, 0.58);
+
+            color:
+                #dbc18e;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size:
+                12px;
+
+            letter-spacing:
+                2px;
+
+            cursor:
+                pointer;
+
+            backdrop-filter:
+                blur(5px);
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        #skipIntro:hover {
+            color:
+                #fff1c4;
+
+            border-color:
+                rgba(225, 177, 97, 0.9);
+
+            background:
+                rgba(80, 48, 20, 0.45);
+
+            box-shadow:
+                0 0 18px
+                rgba(207, 153, 74, 0.22);
+        }
+
+
+        /* =========================================================
+           FŐMENÜ
+        ========================================================= */
+
+        #mainMenu {
+            position: fixed;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 0, 0, 0.48) 0%,
+                    rgba(0, 0, 0, 0.18) 38%,
+                    rgba(0, 0, 0, 0.03) 70%
+                ),
+                url("background.png")
+                center center
+                / cover
+                no-repeat;
+
+            opacity: 0;
+
+            transform:
+                scale(1.025);
+
+            transition:
+                opacity 1.3s ease,
+                transform 2.2s ease;
+
+            animation:
+                livingMainBackground
+                32s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        #mainMenu.visible {
+            opacity: 1;
+
+            transform:
+                scale(1);
+        }
+
+
+        /* =========================================================
+           ÉLŐ HÁTTÉR
+        ========================================================= */
+
+        @keyframes livingMainBackground {
+
+            0% {
+                background-position:
+                    50% 50%;
+
+                background-size:
+                    100% auto;
+            }
+
+            20% {
+                background-position:
+                    49.3% 49.4%;
+
+                background-size:
+                    102% auto;
+            }
+
+            45% {
+                background-position:
+                    50.4% 48.9%;
+
+                background-size:
+                    103.5% auto;
+            }
+
+            70% {
+                background-position:
+                    51% 50.2%;
+
+                background-size:
+                    102.3% auto;
+            }
+
+            100% {
+                background-position:
+                    49.5% 50.8%;
+
+                background-size:
+                    103% auto;
+            }
+
+        }
+
+
+        /* =========================================================
+           VIGNETTE
+        ========================================================= */
+
+        #mainMenu::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 55% 45%,
+                    transparent 38%,
+                    rgba(0, 0, 0, 0.10) 62%,
+                    rgba(0, 0, 0, 0.48) 100%
+                );
+
+            animation:
+                vignetteBreath
+                8s
+                ease-in-out
+                infinite;
+        }
+
+
+        @keyframes vignetteBreath {
+
+            0%,
+            100% {
+                opacity:
+                    0.88;
+            }
+
+            50% {
+                opacity:
+                    1;
+            }
+
+        }
+
+
+        /* =========================================================
+           AMBIENT FÉNY
+        ========================================================= */
+
+        #mainMenu::before {
+            content: "";
+
+            position: absolute;
+            inset: -10%;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 65% 55%,
+                    rgba(61, 151, 118, 0.06),
+                    transparent 24%
+                ),
+                radial-gradient(
+                    circle at 25% 78%,
+                    rgba(195, 133, 55, 0.055),
+                    transparent 25%
+                );
+
+            mix-blend-mode:
+                screen;
+
+            animation:
+                ambientWander
+                11s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        @keyframes ambientWander {
+
+            from {
+                transform:
+                    translate3d(-1%, 0, 0)
+                    scale(0.98);
+
+                opacity:
+                    0.45;
+            }
+
+            to {
+                transform:
+                    translate3d(2%, -1%, 0)
+                    scale(1.03);
+
+                opacity:
+                    0.82;
+            }
+
+        }
+
+
+        /* =========================================================
+           LOGÓ
+        ========================================================= */
+
+        .logo {
+            position: absolute;
+
+            top: 5.5%;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            z-index: 5;
+
+            text-align: center;
+        }
+
+
+        .logo img {
+            display: block;
+
+            width: 460px;
+
+            max-width: 70vw;
+
+            height: auto;
+
+            margin: auto;
+
+            filter:
+                drop-shadow(
+                    0 6px 15px
+                    rgba(0, 0, 0, 0.92)
+                )
+                drop-shadow(
+                    0 0 12px
+                    rgba(65, 175, 143, 0.13)
+                );
+
+            animation:
+                logoBreath
+                7s
+                ease-in-out
+                infinite;
+
+            transition:
+                transform 0.4s ease,
+                filter 0.4s ease;
+        }
+
+
+        @keyframes logoBreath {
+
+            0%,
+            100% {
+                filter:
+                    drop-shadow(
+                        0 6px 15px
+                        rgba(0, 0, 0, 0.92)
+                    )
+                    drop-shadow(
+                        0 0 9px
+                        rgba(65, 175, 143, 0.09)
+                    );
+            }
+
+            50% {
+                filter:
+                    drop-shadow(
+                        0 6px 16px
+                        rgba(0, 0, 0, 0.94)
+                    )
+                    drop-shadow(
+                        0 0 20px
+                        rgba(65, 175, 143, 0.20)
+                    );
+            }
+
+        }
+
+
+        .logo img:hover {
+            transform:
+                scale(1.015);
+
+            filter:
+                drop-shadow(
+                    0 7px 16px
+                    rgba(0, 0, 0, 0.95)
+                )
+                drop-shadow(
+                    0 0 22px
+                    rgba(67, 185, 150, 0.24)
+                );
+        }
+
+
+        /* =========================================================
+           MENÜ
+        ========================================================= */
+
+        .menu {
+            position: absolute;
+
+            left: 5%;
+            top: 21%;
+
+            z-index: 5;
+
+            width: 355px;
+        }
+
+
+        .menuItem {
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom:
+                10px;
+
+            padding:
+                14px 42px 14px 18px;
+
+            border:
+                1px solid
+                rgba(178, 137, 72, 0.32);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7, 7, 7, 0.80),
+                    rgba(17, 13, 9, 0.48)
+                );
+
+            backdrop-filter:
+                blur(2px);
+
+            cursor:
+                pointer;
+
+            transition:
+                transform 0.28s ease,
+                border-color 0.28s ease,
+                box-shadow 0.28s ease,
+                background 0.28s ease;
+        }
+
+
+        /* =========================================================
+           MENÜ FÉNYCSÍK
+        ========================================================= */
+
+        .menuItem::before {
+            content: "";
+
+            position: absolute;
+
+            z-index: 2;
+
+            top: -25%;
+            left: -75%;
+
+            width: 35%;
+            height: 150%;
+
+            pointer-events: none;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    transparent,
+                    rgba(228, 199, 134, 0.00),
+                    rgba(228, 199, 134, 0.10),
+                    rgba(75, 178, 138, 0.055),
+                    transparent
+                );
+
+            transform:
+                skewX(-18deg);
+
+            transition:
+                left 0.75s ease;
+        }
+
+
+        .menuItem:hover::before {
+            left:
+                145%;
+        }
+
+
+        /* =========================================================
+           MENÜ NYÍL
+        ========================================================= */
+
+        .menuItem::after {
+            content:
+                "›";
+
+            position: absolute;
+
+            right: 16px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color:
+                rgba(199, 157, 89, 0.65);
+
+            font-size:
+                22px;
+
+            opacity:
+                0;
+
+            transition:
+                all 0.25s ease;
+        }
+
+
+        .menuItem:focus-visible {
+            outline: 2px solid rgba(85,184,147,.95);
+            outline-offset: 3px;
+            transform: translateX(8px);
+            border-color: rgba(215,171,92,.82);
+        }
+
+        .menuItem:hover {
+            transform:
+                translateX(8px);
+
+            border-color:
+                rgba(215, 171, 92, 0.82);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(65, 43, 20, 0.78),
+                    rgba(14, 12, 9, 0.52)
+                );
+
+            box-shadow:
+                0 0 18px
+                rgba(197, 146, 68, 0.14),
+
+                inset 3px 0 0
+                rgba(73, 175, 141, 0.46);
+        }
+
+
+        .menuItem:hover::after {
+            opacity: 1;
+
+            right: 12px;
+
+            color:
+                #e3ba72;
+        }
+
+
+        /* =========================================================
+           KALAND KIEMELÉS
+        ========================================================= */
+
+        .menuItem:last-child {
+            border-color:
+                rgba(80, 190, 150, 0.42);
+
+            box-shadow:
+                0 0 14px
+                rgba(70, 180, 145, 0.08);
+
+            animation:
+                adventurePulse
+                5s
+                ease-in-out
+                infinite;
+        }
+
+
+        @keyframes adventurePulse {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 12px
+                    rgba(70, 180, 145, 0.06);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 20px
+                    rgba(70, 200, 160, 0.14);
+            }
+
+        }
+
+
+        .menuItem:last-child:hover {
+            border-color:
+                rgba(90, 220, 175, 0.85);
+
+            box-shadow:
+                0 0 22px
+                rgba(70, 200, 160, 0.20),
+
+                inset 3px 0 0
+                rgba(80, 220, 170, 0.65);
+        }
+
+
+        /* =========================================================
+           MENÜ SZÖVEG
+        ========================================================= */
+
+        .menuTitle {
+            position: relative;
+
+            z-index: 3;
+
+            font-size:
+                19px;
+
+            letter-spacing:
+                1.2px;
+
+            color:
+                #ddc38c;
+
+            text-shadow:
+                0 2px 6px
+                rgba(0, 0, 0, 0.8);
+        }
+
+
+        .menuSubtitle {
+            position: relative;
+
+            z-index: 3;
+
+            margin-top:
+                4px;
+
+            font-size:
+                11px;
+
+            letter-spacing:
+                0.8px;
+
+            color:
+                #94866e;
+
+            transition:
+                color 0.25s ease;
+        }
+
+
+        .menuItem:hover .menuSubtitle {
+            color:
+                #b6a486;
+        }
+
+
+        /* =========================================================
+           ZENE PANEL
+        ========================================================= */
+
+        .musicPanel {
+            position: absolute;
+
+            top: 22px;
+            right: 28px;
+
+            z-index: 10;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding:
+                8px 13px;
+
+            background:
+                rgba(5, 5, 5, 0.50);
+
+            border:
+                1px solid
+                rgba(180, 135, 65, 0.32);
+
+            backdrop-filter:
+                blur(5px);
+
+            animation:
+                musicPanelBreath
+                7s
+                ease-in-out
+                infinite;
+        }
+
+
+        @keyframes musicPanelBreath {
+
+            0%,
+            100% {
+                border-color:
+                    rgba(180, 135, 65, 0.30);
+
+                box-shadow:
+                    0 0 8px
+                    rgba(180, 135, 65, 0.03);
+            }
+
+            50% {
+                border-color:
+                    rgba(70, 165, 130, 0.40);
+
+                box-shadow:
+                    0 0 15px
+                    rgba(70, 165, 130, 0.08);
+            }
+
+        }
+
+
+        .musicIcon {
+            color:
+                #cba86a;
+
+            font-size:
+                14px;
+        }
+
+
+        .musicName {
+            font-size:
+                10px;
+
+            letter-spacing:
+                1px;
+
+            color:
+                #b59b69;
+        }
+
+
+        #musicButton {
+            border: none;
+
+            background:
+                transparent;
+
+            color:
+                #d7b777;
+
+            font-size:
+                17px;
+
+            cursor:
+                pointer;
+
+            transition:
+                0.25s;
+        }
+
+
+        #musicButton:hover {
+            color:
+                #fff0be;
+
+            transform:
+                scale(1.1);
+        }
+
+
+        /* =========================================================
+           OLDALVÁLTÁS
+        ========================================================= */
+
+        #pageTransition {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 15000;
+
+            background:
+                #000;
+
+            opacity:
+                0;
+
+            pointer-events:
+                none;
+
+            transition:
+                opacity 0.7s ease;
+        }
+
+
+        #pageTransition.active {
+            opacity:
+                1;
+
+            pointer-events:
+                all;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media
+        (max-height: 850px) {
+
+            .menu {
+                top:
+                    18%;
+            }
+
+            .menuItem {
+                margin-bottom:
+                    7px;
+
+                padding-top:
+                    11px;
+
+                padding-bottom:
+                    11px;
+            }
+
+            .menuTitle {
+                font-size:
+                    17px;
+            }
+
+            .menuSubtitle {
+                font-size:
+                    9px;
+            }
+
+            .logo img {
+                width:
+                    380px;
+            }
+
+        }
+
+
+        @media
+        (max-width: 900px) {
+
+            .menu {
+                width:
+                    310px;
+            }
+
+            .logo {
+                left:
+                    62%;
+            }
+
+            .logo img {
+                width:
+                    330px;
+            }
+
+        }
+
+
+        /* =========================================================
+           MOZGÁSCSÖKKENTÉS
+        ========================================================= */
+
+        @media
+        (prefers-reduced-motion: reduce) {
+
+            #mainMenu,
+            #mainMenu::before,
+            #mainMenu::after,
+            .logo img,
+            .musicPanel,
+            .menuItem:last-child {
+
+                animation:
+                    none !important;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- =========================================================
+         ATMOSZFÉRA CSS
+    ========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="atmosphere.css"
+    >
+
+
+
+<style id="mobile-safety-pass-20261129">
+/* =========================================================
+   MOBIL BIZTONSÁGI JAVÍTÁS – főmenü
+   Desktop elrendezést nem módosítja.
+========================================================= */
+@media (max-width: 600px) {
+    #mainMenu {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .logo {
+        top: 3.5%;
+        left: 50%;
+        width: 100%;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    .logo img {
+        width: min(280px, 72vw);
+        max-width: 72vw;
+    }
+
+    .menu {
+        left: 12px;
+        right: 12px;
+        top: 17%;
+        width: auto;
+        max-width: none;
+        padding-bottom: 18px;
+    }
+
+    .menuItem {
+        margin-bottom: 7px;
+        padding: 11px 38px 11px 14px;
+    }
+
+    .menuTitle {
+        font-size: 16px;
+        letter-spacing: .8px;
+    }
+
+    .menuSubtitle {
+        margin-top: 3px;
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .musicPanel {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+        padding: 6px 9px;
+    }
+
+    .musicName {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+    .logo {
+        top: 2%;
+    }
+
+    .logo img {
+        width: min(230px, 64vw);
+    }
+
+    .menu {
+        top: 13.5%;
+    }
+
+    .menuItem {
+        margin-bottom: 5px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .menuTitle {
+        font-size: 15px;
+    }
+
+    .menuSubtitle {
+        font-size: 8px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .menuItem:hover,
+    .menuItem:focus-visible {
+        transform: none;
+    }
+}
+</style>
+
+</head>
+
+
+
+<body data-atmosphere="universe">
+
+
+    <!-- =====================================================
+         BELÉPŐ KÉPERNYŐ
+    ====================================================== -->
+
+    <div id="startScreen">
+
+        <button id="startButton">
+
+            BELÉPÉS YNEVRE
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         INTRO
+    ====================================================== -->
+
+    <div id="intro">
+
+        <video
+            id="introVideo"
+            playsinline
+            preload="auto"
+        >
+
+            <source
+                src="video/intro.mp4"
+                type="video/mp4"
+            >
+
+        </video>
+
+
+        <button id="skipIntro">
+
+            INTRO ÁTUGRÁSA ›
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         FŐMENÜ
+    ====================================================== -->
+
+    <main id="mainMenu">
+
+
+        <!-- LOGÓ -->
+
+        <div class="logo">
+
+            <img
+                src="logo.png"
+                alt="M.A.G.U.S."
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             MENÜ
+        ================================================== -->
+
+        <nav class="menu">
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="szerepjatek"
+            >
+
+                <div class="menuTitle">
+                    A SZEREPJÁTÉK
+                </div>
+
+                <div class="menuSubtitle">
+                    Hogyan működik a M.A.G.U.S.?
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="ynev"
+            >
+
+                <div class="menuTitle">
+                    YNEV VILÁGA
+                </div>
+
+                <div class="menuSubtitle">
+                    Földrajz, országok, kultúrák
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="fajok"
+            >
+
+                <div class="menuTitle">
+                    FAJOK ÉS NÉPEK
+                </div>
+
+                <div class="menuSubtitle">
+                    Ynev lakói
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="kasztok"
+            >
+
+                <div class="menuTitle">
+                    KASZTOK
+                </div>
+
+                <div class="menuSubtitle">
+                    Harcosoktól a varázslókig
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="magia"
+            >
+
+                <div class="menuTitle">
+                    MÁGIA ÉS HITVILÁG
+                </div>
+
+                <div class="menuSubtitle">
+                    Mágia, istenek és vallások
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="univerzum"
+            >
+
+                <div class="menuTitle">
+                    M.A.G.U.S. UNIVERZUM
+                </div>
+
+                <div class="menuSubtitle">
+                    Regények, kártyák, kiadványok
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="tortenet"
+            >
+
+                <div class="menuTitle">
+                    A M.A.G.U.S. TÖRTÉNETE
+                </div>
+
+                <div class="menuSubtitle">
+                    Alkotók és korszakok
+                </div>
+
+            </div>
+
+
+            <div
+                class="menuItem"
+                role="button"
+                tabindex="0"
+                data-page="kaland"
+            >
+
+                <div class="menuTitle">
+                    KALAND KEZDÉSE
+                </div>
+
+                <div class="menuSubtitle">
+                    Lépj be Ynev világába
+                </div>
+
+            </div>
+
+
+        </nav>
+
+
+        <!-- =================================================
+             ZENE PANEL
+        ================================================== -->
+
+        <div class="musicPanel">
+
+            <span class="musicIcon">
+                ♫
+            </span>
+
+            <span class="musicName">
+                FŐTÉMA
+            </span>
+
+            <button
+                id="musicButton"
+                aria-label="Zene be- és kikapcsolása"
+            >
+                ⏸
+            </button>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         OLDALVÁLTÁS
+    ====================================================== -->
+
+    <div id="pageTransition"></div>
+
+
+    <!-- =====================================================
+         FŐMENÜ HÁTTÉRZENE
+    ====================================================== -->
+
+    <audio
+        id="bgMusic"
+        loop
+        preload="auto"
+        src="main-theme.mp3"
+    >
+    </audio>
+
+
+    <!-- =====================================================
+         INDEX JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* =================================================
+           ELEMEK
+        ================================================= */
+
+        const startScreen =
+            document.getElementById(
+                "startScreen"
+            );
+
+        const startButton =
+            document.getElementById(
+                "startButton"
+            );
+
+        const intro =
+            document.getElementById(
+                "intro"
+            );
+
+        const introVideo =
+            document.getElementById(
+                "introVideo"
+            );
+
+        const skipIntro =
+            document.getElementById(
+                "skipIntro"
+            );
+
+        const mainMenu =
+            document.getElementById(
+                "mainMenu"
+            );
+
+        const bgMusic =
+            document.getElementById(
+                "bgMusic"
+            );
+
+        const musicButton =
+            document.getElementById(
+                "musicButton"
+            );
+
+        const pageTransition =
+            document.getElementById(
+                "pageTransition"
+            );
+
+
+        let introClosed =
+            false;
+
+        let musicFadeInterval =
+            null;
+
+
+        /* =================================================
+           OLDALAK
+        ================================================= */
+
+        const pages = {
+
+            szerepjatek:
+                "szerepjatek.html",
+
+            ynev:
+                "ynev.html",
+
+            fajok:
+                "fajok.html",
+
+            kasztok:
+                "kasztok.html",
+
+            magia:
+                "magia.html",
+
+            univerzum:
+                "univerzum.html",
+
+            tortenet:
+                "tortenet.html",
+
+            kaland:
+                "kaland.html"
+
+        };
+
+
+        /* =================================================
+           HANGERŐ
+        ================================================= */
+
+        const mainMusicVolume =
+            0.42;
+
+        bgMusic.volume =
+            mainMusicVolume;
+
+
+        /* =================================================
+           ZENE FADE-IN
+        ================================================= */
+
+        function fadeInMusic() {
+
+            clearInterval(
+                musicFadeInterval
+            );
+
+            bgMusic.volume =
+                0;
+
+
+            bgMusic
+
+                .play()
+
+                .then(
+                    () => {
+
+                        musicButton.textContent =
+                            "⏸";
+
+                        let volume =
+                            0;
+
+
+                        musicFadeInterval =
+                            setInterval(
+                                () => {
+
+                                    volume +=
+                                        0.02;
+
+
+                                    if (
+                                        volume >=
+                                        mainMusicVolume
+                                    ) {
+
+                                        volume =
+                                            mainMusicVolume;
+
+                                        clearInterval(
+                                            musicFadeInterval
+                                        );
+
+                                    }
+
+
+                                    bgMusic.volume =
+                                        volume;
+
+                                },
+
+                                80
+                            );
+
+                    }
+                )
+
+                .catch(
+                    error => {
+
+                        console.log(
+                            "Főmenü zene indítási hiba:",
+                            error
+                        );
+
+                        musicButton.textContent =
+                            "▶";
+
+                    }
+                );
+
+        }
+
+
+        /* =================================================
+           ZENE FADE-OUT
+        ================================================= */
+
+        function fadeOutMusic(
+            callback
+        ) {
+
+            clearInterval(
+                musicFadeInterval
+            );
+
+
+            musicFadeInterval =
+                setInterval(
+                    () => {
+
+                        let newVolume =
+                            bgMusic.volume -
+                            0.04;
+
+
+                        if (
+                            newVolume <= 0
+                        ) {
+
+                            bgMusic.volume =
+                                0;
+
+                            bgMusic.pause();
+
+
+                            clearInterval(
+                                musicFadeInterval
+                            );
+
+
+                            if (
+                                callback
+                            ) {
+
+                                callback();
+
+                            }
+
+                        }
+
+                        else {
+
+                            bgMusic.volume =
+                                newVolume;
+
+                        }
+
+                    },
+
+                    50
+                );
+
+        }
+
+
+        /* =================================================
+           INTRO BEZÁRÁS
+
+           FONTOS:
+           ITT JEGYEZZÜK MEG, HOGY MÁR LEFUTOTT.
+        ================================================= */
+
+        function closeIntro() {
+
+            if (
+                introClosed
+            ) {
+
+                return;
+
+            }
+
+
+            introClosed =
+                true;
+
+
+            /*
+                EBBEN A BÖNGÉSZŐFÜLBEN / PROGRAMFUTÁSBAN
+                AZ INTRO INNENTŐL MÁR LEFUTOTT.
+            */
+
+            sessionStorage.setItem(
+                "magusIntroPlayed",
+                "true"
+            );
+
+
+            introVideo.pause();
+
+
+            mainMenu
+                .classList
+                .add(
+                    "visible"
+                );
+
+
+            fadeInMusic();
+
+
+            intro
+                .classList
+                .add(
+                    "hide"
+                );
+
+
+            setTimeout(
+                () => {
+
+                    intro.style.display =
+                        "none";
+
+                },
+
+                1000
+            );
+
+        }
+
+
+        /* =================================================
+           ELLENŐRIZZÜK, HOGY LEFUTOTT-E MÁR AZ INTRO
+        ================================================= */
+
+        const introAlreadyPlayed =
+            sessionStorage.getItem(
+                "magusIntroPlayed"
+            ) === "true";
+
+
+        if (
+            introAlreadyPlayed
+        ) {
+
+            /*
+                VISSZAJÖTTÜNK EGY ALOLDALRÓL.
+
+                NINCS:
+                - BELÉPÉS YNEVRE
+                - INTRO
+
+                RÖGTÖN A FŐMENÜ JELENIK MEG.
+            */
+
+            startScreen.style.display =
+                "none";
+
+            intro.style.display =
+                "none";
+
+            introVideo.pause();
+
+            introClosed =
+                true;
+
+
+            mainMenu
+                .classList
+                .add(
+                    "visible"
+                );
+
+
+            fadeInMusic();
+
+        }
+
+
+        /* =================================================
+           BELÉPÉS YNEVRE
+
+           CSAK AKKOR FUT,
+           HA EZ AZ ELSŐ BELÉPÉS.
+        ================================================= */
+
+        startButton.addEventListener(
+            "click",
+
+            async () => {
+
+                startScreen
+                    .classList
+                    .add(
+                        "hide"
+                    );
+
+
+                setTimeout(
+                    () => {
+
+                        startScreen.style.display =
+                            "none";
+
+                    },
+
+                    800
+                );
+
+
+                introVideo.muted =
+                    false;
+
+
+                try {
+
+                    await introVideo.play();
+
+                }
+
+                catch (error) {
+
+                    console.log(
+                        "Intro videó indítási hiba:",
+                        error
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           INTRO ÁTUGRÁS
+        ================================================= */
+
+        skipIntro.addEventListener(
+            "click",
+            closeIntro
+        );
+
+
+        /* =================================================
+           INTRO VÉGE
+        ================================================= */
+
+        introVideo.addEventListener(
+            "ended",
+            closeIntro
+        );
+
+
+        /* =================================================
+           ZENE KI / BE
+        ================================================= */
+
+        musicButton.addEventListener(
+            "click",
+
+            () => {
+
+                if (
+                    bgMusic.paused
+                ) {
+
+                    bgMusic.volume =
+                        mainMusicVolume;
+
+
+                    bgMusic.play()
+                        .catch(
+                            error => {
+
+                                console.log(
+                                    "Zene indítási hiba:",
+                                    error
+                                );
+
+                            }
+                        );
+
+
+                    musicButton.textContent =
+                        "⏸";
+
+                }
+
+                else {
+
+                    bgMusic.pause();
+
+
+                    musicButton.textContent =
+                        "▶";
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           OLDAL MEGNYITÁSA
+        ================================================= */
+
+        function openPage(
+            pageKey
+        ) {
+
+            const targetPage =
+                pages[
+                    pageKey
+                ];
+
+
+            if (
+                !targetPage
+            ) {
+
+                console.log(
+                    "Nincs ilyen oldal:",
+                    pageKey
+                );
+
+                return;
+
+            }
+
+
+            /*
+                FEKETE FADE
+            */
+
+            pageTransition
+                .classList
+                .add(
+                    "active"
+                );
+
+
+            /*
+                FŐMENÜ HALVÁNYÍTÁS
+            */
+
+            mainMenu.style.transition =
+                "opacity 0.7s ease";
+
+
+            mainMenu.style.opacity =
+                "0";
+
+
+            /*
+                ZENE HALKÍTÁS
+            */
+
+            fadeOutMusic();
+
+
+            /*
+                OLDALVÁLTÁS
+            */
+
+            setTimeout(
+                () => {
+
+                    window.location.href =
+                        targetPage;
+
+                },
+
+                720
+            );
+
+        }
+
+
+        /* =================================================
+           MENÜPONTOK
+        ================================================= */
+
+        const menuItems =
+            document.querySelectorAll(
+                ".menuItem"
+            );
+
+
+        menuItems.forEach(
+            item => {
+
+                const activateMenuItem = () => {
+                    const page = item.dataset.page;
+                    openPage(page);
+                };
+
+                item.addEventListener("click", activateMenuItem);
+                item.addEventListener("keydown", event => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        activateMenuItem();
+                    }
+                });
+
+            }
+        );
+
+    </script>
+
+
+    <!-- =====================================================
+         KÖZÖS ATMOSZFÉRA JAVASCRIPT
+    ====================================================== -->
+
+    <script src="atmosphere.js"></script>
+
+
+</body>
+
+</html>

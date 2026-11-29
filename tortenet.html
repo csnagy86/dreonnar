@@ -1,0 +1,4360 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    M.A.G.U.S. – A M.A.G.U.S. története
+</title>
+
+
+<style>
+
+
+/* =========================================================
+   01. ALAP
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        #050807;
+
+    color:
+        #d8c39b;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+}
+
+
+button {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+}
+
+
+button:focus-visible {
+
+    outline:
+        1px solid #55b893;
+
+    outline-offset:
+        3px;
+
+}
+
+
+/* =========================================================
+   02. OLDAL
+========================================================= */
+
+#page {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        #050807;
+
+    opacity: 1;
+
+    transition:
+        opacity .7s ease;
+
+}
+
+
+/* =========================================================
+   03. KERET
+========================================================= */
+
+#page::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    z-index: 500;
+
+    pointer-events: none;
+
+    border:
+        1px solid
+        rgba(178,137,72,.52);
+
+    box-shadow:
+
+        inset
+        0 0 0 1px
+        rgba(39,119,95,.13),
+
+        inset
+        0 0 30px
+        rgba(0,0,0,.55);
+
+}
+
+
+#page::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    top: -2px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 501;
+
+    color:
+        #3f9c7f;
+
+    font-size:
+        20px;
+
+    text-shadow:
+        0 0 9px
+        rgba(65,180,140,.50);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   04. FELSŐ SÁV
+========================================================= */
+
+.topBar {
+
+    position: fixed;
+
+    top: 22px;
+    left: 27px;
+    right: 27px;
+
+    z-index: 700;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.backButton {
+
+    padding:
+        11px 18px;
+
+    color:
+        #dfc693;
+
+    background:
+        rgba(4,5,4,.70);
+
+    border:
+        1px solid
+        rgba(190,145,72,.47);
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        2px;
+
+    cursor: pointer;
+
+    backdrop-filter:
+        blur(7px);
+
+    transition:
+        .25s;
+
+}
+
+
+.backButton:hover {
+
+    color:
+        #f0d6a1;
+
+    border-color:
+        #e0b262;
+
+    background:
+        rgba(70,44,18,.50);
+
+    transform:
+        translateX(-3px);
+
+}
+
+
+.chapter {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color:
+        rgba(218,190,137,.86);
+
+    font-size:
+        13px;
+
+    letter-spacing:
+        4px;
+
+    text-shadow:
+        0 2px 7px #000;
+
+}
+
+
+.musicPanel {
+
+    display: flex;
+
+    align-items: center;
+
+    gap:
+        10px;
+
+    padding:
+        9px 14px;
+
+    background:
+        rgba(5,5,5,.64);
+
+    border:
+        1px solid
+        rgba(180,135,65,.36);
+
+    backdrop-filter:
+        blur(7px);
+
+}
+
+
+.musicPanel span {
+
+    color:
+        #c3a874;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+#musicButton {
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        #dfbd78;
+
+    font-size:
+        16px;
+
+    cursor:
+        pointer;
+
+}
+
+
+/* =========================================================
+   05. BEVEZETŐ
+========================================================= */
+
+#introView {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    opacity: 1;
+
+    transition:
+
+        opacity .55s ease,
+
+        transform .8s ease;
+
+}
+
+
+#introView.hidden {
+
+    opacity: 0;
+
+    transform:
+        scale(1.025);
+
+    pointer-events:
+        none;
+
+}
+
+
+/* =========================================================
+   06. HÁTTÉR
+========================================================= */
+
+.introBackground {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(2,5,4,.70),
+
+            rgba(2,5,4,.23) 48%,
+
+            rgba(1,3,2,.67)
+        ),
+
+        linear-gradient(
+            0deg,
+
+            rgba(0,0,0,.78),
+
+            rgba(0,0,0,.04) 54%,
+
+            rgba(0,0,0,.38)
+        ),
+
+        url(
+            "images/tortenet/tortenet-main.png"
+        )
+
+        center center
+        / cover
+        no-repeat;
+
+    transform:
+        scale(1.02);
+
+    animation:
+        backgroundBreath
+        19s
+        ease-in-out
+        infinite
+        alternate;
+
+}
+
+
+.introBackground::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 55% 44%,
+
+            transparent 25%,
+
+            rgba(0,0,0,.23) 65%,
+
+            rgba(0,0,0,.80) 100%
+        );
+
+}
+
+
+@keyframes backgroundBreath {
+
+    from {
+        transform: scale(1.02);
+    }
+
+    to {
+        transform: scale(1.055);
+    }
+
+}
+
+
+/* =========================================================
+   07. FŐCÍM
+========================================================= */
+
+.introTitle {
+
+    position: absolute;
+
+    top: 10%;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 10;
+
+    width:
+        1040px;
+
+    max-width:
+        90%;
+
+    text-align:
+        center;
+
+}
+
+
+.introOverline {
+
+    color:
+        #4d9b7d;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        6px;
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.introTitle h1 {
+
+    color:
+        #efd59d;
+
+    font-size:
+        clamp(46px,5.2vw,82px);
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        8px;
+
+    line-height:
+        1;
+
+    text-shadow:
+
+        0 8px 28px #000,
+
+        0 0 30px
+        rgba(135,104,55,.16);
+
+}
+
+
+.introTitle p {
+
+    max-width:
+        790px;
+
+    margin:
+        18px auto 0;
+
+    color:
+        #c8b895;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.67;
+
+    font-style:
+        italic;
+
+    text-shadow:
+        0 3px 12px #000;
+
+}
+
+
+/* =========================================================
+   08. BEVEZETŐ KÁRTYÁK
+========================================================= */
+
+.introCards {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 8%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 20;
+
+    width:
+        min(1190px,92vw);
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:
+        16px;
+
+}
+
+
+.introCard {
+
+    position: relative;
+
+    min-height:
+        170px;
+
+    padding:
+        25px 30px 22px 72px;
+
+    text-align: left;
+
+    overflow: hidden;
+
+    color:
+        #d4bc8e;
+
+    border:
+        1px solid
+        rgba(190,145,72,.36);
+
+    background:
+
+        linear-gradient(
+            115deg,
+
+            rgba(4,8,7,.94),
+
+            rgba(11,18,15,.80)
+        );
+
+    cursor: pointer;
+
+    backdrop-filter:
+        blur(8px);
+
+    transition:
+        .28s ease;
+
+}
+
+
+.introCard::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width:
+        3px;
+
+    background:
+
+        linear-gradient(
+            #c19751,
+            #3d997b
+        );
+
+}
+
+
+.introCard::after {
+
+    content:
+        "›";
+
+    position: absolute;
+
+    right:
+        22px;
+
+    top:
+        50%;
+
+    transform:
+        translateY(-50%);
+
+    color:
+        rgba(222,184,112,.48);
+
+    font-size:
+        36px;
+
+    transition:
+        .25s;
+
+}
+
+
+.introCard:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(220,173,91,.78);
+
+    background:
+
+        linear-gradient(
+            115deg,
+
+            rgba(20,30,25,.97),
+
+            rgba(14,29,23,.86)
+        );
+
+    box-shadow:
+        0 11px 33px
+        rgba(0,0,0,.44);
+
+}
+
+
+.introCard:hover::after {
+
+    right:
+        16px;
+
+    color:
+        #dfb86e;
+
+}
+
+
+.introCardIcon {
+
+    position: absolute;
+
+    left:
+        22px;
+
+    top:
+        29px;
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    display: grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid
+        rgba(190,145,72,.48);
+
+    transform:
+        rotate(45deg);
+
+    color:
+        #d3ae69;
+
+    background:
+        rgba(4,9,7,.82);
+
+}
+
+
+.introCardIcon span {
+
+    transform:
+        rotate(-45deg);
+
+    font-size:
+        14px;
+
+}
+
+
+.introNumber {
+
+    color:
+        #4f9b80;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        3px;
+
+    margin-bottom:
+        5px;
+
+}
+
+
+.introCardTitle {
+
+    color:
+        #e1c690;
+
+    font-size:
+        21px;
+
+    letter-spacing:
+        3px;
+
+}
+
+
+.introCardText {
+
+    margin-top:
+        8px;
+
+    max-width:
+        84%;
+
+    color:
+        #a69c85;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.52;
+
+}
+
+
+/* =========================================================
+   09. DETAIL VIEW
+========================================================= */
+
+#detailView {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity .55s ease;
+
+}
+
+
+#detailView.active {
+
+    opacity: 1;
+
+    pointer-events:
+        auto;
+
+}
+
+
+/* =========================================================
+   10. BAL OLDALI KÉP
+========================================================= */
+
+.imageSide {
+
+    position: relative;
+
+    width:
+        56%;
+
+    height:
+        100%;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 45% 45%,
+
+            #121914,
+
+            #020403 74%
+        );
+
+}
+
+
+#historyImage {
+
+    position: absolute;
+
+    inset: 0;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+
+    object-position:
+        center;
+
+    opacity:
+        1;
+
+    transform:
+        scale(1.01);
+
+    transition:
+
+        opacity .42s ease,
+
+        transform .82s ease;
+
+}
+
+
+#historyImage.switching {
+
+    opacity:
+        .10;
+
+    transform:
+        scale(1.045);
+
+}
+
+
+.imageSide::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(0,0,0,.03),
+
+            transparent 53%,
+
+            rgba(5,8,7,.25) 79%,
+
+            #050807 100%
+        ),
+
+        linear-gradient(
+            0deg,
+
+            rgba(0,0,0,.43),
+
+            transparent 39%
+        );
+
+}
+
+
+/* =========================================================
+   11. KÉPFELIRAT
+========================================================= */
+
+.imageCaption {
+
+    position: absolute;
+
+    left:
+        35px;
+
+    bottom:
+        165px;
+
+    z-index: 20;
+
+    max-width:
+        455px;
+
+    padding:
+        12px 16px;
+
+    border-left:
+        2px solid
+        rgba(67,167,129,.70);
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(3,7,5,.84),
+
+            rgba(3,7,5,.12)
+        );
+
+}
+
+
+#imageCaptionTitle {
+
+    color:
+        #d7b978;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+#imageCaptionText {
+
+    margin-top:
+        5px;
+
+    color:
+        #a89d85;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.45;
+
+    font-style:
+        italic;
+
+}
+
+
+/* =========================================================
+   12. JOBB OLDALI CODEX
+========================================================= */
+
+.infoSide {
+
+    position: relative;
+
+    width:
+        44%;
+
+    height:
+        100%;
+
+    overflow: hidden;
+
+    padding:
+
+        74px
+        45px
+        164px;
+
+    background:
+
+        radial-gradient(
+            circle at 82% 19%,
+
+            rgba(44,103,81,.085),
+
+            transparent 37%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+
+            rgba(255,255,255,.008) 0,
+
+            rgba(255,255,255,.008) 1px,
+
+            transparent 1px,
+
+            transparent 3px
+        ),
+
+        linear-gradient(
+            145deg,
+
+            rgba(14,20,17,.985),
+
+            rgba(5,8,7,.997)
+        );
+
+}
+
+
+.infoSide::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top:
+        30px;
+
+    bottom:
+        30px;
+
+    width:
+        1px;
+
+    background:
+
+        linear-gradient(
+            transparent,
+
+            rgba(197,151,77,.72) 10%,
+
+            rgba(197,151,77,.72) 90%,
+
+            transparent
+        );
+
+}
+
+
+.codex {
+
+    position: relative;
+
+    z-index: 10;
+
+    height:
+        100%;
+
+    transition:
+
+        opacity .35s ease,
+
+        transform .42s ease;
+
+}
+
+
+.codex.switching {
+
+    opacity: 0;
+
+    transform:
+        translateX(20px);
+
+}
+
+
+/* =========================================================
+   13. FEJLÉC
+========================================================= */
+
+.sectionWrap {
+
+    text-align:
+        center;
+
+}
+
+
+.sectionLabel {
+
+    color:
+        #947f59;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        4px;
+
+}
+
+
+#sectionName {
+
+    display:
+        inline-block;
+
+    min-width:
+        270px;
+
+    margin-top:
+        5px;
+
+    padding:
+        8px 25px;
+
+    color:
+        #d6bd8b;
+
+    font-size:
+        14px;
+
+    letter-spacing:
+        3px;
+
+    border-top:
+        1px solid
+        rgba(178,137,72,.34);
+
+    border-bottom:
+        1px solid
+        rgba(178,137,72,.34);
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            transparent,
+
+            rgba(33,82,67,.27),
+
+            transparent
+        );
+
+}
+
+
+/* =========================================================
+   14. CÍM
+========================================================= */
+
+.historyTitle {
+
+    margin-top:
+        13px;
+
+    text-align:
+        center;
+
+}
+
+
+#historyDate {
+
+    color:
+        #4c9a7b;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        4px;
+
+    margin-bottom:
+        7px;
+
+}
+
+
+#historyName {
+
+    color:
+        #ead09a;
+
+    font-size:
+        clamp(38px,3vw,59px);
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        4px;
+
+    line-height:
+        1;
+
+}
+
+
+#historySubtitle {
+
+    margin-top:
+        10px;
+
+    color:
+        #b7a071;
+
+    font-size:
+        14px;
+
+    font-style:
+        italic;
+
+}
+
+
+/* =========================================================
+   15. DÍSZ
+========================================================= */
+
+.ornament {
+
+    position: relative;
+
+    height:
+        27px;
+
+    margin:
+        10px 0;
+
+}
+
+
+.ornament::before {
+
+    content: "";
+
+    position: absolute;
+
+    top:
+        50%;
+
+    left:
+        5%;
+
+    right:
+        5%;
+
+    height:
+        1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            transparent,
+
+            rgba(190,145,75,.50),
+
+            transparent
+        );
+
+}
+
+
+.ornament::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    left:
+        50%;
+
+    top:
+        50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    padding:
+        0 14px;
+
+    color:
+        #3f9477;
+
+    background:
+        #070b09;
+
+}
+
+
+/* =========================================================
+   16. BEVEZETŐ
+========================================================= */
+
+#historyIntro {
+
+    color:
+        #cbbd9e;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.62;
+
+    text-align:
+        justify;
+
+}
+
+
+/* =========================================================
+   17. „MI VÁLTOZOTT?” BLOKK
+========================================================= */
+
+.changeBox {
+
+    margin-top:
+        16px;
+
+    padding:
+        13px 15px;
+
+    border:
+        1px solid
+        rgba(54,145,111,.37);
+
+    background:
+
+        linear-gradient(
+            110deg,
+
+            rgba(25,65,52,.20),
+
+            rgba(11,18,15,.18)
+        );
+
+}
+
+
+.changeTitle {
+
+    color:
+        #55a588;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+#changeText {
+
+    margin-top:
+        7px;
+
+    color:
+        #b9ad94;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.55;
+
+}
+
+
+/* =========================================================
+   18. INFO GRID
+========================================================= */
+
+.infoGrid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        10px 17px;
+
+    margin-top:
+        15px;
+
+}
+
+
+.infoCard {
+
+    position: relative;
+
+    min-height:
+        76px;
+
+    padding:
+        12px 10px 11px 42px;
+
+    border-top:
+        1px solid
+        rgba(185,142,74,.22);
+
+    border-bottom:
+        1px solid
+        rgba(185,142,74,.14);
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(50,82,68,.085),
+
+            transparent
+        );
+
+}
+
+
+.infoIcon {
+
+    position: absolute;
+
+    left:
+        5px;
+
+    top:
+        12px;
+
+    width:
+        28px;
+
+    height:
+        28px;
+
+    display: grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid
+        rgba(183,142,75,.45);
+
+    border-radius:
+        50%;
+
+    color:
+        #d2ae6c;
+
+}
+
+
+.infoLabel {
+
+    color:
+        #d3ae6d;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1.4px;
+
+    margin-bottom:
+        4px;
+
+}
+
+
+.infoText {
+
+    color:
+        #bdb19a;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.45;
+
+}
+
+
+/* =========================================================
+   19. IDŐVONAL NÉZET
+========================================================= */
+
+#timelineView {
+
+    display:
+        block;
+
+}
+
+
+#creatorsView,
+#creditsView,
+#legacyView {
+
+    display:
+        none;
+
+}
+
+
+/* =========================================================
+   20. ALKOTÓK
+========================================================= */
+
+.creatorsHeader {
+
+    text-align:
+        center;
+
+    margin-top:
+        15px;
+
+}
+
+
+.creatorsHeader h2 {
+
+    color:
+        #e2c58e;
+
+    font-size:
+        30px;
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        3px;
+
+}
+
+
+.creatorsHeader p {
+
+    margin:
+        8px auto 0;
+
+    max-width:
+        510px;
+
+    color:
+        #9f947e;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.creatorGrid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        12px;
+
+    margin-top:
+        18px;
+
+}
+
+
+.creatorCard {
+
+    position: relative;
+
+    min-height:
+        158px;
+
+    padding:
+        16px 14px 14px 18px;
+
+    border:
+        1px solid
+        rgba(179,138,71,.26);
+
+    background:
+
+        linear-gradient(
+            125deg,
+
+            rgba(24,39,33,.35),
+
+            rgba(6,9,8,.53)
+        );
+
+}
+
+
+.creatorRole {
+
+    color:
+        #4d987b;
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        1.8px;
+
+}
+
+
+.creatorName {
+
+    margin-top:
+        5px;
+
+    color:
+        #dec28a;
+
+    font-size:
+        19px;
+
+}
+
+
+.creatorText {
+
+    margin-top:
+        9px;
+
+    color:
+        #aaa08a;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.48;
+
+}
+
+
+.creatorMark {
+
+    position: absolute;
+
+    right:
+        12px;
+
+    top:
+        10px;
+
+    color:
+        rgba(198,155,81,.23);
+
+    font-size:
+        30px;
+
+}
+
+
+/* =========================================================
+   21. ELSŐ KÖTET STÁB
+========================================================= */
+
+.creditHeader {
+
+    margin-top:
+        15px;
+
+    text-align:
+        center;
+
+}
+
+
+.creditHeader h2 {
+
+    color:
+        #e2c58e;
+
+    font-size:
+        29px;
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        3px;
+
+}
+
+
+.creditHeader p {
+
+    margin-top:
+        8px;
+
+    color:
+        #9c927d;
+
+    font-size:
+        11px;
+
+}
+
+
+.creditList {
+
+    margin-top:
+        18px;
+
+    border-top:
+        1px solid
+        rgba(185,142,73,.24);
+
+}
+
+
+.creditRow {
+
+    display: grid;
+
+    grid-template-columns:
+        150px 1fr;
+
+    gap:
+        17px;
+
+    padding:
+        12px 5px;
+
+    border-bottom:
+        1px solid
+        rgba(185,142,73,.14);
+
+}
+
+
+.creditRole {
+
+    color:
+        #b9955e;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.creditNames {
+
+    color:
+        #b3a78e;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.48;
+
+}
+
+
+/* =========================================================
+   22. ÖRÖKSÉG
+========================================================= */
+
+.legacyHeader {
+
+    margin-top:
+        16px;
+
+    text-align:
+        center;
+
+}
+
+
+.legacyHeader h2 {
+
+    color:
+        #e2c58e;
+
+    font-size:
+        30px;
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        3px;
+
+}
+
+
+.legacyQuote {
+
+    margin:
+        18px auto 0;
+
+    padding:
+        16px 18px;
+
+    max-width:
+        560px;
+
+    border-left:
+        2px solid
+        rgba(68,160,126,.67);
+
+    color:
+        #bca982;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(25,63,50,.18),
+
+            transparent
+        );
+
+    font-size:
+        13px;
+
+    font-style:
+        italic;
+
+    line-height:
+        1.62;
+
+}
+
+
+.legacyGrid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        12px;
+
+    margin-top:
+        17px;
+
+}
+
+
+.legacyCard {
+
+    min-height:
+        105px;
+
+    padding:
+        13px 15px;
+
+    border:
+        1px solid
+        rgba(179,137,70,.22);
+
+    background:
+        rgba(12,18,15,.40);
+
+}
+
+
+.legacyCardTitle {
+
+    color:
+        #d0ab6b;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1.3px;
+
+}
+
+
+.legacyCardText {
+
+    margin-top:
+        7px;
+
+    color:
+        #a79d87;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.47;
+
+}
+
+
+/* =========================================================
+   23. ALSÓ NAVIGÁCIÓ
+========================================================= */
+
+.navigationArea {
+
+    position: fixed;
+
+    left:
+        56%;
+
+    bottom:
+        13px;
+
+    transform:
+        translateX(-50%);
+
+    z-index:
+        700;
+
+    min-width:
+        800px;
+
+    max-width:
+        96vw;
+
+    background:
+
+        linear-gradient(
+            180deg,
+
+            rgba(8,11,9,.965),
+
+            rgba(3,5,4,.955)
+        );
+
+    border:
+        1px solid
+        rgba(190,145,75,.43);
+
+    backdrop-filter:
+        blur(9px);
+
+    box-shadow:
+        0 10px 35px
+        rgba(0,0,0,.55);
+
+}
+
+
+.navigationArea.hidden {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+.mainSelector {
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    gap:
+        5px;
+
+    padding:
+        8px;
+
+    border-bottom:
+        1px solid
+        rgba(177,136,69,.18);
+
+}
+
+
+.mainButton {
+
+    min-width:
+        135px;
+
+    padding:
+        9px 15px;
+
+    color:
+        #81765f;
+
+    background:
+        transparent;
+
+    border:
+        1px solid transparent;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1.2px;
+
+    cursor: pointer;
+
+    transition:
+        .25s;
+
+}
+
+
+.mainButton:hover {
+
+    color:
+        #dec18a;
+
+}
+
+
+.mainButton.active {
+
+    color:
+        #e3c791;
+
+    border-bottom:
+        1px solid
+        rgba(67,184,145,.80);
+
+    background:
+        rgba(31,82,65,.22);
+
+}
+
+
+/* =========================================================
+   24. KORSZAKNAV
+========================================================= */
+
+.eraSelector {
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        6px;
+
+    padding:
+        9px;
+
+}
+
+
+.eraButton {
+
+    min-width:
+        100px;
+
+    padding:
+        8px 10px;
+
+    color:
+        #a99a78;
+
+    background:
+
+        linear-gradient(
+            180deg,
+
+            rgba(21,24,20,.92),
+
+            rgba(8,10,9,.92)
+        );
+
+    border:
+        1px solid
+        rgba(155,116,64,.28);
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        .75px;
+
+    cursor: pointer;
+
+    transition:
+        .25s;
+
+}
+
+
+.eraButton:hover {
+
+    color:
+        #efd29b;
+
+    border-color:
+        rgba(212,164,85,.62);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.eraButton.active {
+
+    color:
+        #f1d69a;
+
+    border-color:
+        rgba(67,184,145,.85);
+
+    background:
+
+        linear-gradient(
+            180deg,
+
+            rgba(38,94,75,.55),
+
+            rgba(16,39,32,.65)
+        );
+
+}
+
+
+/* =========================================================
+   25. PAGE FADE
+========================================================= */
+
+.pageIntro {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index:
+        9999;
+
+    background:
+        #000;
+
+    pointer-events: none;
+
+    animation:
+        pageFade 1s forwards;
+
+}
+
+
+@keyframes pageFade {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
+   26. RESPONSIVE
+========================================================= */
+
+@media(max-width:1200px) {
+
+    .imageSide {
+        width: 52%;
+    }
+
+    .infoSide {
+        width: 48%;
+        padding-left: 30px;
+        padding-right: 28px;
+    }
+
+    .navigationArea {
+        left: 52%;
+        min-width: 680px;
+    }
+
+}
+
+
+@media(max-height:820px) {
+
+    .infoSide {
+
+        padding-top:
+            62px;
+
+        padding-bottom:
+            145px;
+
+    }
+
+
+    #historyName {
+
+        font-size:
+            39px;
+
+    }
+
+
+    #historyIntro {
+
+        font-size:
+            11px;
+
+        line-height:
+            1.45;
+
+    }
+
+
+    .changeBox {
+
+        margin-top:
+            9px;
+
+        padding:
+            9px 12px;
+
+    }
+
+
+    .infoGrid {
+
+        margin-top:
+            8px;
+
+        gap:
+            5px 10px;
+
+    }
+
+
+    .infoCard {
+
+        min-height:
+            58px;
+
+        padding:
+            8px 7px 7px 36px;
+
+    }
+
+
+    .infoText {
+
+        font-size:
+            9px;
+
+    }
+
+
+    .creatorCard {
+
+        min-height:
+            125px;
+
+    }
+
+
+    .creatorText {
+
+        font-size:
+            9px;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   10/10 FINOMÍTÁS – OLVASHATÓSÁG, GÖRGETÉS, MOBIL
+========================================================= */
+.infoSide {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #806844 transparent;
+  overscroll-behavior-y: contain;
+}
+.codex { height: auto; min-height: 100%; }
+#historyName { overflow-wrap: anywhere; line-height: 1.12; }
+#historyIntro { font-size: clamp(12px, .92vw, 14px); line-height: 1.68; }
+#changeText { font-size: clamp(11px, .78vw, 13px); line-height: 1.6; }
+.infoText { font-size: clamp(10px, .75vw, 12px); line-height: 1.48; }
+.creatorText, .creditNames, .legacyCardText { font-size: 12px; line-height: 1.55; }
+.creatorCard { min-height: 175px; }
+.navigationArea {
+  left: 50%; width: min(1040px, calc(100vw - 34px));
+  min-width: 0; max-width: calc(100vw - 24px);
+}
+.mainSelector { flex-wrap: nowrap; justify-content: stretch; overflow-x: auto; scrollbar-width: thin; }
+.mainButton { flex: 1 0 auto; min-width: 118px; padding: 11px 12px; font-size: 10px; }
+.eraSelector {
+  justify-content: flex-start; flex-wrap: nowrap;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+  scrollbar-color: #806844 transparent; overscroll-behavior-x: contain;
+  padding: 9px 12px; gap: 7px;
+}
+.eraButton { flex: 0 0 auto; min-width: 86px; padding: 10px 12px; font-size: 10px; white-space: nowrap; }
+.sourcesBox { margin: 20px 0 22px; border: 1px solid rgba(185,141,72,.28); background: rgba(8,15,11,.64); }
+.sourcesBox details { padding: 13px 16px; }
+.sourcesBox summary { color: #d4b676; font-size: 10px; letter-spacing: 1.5px; cursor: pointer; }
+.sourcesBox p, .sourcesBox li { margin-top: 11px; color: #aaa18d; font-size: 11px; line-height: 1.6; }
+.sourcesBox ul { padding-left: 21px; }
+.sourcesBox a { color: #bfa77a; text-decoration: underline; text-underline-offset: 3px; }
+.sourcesBox a:hover { color: #ead09a; }
+@media (max-height: 820px) {
+  #historyIntro { font-size: 12px; line-height: 1.55; }
+  .infoText { font-size: 10px; }
+}
+@media (max-width: 1050px) {
+  .navigationArea { left: 50%; min-width: 0; width: calc(100vw - 24px); }
+  .infoSide { padding-left: 26px; padding-right: 22px; }
+  .mainButton { min-width: 116px; font-size: 9px; }
+  .creatorGrid, .legacyGrid { grid-template-columns: 1fr; }
+  .creditRow { grid-template-columns: 105px 1fr; }
+}
+@media (max-width: 760px) {
+  #page { overflow: hidden; }
+  #detailView { flex-direction: column; }
+  .imageSide { width: 100%; height: 35%; flex: 0 0 35%; }
+  .imageCaption { left: 14px; bottom: 12px; max-width: calc(100% - 28px); padding: 8px 12px; }
+  #imageCaptionTitle { font-size: 9px; }
+  #imageCaptionText { font-size: 10px; }
+  .infoSide { width: 100%; height: 65%; flex: 1 1 auto; padding: 24px 19px 150px; }
+  .infoSide::after { display: none; }
+  #sectionName { min-width: 0; max-width: 100%; padding: 7px 12px; font-size: 12px; }
+  #historyName { font-size: clamp(29px, 8vw, 43px); letter-spacing: 2px; }
+  #historyIntro { font-size: 12px; line-height: 1.58; }
+  .changeBox { margin-top: 14px; }
+  .creatorGrid, .legacyGrid { grid-template-columns: 1fr; }
+  .navigationArea { left: 50%; bottom: 8px; width: calc(100vw - 18px); max-width: none; }
+  .mainSelector { justify-content: flex-start; }
+  .mainButton { min-width: 105px; font-size: 9px; white-space: nowrap; }
+  .eraButton { min-width: 76px; padding: 9px 10px; font-size: 9px; }
+  #introView { overflow-y: auto; }
+  .introTitle { position: relative; top: auto; left: auto; transform: none; margin: 90px auto 24px; }
+  .introTitle h1 { font-size: clamp(36px, 8vw, 56px); letter-spacing: 3px; }
+  .introTitle p { font-size: 13px; }
+  .introCards { position: relative; bottom: auto; left: auto; transform: none; width: min(93vw, 510px); grid-template-columns: 1fr; margin: 0 auto 28px; }
+  .introCard { min-height: 105px; padding: 19px 24px 18px 66px; }
+  .introCardTitle { font-size: 17px; }
+  .chapter { display: none; }
+  .topBar { left: 15px; right: 15px; }
+  .musicPanel { padding: 7px 8px; }
+}
+@media (max-width: 440px) {
+  .imageSide { height: 28%; flex-basis: 28%; }
+  .infoSide { height: 72%; padding: 20px 16px 146px; }
+  .infoGrid { gap: 7px; }
+  .infoCard { padding: 10px 8px 10px 33px; min-height: 69px; }
+  .infoIcon { left: 2px; width: 23px; height: 23px; }
+  .infoText { font-size: 10px; }
+  .creatorName { font-size: 17px; }
+  .creditRow { grid-template-columns: 1fr; gap: 4px; }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="pageIntro"></div>
+
+
+<div id="page">
+
+
+<!-- =========================================================
+     FELSŐ SÁV
+========================================================= -->
+
+<div class="topBar">
+
+
+<button
+    class="backButton"
+    id="backButton"
+    aria-label="Vissza / főmenü"
+>
+    ← FŐMENÜ
+</button>
+
+
+<div class="chapter">
+    VII • A M.A.G.U.S. TÖRTÉNETE
+</div>
+
+
+<div class="musicPanel">
+
+<span>
+    ♫ KRÓNIKA
+</span>
+
+<button
+    id="musicButton"
+    aria-label="Zene be- és kikapcsolása"
+    title="Zene be- és kikapcsolása"
+>
+    ⏸
+</button>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     KEZDŐ OLDAL
+========================================================= -->
+
+<section id="introView">
+
+
+<div class="introBackground"></div>
+
+
+<div class="introTitle">
+
+
+<div class="introOverline">
+    EGY MAGYAR FANTASY VILÁG SZÜLETÉSE
+</div>
+
+
+<h1>
+    A M.A.G.U.S. TÖRTÉNETE
+</h1>
+
+
+<p>
+
+    Ynev az alkotók szerepjátékos történeteiben kezdett formálódni,
+    majd a korai regények tették ismertté. 1993-ban megszületett
+    a M.A.G.U.S. szerepjáték, amely több nemzedék számára
+    a magyar fantasy meghatározó világává vált.
+
+</p>
+
+
+</div>
+
+
+<div class="introCards">
+
+
+<button
+    class="introCard"
+    data-mode="timeline"
+>
+
+
+<div class="introCardIcon">
+
+<span>
+    ⧖
+</span>
+
+</div>
+
+
+<div class="introNumber">
+    I • KRÓNIKA
+</div>
+
+
+<div class="introCardTitle">
+    IDŐVONAL
+</div>
+
+
+<div class="introCardText">
+
+    A korai Ynevtől a regényeken és törvénykönyveken
+    át a harmincéves jubileumig.
+
+</div>
+
+
+</button>
+
+
+<button
+    class="introCard"
+    data-mode="creators"
+>
+
+
+<div class="introCardIcon">
+
+<span>
+    ✦
+</span>
+
+</div>
+
+
+<div class="introNumber">
+    II • EMBEREK
+</div>
+
+
+<div class="introCardTitle">
+    ALKOTÓK
+</div>
+
+
+<div class="introCardText">
+
+    A világot, a szabályrendszert és a korai
+    regényeket formáló alkotók és közreműködők.
+
+</div>
+
+
+</button>
+
+
+<button
+    class="introCard"
+    data-mode="legacy"
+>
+
+
+<div class="introCardIcon">
+
+<span>
+    ◆
+</span>
+
+</div>
+
+
+<div class="introNumber">
+    III • ÖRÖKSÉG
+</div>
+
+
+<div class="introCardTitle">
+    AMI TOVÁBB ÉL
+</div>
+
+
+<div class="introCardText">
+
+    Regények, szabálykönyvek, kártyák, táborok
+    és a játékosok saját történetei.
+
+</div>
+
+
+</button>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     DETAIL
+========================================================= -->
+
+<section id="detailView">
+
+
+<div class="imageSide">
+
+
+<img
+    id="historyImage"
+    src=""
+    alt=""
+>
+
+
+<div class="imageCaption">
+
+<div id="imageCaptionTitle"></div>
+
+<div id="imageCaptionText"></div>
+
+</div>
+
+
+</div>
+
+
+<div class="infoSide">
+
+
+<div
+    class="codex"
+    id="codex"
+>
+
+
+<div class="sectionWrap">
+
+
+<div class="sectionLabel">
+    KRÓNIKA
+</div>
+
+
+<div id="sectionName">
+    IDŐVONAL
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     IDŐVONAL
+========================================================= -->
+
+<div id="timelineView">
+
+
+<div class="historyTitle">
+
+
+<div id="historyDate"></div>
+
+
+<h1 id="historyName"></h1>
+
+
+<p id="historySubtitle"></p>
+
+
+</div>
+
+
+<div class="ornament"></div>
+
+
+<p id="historyIntro"></p>
+
+
+<div class="changeBox">
+
+
+<div class="changeTitle">
+    ◆ MI VÁLTOZOTT?
+</div>
+
+
+<div id="changeText"></div>
+
+
+</div>
+
+
+<div class="infoGrid">
+
+
+<div class="infoCard">
+
+<div class="infoIcon">
+    ◈
+</div>
+
+<div
+    class="infoLabel"
+    id="label1"
+></div>
+
+<div
+    class="infoText"
+    id="info1"
+></div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="infoIcon">
+    ✦
+</div>
+
+<div
+    class="infoLabel"
+    id="label2"
+></div>
+
+<div
+    class="infoText"
+    id="info2"
+></div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="infoIcon">
+    ⧖
+</div>
+
+<div
+    class="infoLabel"
+    id="label3"
+></div>
+
+<div
+    class="infoText"
+    id="info3"
+></div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="infoIcon">
+    ◆
+</div>
+
+<div
+    class="infoLabel"
+    id="label4"
+></div>
+
+<div
+    class="infoText"
+    id="info4"
+></div>
+
+</div>
+
+
+</div>
+
+<div class="sourcesBox">
+  <details>
+    <summary>FORRÁSOK ÉS KIADÁSTÖRTÉNETI MEGJEGYZÉSEK</summary>
+    <p>A dátumok kiadói adatok, bibliográfiák és az eredeti kötetek tartalomjegyzékei alapján szerepelnek. Az eltérő megjelenési adatokat a nyilvántartások néha eltérően adják meg; itt a könnyebben ellenőrizhető kiadások évét használjuk. Az illusztrációk hangulatképek, nem minden esetben eredeti könyvborítók.</p>
+    <ul>
+      <li><a href="https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-3-1-kiadas-1993-valhalla-paholy-kft" target="_blank" rel="noopener noreferrer">1993-as alapkönyv – cím, szerzők, bibliográfia</a></li>
+      <li><a href="https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy" target="_blank" rel="noopener noreferrer">Summarium (1996) – részletes tartalomjegyzék</a></li>
+      <li><a href="https://www.antikvarium.hu/konyv/jakab-zsolt-kovacs-adrian-titkos-folians-kiegeszito-alapszabalykonyv-2333-0" target="_blank" rel="noopener noreferrer">Titkos Fóliáns (1999) – könyvészeti leírás</a></li>
+      <li><a href="https://www.antikvarium.hu/konyv/borbas-istvan-uj-tekercsek-39640-0" target="_blank" rel="noopener noreferrer">Új Tekercsek (1999) – könyvészeti leírás</a></li>
+      <li><a href="https://www.webbolt.beholder.hu/?cikk=5558&amp;m=bolt" target="_blank" rel="noopener noreferrer">d20-as Alapkönyv – 2004-es kiadási adat</a></li>
+      <li><a href="https://www.deltavision.hu/m-a-g-u-s-elso-torvenykonyv-gyujtoi-kiadas/" target="_blank" rel="noopener noreferrer">2023-as gyűjtői ETK – kiadói ismertető</a></li>
+      <li><a href="https://rtl.hu/kultura/2024/06/29/dungeons-and-dragons-tarsasjatek-50-eves-magus" target="_blank" rel="noopener noreferrer">Novák Csanád visszaemlékezése Ynev és a M.A.G.U.S. kezdeteiről</a></li>
+    </ul>
+    <p>Az 1999-es Új Tekercsek és Titkos Fóliáns eltérő szerepű kötetek. A szerepjáték kiadásainak szabályait nem szabad automatikusan együtt alkalmazni.</p>
+  </details>
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     ALKOTÓK
+========================================================= -->
+
+<div id="creatorsView">
+
+
+<div class="creatorsHeader">
+
+
+<h2>
+    AZ ELSŐ KORSZAK ALKOTÓI
+</h2>
+
+
+<p>
+
+    Ynev játékasztalok mellett kezdett formálódni,
+    majd írók, szabálytervezők, szerkesztők és
+    illusztrátorok közös munkájával vált a
+    magyar fantasy egyik ismert világává.
+
+</p>
+
+
+</div>
+
+
+<div class="creatorGrid">
+
+
+<div class="creatorCard">
+
+<div class="creatorMark">
+    ✦
+</div>
+
+<div class="creatorRole">
+    TERVEZŐ • SZERZŐ • KIADÓ
+</div>
+
+<div class="creatorName">
+    Novák Csanád
+</div>
+
+<div class="creatorText">
+
+    Az eredeti M.A.G.U.S. egyik megalkotója,
+    Nyulászi Zsolttal a szerepjáték
+    értékrendszerének tervezője.
+    Gáspár Andrással közösen alakította a
+    korai regényes világot, és fontos szerepe
+    volt a Valhalla kiadói műhelyében.
+
+</div>
+
+</div>
+
+
+<div class="creatorCard">
+
+<div class="creatorMark">
+    ◈
+</div>
+
+<div class="creatorRole">
+    RENDSZERTERVEZŐ • SZERZŐ
+</div>
+
+<div class="creatorName">
+    Nyulászi Zsolt
+</div>
+
+<div class="creatorText">
+
+    Novák Csanáddal az első szerepjáték
+    értékrendszerének társtervezője.
+    Munkája a karakteralkotás, a képességek
+    és a szabályok kialakításában volt
+    meghatározó; a korai alkotói kör
+    fontos szereplője.
+
+</div>
+
+</div>
+
+
+<div class="creatorCard">
+
+<div class="creatorMark">
+    ◆
+</div>
+
+<div class="creatorRole">
+    ÍRÓ • SZERKESZTŐ • VILÁGÉPÍTŐ
+</div>
+
+<div class="creatorName">
+    Gáspár András
+</div>
+
+<div class="creatorText">
+
+    Az 1993-as alapkönyv szerkesztője
+    és a korai ynevi próza meghatározó
+    szerzője (1965–2020). Novák Csanáddal
+    közösen használta a Wayne Chapman
+    írói nevet a kezdeti években, és
+    közreműködött a Valhalla kiadói
+    műhelyének létrehozásában.
+
+</div>
+
+</div>
+
+
+<div class="creatorCard">
+
+<div class="creatorMark">
+    ☼
+</div>
+
+<div class="creatorRole">
+    KORAI SZERZŐI KÖR
+</div>
+
+<div class="creatorName">
+    Jakab Zsolt és Kovács Adrián
+</div>
+
+<div class="creatorText">
+
+    Az 1993-as alapkönyv szerzői között
+    Novák Csanád és Nyulászi Zsolt mellett
+    Jakab Zsolt és Kovács Adrián is szerepel.
+    A korai kiegészítők történetében is
+    fontosak: a Titkos Fóliáns 1999-es
+    kötetének szerzőiként is jegyzik őket.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     ELSŐ KÖTET STÁB
+========================================================= -->
+
+<div id="creditsView">
+
+
+<div class="creditHeader">
+
+
+<h2>
+    AZ 1993-AS KÖTET STÁBJA
+</h2>
+
+
+<p>
+
+    Az első kiadás a szabálytervezőktől az írókon és
+    szerkesztőn át a grafikusokig több alkotó
+    közös munkája. A névsor a korai kötet impresszumán alapul.
+
+</p>
+
+
+</div>
+
+
+<div class="creditList">
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Értékrendszer
+</div>
+
+<div class="creditNames">
+    Novák Csanád • Nyulászi Zsolt
+</div>
+
+</div>
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Írták
+</div>
+
+<div class="creditNames">
+    Novák Csanád • Nyulászi Zsolt •
+    Jakab Zsolt • Kovács Adrián
+</div>
+
+</div>
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Szerkesztő
+</div>
+
+<div class="creditNames">
+    Gáspár András
+</div>
+
+</div>
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Kontroll / ellenőrzés
+</div>
+
+<div class="creditNames">
+    Tóth Endre • dr. Teplán Attila
+</div>
+
+</div>
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Borító
+</div>
+
+<div class="creditNames">
+    Marjai Csaba • Zsilvölgyi Csaba
+</div>
+
+</div>
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Illusztráció
+</div>
+
+<div class="creditNames">
+    Zsilvölgyi Csaba
+</div>
+
+</div>
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Tervezőszerkesztő
+</div>
+
+<div class="creditNames">
+    Patkó Péter
+</div>
+
+</div>
+
+
+<div class="creditRow">
+
+<div class="creditRole">
+    Közreműködők
+</div>
+
+<div class="creditNames">
+
+    Ádamov András • Héjjas Miklós •
+    Kissinger András • Madarász Mariann •
+    Mayer Júlia • Szalkai László •
+    Tóth Endre • Zölley Imre
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     ÖRÖKSÉG
+========================================================= -->
+
+<div id="legacyView">
+
+
+<div class="legacyHeader">
+
+
+<h2>
+    EGY VILÁG, AMELY TOVÁBB ÉL
+</h2>
+
+
+</div>
+
+
+<div class="legacyQuote">
+
+    A M.A.G.U.S. története nem csupán kiadások sora. A könyvek,
+    kártyák és új szabályváltozatok mellett a játékosközösség is
+    továbbörökítette Ynevet – évtizedeken és nemzedékeken át.
+
+</div>
+
+
+<div class="legacyGrid">
+
+
+<div class="legacyCard">
+
+<div class="legacyCardTitle">
+    REGÉNYEK
+</div>
+
+<div class="legacyCardText">
+
+    A korai Gorduin-történetekből regények és novellák
+    sokasága nőtt ki. Több szerző különböző nézőpontokból
+    mutatta be Ynev országait, népeit és konfliktusait.
+
+</div>
+
+</div>
+
+
+<div class="legacyCard">
+
+<div class="legacyCardTitle">
+    SZEREPJÁTÉK
+</div>
+
+<div class="legacyCardText">
+
+    Az 1993-as alapkönyv után az Első Törvénykönyv,
+    az Új Tekercsek, a d20-as Alapkönyv és az Új
+    Törvénykönyv is más-más játékélményt kínált.
+    A szabályváltozatok nem mindenben kompatibilisek.
+
+</div>
+
+</div>
+
+
+<div class="legacyCard">
+
+<div class="legacyCardTitle">
+    KÖZÖSSÉG
+</div>
+
+<div class="legacyCardText">
+
+    Klubok, versenyek, táborok és baráti társaságok
+    évtizedeken át életben tartották a játékot.
+    A Kiválasztottak kártyajáték külön közösséget
+    és versenyhagyományt teremtett.
+
+</div>
+
+</div>
+
+
+<div class="legacyCard">
+
+<div class="legacyCardTitle">
+    SAJÁT TÖRTÉNETEK
+</div>
+
+<div class="legacyCardText">
+
+    Minden társaság a saját kalandjaiban fedezi fel
+    Ynevet. Ezek a játékasztal mellett születő
+    történetek a résztvevők saját élményei:
+    nem válnak automatikusan hivatalos világanyaggá.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     ALSÓ NAV
+========================================================= -->
+
+<div
+    class="navigationArea hidden"
+    id="navigationArea"
+>
+
+
+<div class="mainSelector">
+
+
+<button
+    class="mainButton active"
+    data-mode="timeline"
+>
+    IDŐVONAL
+</button>
+
+
+<button
+    class="mainButton"
+    data-mode="creators"
+>
+    ALKOTÓK
+</button>
+
+
+<button
+    class="mainButton"
+    data-mode="credits"
+>
+    ELSŐ KÖTET STÁBJA
+</button>
+
+
+<button
+    class="mainButton"
+    data-mode="legacy"
+>
+    ÖRÖKSÉG
+</button>
+
+
+</div>
+
+
+<div
+    class="eraSelector"
+    id="eraSelector"
+></div>
+
+
+</div>
+
+
+</div>
+
+
+<audio
+    id="bgMusic"
+    loop
+    preload="auto"
+    src="audio/tortenet.mp3"
+></audio>
+
+
+
+<script>
+
+
+/* =========================================================
+   27. IDŐVONAL SEGÉDFÜGGVÉNY
+========================================================= */
+
+function H(
+
+    date,
+
+    name,
+
+    image,
+
+    subtitle,
+
+    intro,
+
+    change,
+
+    labels,
+
+    info,
+
+    caption
+
+) {
+
+    return {
+
+        date,
+        name,
+        image,
+        subtitle,
+        intro,
+        change,
+        labels,
+        info,
+        caption
+
+    };
+
+}
+
+
+/* =========================================================
+   28. TÖRTÉNETI ADATOK
+========================================================= */
+
+const historyData = [
+
+H(
+    "1990–1992",
+
+    "YNEV A REGÉNYEKBEN",
+
+    "images/tortenet/1992-regenyek.png",
+
+    "A játékasztaltól a könyvespolcig",
+
+    "Ynev már az 1980-as évek végének szerepjátékos alkalmain formálódott, még az önálló M.A.G.U.S. szabályrendszer előtt. Wayne Chapman A Halál havában című regénye 1990-ben, az Észak lángjai pedig az 1990-es évek elején, 1992-es könyvészeti adatokkal is nyilvántartott kiadásban került az olvasókhoz. A közös írói név mögött kezdetben Gáspár András és Novák Csanád állt. A regények Gorduin történetein keresztül már a játék megjelenése előtt megismertették az olvasókkal Ynev hangulatát.",
+
+    "Az alkotók szerepjátékos háttérvilága önálló magyar fantasyirodalmi közeggé vált; a regények megelőzték az 1993-as M.A.G.U.S. szabálykönyvet, de nem azokból indult maga a világépítés.",
+
+    [
+    "ELSŐ REGÉNY",
+    "KÖVETKEZŐ MŰ",
+    "ÍRÓI NÉV",
+    "EREDÓ"
+],
+
+    [
+    "A Halál havában (1990).",
+    "Észak lángjai (1990-es évek eleje).",
+    "Wayne Chapman: a kezdetekben közös álnév.",
+    "Korábbi szerepjátékos világépítés."
+],
+
+    "A kalandok előbb játékasztalnál, majd regényoldalakon keltek életre"
+),
+
+H(
+    "1991",
+
+    "A VALHALLA MŰHELY",
+
+    "images/tortenet/1991-valhalla.png",
+
+    "Szerzői és kiadói háttér épül",
+
+    "A korai ynevi regények körül önálló fantasykiadói és szerzői műhely szerveződött. Gáspár András és Novák Csanád kezdeményezései a későbbi Valhalla Páholyhoz vezettek. Ez a környezet tette lehetővé, hogy a regények mellett saját szabályrendszer, kiegészítők és szerepjátékos kiadványok is megjelenhessenek. A Valhalla Páholy a kilencvenes évek magyar fantasy- és szerepjátékos kultúrájának jelentős kiadója lett.",
+
+    "A korai irodalmi és szerepjátékos ötletek kiadói háttérre találtak: a M.A.G.U.S. nem pusztán otthoni játék maradt, hanem megjelenésre készülő közös alkotás lett.",
+
+    [
+    "KULCSSZEREPLŐK",
+    "MŰHELY",
+    "TERÜLET",
+    "ÖRÖKSÉG"
+],
+
+    [
+    "Gáspár András és Novák Csanád.",
+    "A későbbi Valhalla Páholy előzményei.",
+    "Fantasyirodalom és szerepjáték.",
+    "Ynev első nagyszabású kiadói korszaka."
+],
+
+    "A Valhalla alkotói és kiadói műhelye"
+),
+
+H(
+    "1993",
+
+    "MEGSZÜLETIK A M.A.G.U.S.",
+
+    "images/tortenet/1993-magus.png",
+
+    "Kézikönyv kalandozóknak és útmutató kalandmestereknek",
+
+    "1993-ban a Valhalla Páholy kiadta a M.A.G.U.S. avagy a Kalandorok Krónikái című szerepjátékot. A több mint négyszáz oldalas alapkönyvben megtalálható volt a karakteralkotás, a kasztok, a harc, a képzettségek, a pszi, a mágia, a bestiárium és a kalandmesteri útmutató. A szabályok Novák Csanád és Nyulászi Zsolt tervezőmunkájára, valamint más szerzők közreműködésére épültek; a kötet szerkesztője Gáspár András volt. Ynev ettől kezdve önálló magyar nyelvű szabályrendszerrel vált játszhatóvá.",
+
+    "A már létező játékos és irodalmi háttérvilág saját, kiadott szerepjátékos keretet kapott. A címben a „Kalandorok”, az alcímben a „kalandozóknak” szerepel – a két alak nem azonos.",
+
+    [
+    "KIADÓ",
+    "MEGJELENÉS",
+    "TERVEZŐK",
+    "TERJEDELEM"
+],
+
+    [
+    "Valhalla Páholy.",
+    "1993, első kiadás.",
+    "Novák Csanád és Nyulászi Zsolt.",
+    "410 oldal körüli alapkönyv."
+],
+
+    "Az eredeti, 1993-as M.A.G.U.S. korszaka"
+),
+
+H(
+    "1994",
+
+    "A KÖZÖSSÉG NÖVEKSZIK",
+
+    "images/tortenet/1994-runa.png",
+
+    "Rúna, klubok és kalandok",
+
+    "Az első szabálykönyvet gyorsan követték további játékanyagok, kalandmodulok és bestiáriumi bővítések. A Rúna szerepjátékos lap és más magazinok, klubok, rendezvények segítették a hírek, szabálymagyarázatok és kalandötletek terjedését. A M.A.G.U.S.-t sokan a baráti társaságokon keresztül ismerték meg, és hamar kialakultak a visszatérő játékalkalmak, klubok és versenyszerű rendezvények előzményei.",
+
+    "A nyomtatott szabálykönyvből közösségi játék lett. A világ fejlődését többé nem csak a kiadványok, hanem a játékosok kérdései és kalandjai is ösztönözték.",
+
+    [
+    "HÁTTÉR",
+    "TARTALOM",
+    "KÖZÖSSÉG",
+    "JELENTŐSÉG"
+],
+
+    [
+    "Rúna és szerepjátékos fórumok.",
+    "Modulok és kiegészítők.",
+    "Klubok, baráti csapatok.",
+    "A magyar szerepjátékos élet bővülése."
+],
+
+    "A kilencvenes évek szerepjátékos találkozásai"
+),
+
+H(
+    "1995",
+
+    "MÁSODIK TÖRVÉNYKÖNYV",
+
+    "images/tortenet/1995-magus.png",
+
+    "A klasszikus szabályok bővülnek",
+
+    "1995-ben megjelent a Második Törvénykönyv, amely új fajokat, kasztokat és szabályanyagokat tett elérhetővé. Ugyanebből az időszakból származik a Harcosok, gladiátorok, barbárok című kasztkönyv. A kiegészítők tovább részletezték a választható karaktereket, a harcos hagyományokat és az egyes ynevi népek sajátosságait. Nem új főrendszert váltottak le, hanem a korai M.A.G.U.S. lehetőségeit szélesítették.",
+
+    "Megjelentek a külön könyvekben tárgyalt karakterváltozatok és szabálybővítések, amelyek a későbbi összevont kiadások, így a Titkos Fóliáns előzményei lettek.",
+
+    [
+    "KIADVÁNY",
+    "ÉV",
+    "TÍPUS",
+    "KAPCSOLÓDÁS"
+],
+
+    [
+    "Második Törvénykönyv.",
+    "1995.",
+    "Kiegészítő szabálykönyv.",
+    "Harcosok, gladiátorok, barbárok."
+],
+
+    "Kiegészítők a korai rendszerhez"
+),
+
+H(
+    "1996",
+
+    "SUMMARIUM",
+
+    "images/tortenet/1996-summarium.png",
+
+    "A Teremtés Könyvei",
+
+    "A Summarium – A Teremtés Könyvei a M.A.G.U.S. egyik legfontosabb világépítő kiadványa. Az elfek, törpék és orkok népeit, az aquirok titkait, Ynev országait és történelmét, vallásait és kultúráit részletesen ismertette. Ugyanakkor nem pusztán világleírás volt: új játszható lehetőségeket, sajátos kasztokat, varázslatokat és mágikus hagyományokat is bemutatott. Az elképzelés egy nagyobb Summarium-sorozat része volt; a meghirdetett későbbi kötetek nem készültek el a tervezett formában.",
+
+    "Ynev mélyebb kulturális és mitológiai hátteret kapott, miközben a leírások közvetlenül használható játékanyaggal bővültek. A klasszikus szabályrendszer továbbfejlesztésének terve is körvonalazódott.",
+
+    [
+    "MEGJELENÉS",
+    "TARTALOM",
+    "JÁTÉK",
+    "SZERZŐK"
+],
+
+    [
+    "Valhalla Páholy, 1996.",
+    "Fajok, aquirok, országok, istenek.",
+    "Kasztok, varázslatok és különös mágia.",
+    "Kornya Zsolt, Gáspár Péter, Gáspár András."
+],
+
+    "A Summarium a világ és a játék összekötő kötete"
+),
+
+H(
+    "1997",
+
+    "ELSŐ TÖRVÉNYKÖNYV",
+
+    "images/tortenet/1997-etk.png",
+
+    "A klasszikus rendszer rendezett kiadása",
+
+    "Az 1997-es Első Törvénykönyv az 1993-as játék alapelveit egységesebb, javított formában adta közre. Az eredeti K100-alapú rendszer, a kasztok, a harcértékek és a mágia váza megmaradt, ezért a régebbi játékosok számára is ismerős maradt a működése. Az ETK rövidítés később a klasszikus M.A.G.U.S. egyik legismertebb megjelölésévé vált, és hosszú időre a szerepjátékos találkozók, otthoni kampányok és versenykalandok gyakori alapjául szolgált.",
+
+    "A korai játék összefogottabb és széles körben hivatkozott törvénykönyvet kapott, nem pedig teljesen új, a régi könyvvel összeférhetetlen szabályrendszert.",
+
+    [
+    "KIADVÁNY",
+    "ÉV",
+    "RENDSZER",
+    "HATÁS"
+],
+
+    [
+    "Első Törvénykönyv.",
+    "1997.",
+    "Klasszikus K100-alapú M.A.G.U.S.",
+    "Hosszú életű játékos hagyomány."
+],
+
+    "A klasszikus M.A.G.U.S. legismertebb szabálykönyve"
+),
+
+H(
+    "1997",
+
+    "KIVÁLASZTOTTAK",
+
+    "images/tortenet/orokseg.png",
+
+    "Ynev a gyűjthető kártyajátékban",
+
+    "1997-ben jelent meg a Kiválasztottak, a M.A.G.U.S. világára épülő gyűjthető kártyajáték. A saját szabályrendszerre épülő paklikban kalandozók, események és Ynev különféle hatalmai kaptak szerepet. A játékosok nem egy kalandmester által vezetett történetben, hanem egymás elleni kártyacsatákban mérhették össze döntéseiket. A játékhoz idővel új lapok, kiadások és versenyek kapcsolódtak, így önálló közösségi ág alakult ki a M.A.G.U.S. körül.",
+
+    "A M.A.G.U.S. átlépett egy új játékműfajba. A kártyajáték a világot és szereplőit másfajta, gyűjthető és versengő formában tette ismertté.",
+
+    [
+    "NÉV",
+    "MEGJELENÉS",
+    "MŰFAJ",
+    "KÖZÖSSÉG"
+],
+
+    [
+    "Kiválasztottak.",
+    "1997.",
+    "Gyűjthető kártyajáték.",
+    "Kártyagyűjtők és versenyzők."
+],
+
+    "Hangulati illusztráció – nem eredeti kártyaborító"
+),
+
+H(
+    "1999",
+
+    "TITKOS FÓLIÁNS",
+
+    "images/tortenet/titkos.png",
+
+    "A klasszikus rendszer kiegészítő gyűjteménye",
+
+    "Az 1999-es Titkos Fóliáns kiegészítő alapszabálykönyvként jelent meg. A Második Törvénykönyv, valamint a Harcosok, gladiátorok, barbárok című kasztkönyv anyagát fogta össze egy kiadványban. Többek között új fajok, kasztok, rendek és szabálybővítések kaptak benne helyet. Szerzőiként Jakab Zsoltot és Kovács Adriánt tüntették fel. A Titkos Fóliáns a klasszikus szabályrendszerhez kapcsolódó, kibővített választékot nyújtott.",
+
+    "Fontos különbség: a Titkos Fóliáns elsősorban a korábbi kiegészítőket fogta össze, míg az ugyanabban az évben megjelent Új Tekercsek új karakteralkotási és képzettségi modellt dolgozott ki.",
+
+    [
+    "TÍPUS",
+    "KIADÓ",
+    "ELŐZMÉNYEK",
+    "SZERZŐK"
+],
+
+    [
+    "Kiegészítő alapszabálykönyv.",
+    "Valhalla Páholy, 1999.",
+    "Második Törvénykönyv és kasztkönyv.",
+    "Jakab Zsolt és Kovács Adrián."
+],
+
+    "Tematikus illusztráció – nem a Titkos Fóliáns könyvborítója"
+),
+
+H(
+    "1999",
+
+    "ÚJ TEKERCSEK",
+
+    "images/tortenet/1999-ujtekercsek.png",
+
+    "Új fejlődési és képzettségi megközelítés",
+
+    "Az Új Tekercsek 1999-ben jelent meg, és az eredeti rendszerhez képest átdolgozott karakteralkotással, karakteralkotó pontokkal és ötfokú képzettségrendszerrel kísérletezett. Az új megközelítés más fejlődési szabadságot kínált, mint a korábbi alap- és mesterfokú, illetve százalékos jártasságokra épülő megoldások. A változtatások előzményei a korábbi szabályfejlesztésekben és a Summarium időszakában is megjelentek, ezért nem teljesen előzmény nélküli fordulatot jelentettek.",
+
+    "Az Új Tekercsek önállóbb szabályváltozatot hozott létre. Nem összetévesztendő a szintén 1999-es Titkos Fóliánssal: előbbi új rendszerelemekkel dolgozott, utóbbi elsősorban kiegészítéseket gyűjtött egybe.",
+
+    [
+    "KIADVÁNY",
+    "ÉV",
+    "ÚJDONSÁG",
+    "JELLEG"
+],
+
+    [
+    "Új Tekercsek.",
+    "1999.",
+    "Ötfokú képzettségek, új karakteralkotás.",
+    "A klasszikustól részben eltérő változat."
+],
+
+    "Az Új Tekercsek a szabályfejlődés egyik elágazása"
+),
+
+H(
+    "2004",
+
+    "A D20-AS ALAPKÖNYV",
+
+    "images/tortenet/2003-d20.png",
+
+    "Ynev egy másik szabályrendszerben",
+
+    "Az Inomi 2004-ben d20-alapú M.A.G.U.S. Alapkönyvet jelentetett meg. Ez a kötet a klasszikus, K100-hoz kapcsolódó karakteralkotás és próbák helyett a d20-as rendszercsaládhoz köthető más szabálylogikát alkalmazott. A világ Ynev maradt, de az új játéktechnika eltérő karakterfejlődést, harcot és képzettségkezelést kínált. A d20-as változatot ezért nem lehetett egyszerűen a korábbi M.A.G.U.S. szabályaival egyetlen rendszerré összeolvasztani.",
+
+    "A világ és a játékmechanika különválasztásának egyik világos példája lett: ugyanabban a fantasy környezetben más szabályok szerint is lehetett kalandozni.",
+
+    [
+    "KIADÓ",
+    "DÁTUM",
+    "RENDSZER",
+    "KÜLÖNBSÉG"
+],
+
+    [
+    "Inomi.",
+    "2004. április (kereskedelmi adat).",
+    "d20-alapú rendszer.",
+    "Eltérő karakter- és próbamechanika."
+],
+
+    "A M.A.G.U.S. d20-as kiadása"
+),
+
+H(
+    "2007",
+
+    "ÚJ TÖRVÉNYKÖNYV",
+
+    "images/tortenet/2007-utk.png",
+
+    "Újabb önálló játékrendszeri irány",
+
+    "2007-ben a Tuan kiadásában megjelent az Új Törvénykönyv. A könyv a szerepjáték szabályait új koncepció szerint dolgozta át: a karakteralkotás, a képzettségek és több mechanikai alapelv különbözött az Első Törvénykönyv rendszerétől. Ynev alapvető helyszínei, népei és történelmei ugyanakkor továbbra is a játék középpontjában maradtak. Az Új Törvénykönyv külön szabályrendszeri korszakot képvisel a M.A.G.U.S. kiadástörténetében.",
+
+    "A M.A.G.U.S. több rendszerű játékcsaláddá vált. A különböző törvénykönyvek nem tekinthetők automatikusan egymással kompatibilis szabálykönyveknek.",
+
+    [
+    "KIADVÁNY",
+    "ÉV",
+    "KIADÓ",
+    "JELLEG"
+],
+
+    [
+    "Új Törvénykönyv.",
+    "2007.",
+    "Tuan.",
+    "Önállóan átdolgozott szabályrendszer."
+],
+
+    "A M.A.G.U.S. Új Törvénykönyve"
+),
+
+H(
+    "2023",
+
+    "HARMINCÉVES M.A.G.U.S.",
+
+    "images/tortenet/2023-etk.png",
+
+    "Az Első Törvénykönyv gyűjtői kiadása",
+
+    "A M.A.G.U.S. 1993-as debütálásának harmincadik évfordulójára a Delta Vision 2023. december 7-én kiadta az Első Törvénykönyv gyűjtői változatát. A kötet a klasszikus szabályrendszert elevenítette fel, szöveggondozott és látványosan újraformált, színes kiállításban. A gyűjtői könyv 544 oldalas, és a szabályok mellett további olvasmányokat, térképeket és kiegészítő anyagokat is tartalmaz. Egyszerre idézte fel a kilencvenes évek játékélményét és mutatta meg az új játékosoknak a klasszikus M.A.G.U.S.-t.",
+
+    "Az Első Törvénykönyv új jubileumi kiadást kapott, miközben megőrizte alapvető játékrendszeri azonosságát. A harmincadik évforduló a hosszú életű magyar szerepjátékos közösség ünnepe is volt.",
+
+    [
+    "KIADÓ",
+    "DÁTUM",
+    "TERJEDELEM",
+    "JELLEG"
+],
+
+    [
+    "Delta Vision.",
+    "2023. december 7.",
+    "544 oldal.",
+    "Gyűjtői kiadás, klasszikus szabályok."
+],
+
+    "Harminc év a magyar fantasy szerepjáték történetében"
+),
+
+H(
+    "NAPJAINKIG",
+
+    "TÖBB GENERÁCIÓ YNEVJE",
+
+    "images/tortenet/apafia.png",
+
+    "Könyveknél és szabályoknál hosszabb életű világ",
+
+    "A M.A.G.U.S. ma már több, mint egyetlen szabálykönyv. A korai regényektől kezdve különféle szerepjátékos kiadásokat, az 1997-ben indult Kiválasztottak kártyajátékát és számos világismertető művet kapcsolt össze Ynev. A játékosok saját karakterekkel és kampányokkal folytatják az élményt, miközben az egyes alkotók a regényekben és kiegészítőkben újabb szemszögeket adtak a világhoz. A hivatalos kiadványok és a játékasztaloknál született történetek egymást kiegészítő, de nem azonos szerepet töltenek be.",
+
+    "A M.A.G.U.S. öröksége egyszerre irodalmi, játékos és közösségi. A világ továbbélése a hivatalos kiadványokon túl a közösen átélt kalandoknak is köszönhető.",
+
+    [
+    "REGÉNYEK",
+    "SZEREPJÁTÉK",
+    "KÁRTYAJÁTÉK",
+    "KÖZÖSSÉG"
+],
+
+    [
+    "A magyar fantasy visszatérő világa.",
+    "Több eltérő szabályrendszer.",
+    "Kiválasztottak és követői.",
+    "Baráti társaságok, klubok és táborok."
+],
+
+    "Új nemzedékek számára is nyitott a kaland"
+)
+
+];
+
+
+/* =========================================================
+   29. DOM
+========================================================= */
+
+const el =
+    id =>
+        document.getElementById(id);
+
+
+const introView =
+    el("introView");
+
+
+const detailView =
+    el("detailView");
+
+
+const backButton =
+    el("backButton");
+
+
+const navigationArea =
+    el("navigationArea");
+
+
+const eraSelector =
+    el("eraSelector");
+
+
+const timelineView =
+    el("timelineView");
+
+
+const creatorsView =
+    el("creatorsView");
+
+
+const creditsView =
+    el("creditsView");
+
+
+const legacyView =
+    el("legacyView");
+
+
+const historyImage =
+    el("historyImage");
+
+
+const codex =
+    el("codex");
+
+
+const sectionName =
+    el("sectionName");
+
+
+const historyDate =
+    el("historyDate");
+
+
+const historyName =
+    el("historyName");
+
+
+const historySubtitle =
+    el("historySubtitle");
+
+
+const historyIntro =
+    el("historyIntro");
+
+
+const changeText =
+    el("changeText");
+
+
+const label1 =
+    el("label1");
+
+
+const label2 =
+    el("label2");
+
+
+const label3 =
+    el("label3");
+
+
+const label4 =
+    el("label4");
+
+
+const info1 =
+    el("info1");
+
+
+const info2 =
+    el("info2");
+
+
+const info3 =
+    el("info3");
+
+
+const info4 =
+    el("info4");
+
+
+const imageCaptionTitle =
+    el("imageCaptionTitle");
+
+
+const imageCaptionText =
+    el("imageCaptionText");
+
+
+const music =
+    el("bgMusic");
+
+
+const musicButton =
+    el("musicButton");
+
+
+/* =========================================================
+   30. ÁLLAPOT
+========================================================= */
+
+let currentMode =
+    "timeline";
+
+
+let currentEra =
+    0;
+
+
+let eraTransitionTimer = null;
+let detailTransitionTimer = null;
+let imageRequestToken = 0;
+const infoPanel = document.querySelector(".infoSide");
+
+// A helyszíni illusztrációk az eredeti projekt képelérési útjain maradnak.
+
+/* =========================================================
+   31. KEZDŐ KÁRTYÁK
+========================================================= */
+
+document
+.querySelectorAll(
+    ".introCard"
+)
+.forEach(
+
+    card => {
+
+
+        card.addEventListener(
+
+            "click",
+
+            () => {
+
+
+                openDetail(
+                    card.dataset.mode
+                );
+
+
+            }
+
+        );
+
+
+    }
+
+);
+
+
+/* =========================================================
+   32. DETAIL MEGNYITÁS
+========================================================= */
+
+function openDetail(mode) {
+    clearTimeout(detailTransitionTimer);
+    clearTimeout(eraTransitionTimer);
+    currentMode = mode;
+    introView.classList.add("hidden");
+    detailTransitionTimer = setTimeout(() => {
+        detailView.classList.add("active");
+        navigationArea.classList.remove("hidden");
+        backButton.textContent = "← A M.A.G.U.S. TÖRTÉNETE";
+        buildEraNavigation();
+        setMode(mode);
+    }, 230);
+}
+
+
+/* =========================================================
+   33. FŐ NÉZETVÁLTÁS
+========================================================= */
+
+document
+.querySelectorAll(
+    ".mainButton"
+)
+.forEach(
+
+    button => {
+
+
+        button.addEventListener(
+
+            "click",
+
+            () => {
+
+
+                setMode(
+                    button.dataset.mode
+                );
+
+
+            }
+
+        );
+
+
+    }
+
+);
+
+
+function setMode(mode) {
+    if (!["timeline", "creators", "credits", "legacy"].includes(mode)) mode = "timeline";
+    clearTimeout(eraTransitionTimer);
+    codex.classList.remove("switching");
+    historyImage.classList.remove("switching");
+    currentMode = mode;
+    document.querySelectorAll(".mainButton").forEach(button => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+        button.setAttribute("aria-pressed", button.dataset.mode === mode ? "true" : "false");
+    });
+    timelineView.style.display = mode === "timeline" ? "block" : "none";
+    creatorsView.style.display = mode === "creators" ? "block" : "none";
+    creditsView.style.display = mode === "credits" ? "block" : "none";
+    legacyView.style.display = mode === "legacy" ? "block" : "none";
+    eraSelector.style.display = mode === "timeline" ? "flex" : "none";
+    infoPanel.scrollTop = 0;
+    if (mode === "timeline") {
+        sectionName.textContent = "IDŐVONAL";
+        showEra();
+    } else {
+        const data = {
+            creators: ["ALKOTÓK", "images/tortenet/alkotok.png", "A M.A.G.U.S. ALKOTÓI", "Írók, rendszertervezők és szerkesztők, akik Ynev első korszakát megteremtették."],
+            credits: ["AZ 1993-AS KÖTET", "images/tortenet/elso-kotet.png", "1993", "A M.A.G.U.S. első kiadásának alkotói és közreműködői."],
+            legacy: ["ÖRÖKSÉG", "images/tortenet/orokseg2.png", "YNEV TOVÁBB ÉL", "A könyvek után minden játékasztal saját történetekkel bővítette tovább a világot."]
+        }[mode];
+        sectionName.textContent = data[0];
+        historyImage.src = data[1];
+        imageCaptionTitle.textContent = data[2];
+        imageCaptionText.textContent = data[3];
+    }
+}
+
+
+/* =========================================================
+   34. IDŐVONAL NAV
+========================================================= */
+
+function buildEraNavigation() {
+    eraSelector.innerHTML = "";
+    historyData.forEach((era, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "eraButton";
+        button.textContent = era.date === "1997"
+            ? (era.name.includes("KIVÁLASZTOTTAK") ? "1997 • KÁRTYA" : "1997 • ETK")
+            : era.date === "1999"
+                ? (era.name.includes("FÓLIÁNS") ? "1999 • FÓLIÁNS" : "1999 • TEKERCSEK")
+                : era.date;
+        button.title = era.date + " – " + era.name;
+        button.setAttribute("aria-label", era.date + " – " + era.name);
+        button.classList.toggle("active", index === currentEra);
+        button.addEventListener("click", () => {
+            if (index === currentEra && currentMode === "timeline") return;
+            currentEra = index;
+            eraSelector.querySelectorAll(".eraButton").forEach((b, i) => {
+                b.classList.toggle("active", i === currentEra);
+            });
+            showEra();
+        });
+        eraSelector.appendChild(button);
+    });
+}
+
+
+/* =========================================================
+   35. KORSZAK MEGJELENÍTÉSE
+========================================================= */
+
+function showEra() {
+    if (currentMode !== "timeline") return;
+    const era = historyData[currentEra];
+    if (!era) return;
+    clearTimeout(eraTransitionTimer);
+    const token = ++imageRequestToken;
+    historyImage.classList.add("switching");
+    codex.classList.add("switching");
+    eraTransitionTimer = setTimeout(() => {
+        if (token !== imageRequestToken || currentMode !== "timeline") return;
+        historyDate.textContent = era.date;
+        historyName.textContent = era.name;
+        historySubtitle.textContent = era.subtitle;
+        historyIntro.textContent = era.intro;
+        changeText.textContent = era.change;
+        [label1,label2,label3,label4].forEach((el,i) => {el.textContent = era.labels[i] || "";});
+        [info1,info2,info3,info4].forEach((el,i) => {el.textContent = era.info[i] || "";});
+        historyImage.src = era.image;
+        imageCaptionTitle.textContent = era.date + " • " + era.name;
+        imageCaptionText.textContent = era.caption;
+        historyImage.classList.remove("switching");
+        codex.classList.remove("switching");
+        infoPanel.scrollTop = 0;
+        const activeButton = eraSelector.querySelectorAll(".eraButton")[currentEra];
+        if (activeButton) activeButton.scrollIntoView({behavior:"smooth", block:"nearest", inline:"nearest"});
+    }, 190);
+}
+
+
+/* =========================================================
+   36. VISSZA
+========================================================= */
+
+backButton.addEventListener(
+
+    "click",
+
+    () => {
+
+
+        if (
+            detailView
+                .classList
+                .contains(
+                    "active"
+                )
+        ) {
+
+
+            clearTimeout(detailTransitionTimer);
+            clearTimeout(eraTransitionTimer);
+            detailView
+                .classList
+                .remove(
+                    "active"
+                );
+
+
+            navigationArea
+                .classList
+                .add(
+                    "hidden"
+                );
+
+
+            setTimeout(
+
+                () => {
+
+
+                    introView
+                        .classList
+                        .remove(
+                            "hidden"
+                        );
+
+
+                },
+
+                150
+
+            );
+
+
+            backButton.textContent =
+                "← FŐMENÜ";
+
+
+            return;
+
+
+        }
+
+
+        goBackToMenu();
+
+
+    }
+
+);
+
+
+/* =========================================================
+   37. FŐMENÜ
+========================================================= */
+
+function goBackToMenu() {
+
+
+    document
+    .getElementById(
+        "page"
+    )
+    .style
+    .opacity =
+        "0";
+
+
+    const fade =
+        setInterval(
+
+            () => {
+
+
+                if (
+                    music.volume >
+                    .04
+                ) {
+
+
+                    music.volume -=
+                        .04;
+
+
+                }
+
+
+                else {
+
+
+                    music.volume =
+                        0;
+
+
+                    music.pause();
+
+
+                    clearInterval(
+                        fade
+                    );
+
+
+                }
+
+
+            },
+
+            40
+
+        );
+
+
+    setTimeout(
+
+        () => {
+
+
+            window.location.href =
+                "index.html";
+
+
+        },
+
+        700
+
+    );
+
+
+}
+
+
+/* =========================================================
+   38. ZENE
+========================================================= */
+
+music.volume =
+    .28;
+
+
+music
+.play()
+
+.then(
+
+    () => {
+
+
+        musicButton.textContent =
+            "⏸";
+
+
+    }
+
+)
+
+.catch(
+
+    () => {
+
+
+        musicButton.textContent =
+            "▶";
+
+
+    }
+
+);
+
+
+musicButton.addEventListener(
+
+    "click",
+
+    () => {
+
+
+        if (
+            music.paused
+        ) {
+
+
+            music.play().then(() => { musicButton.textContent = "⏸"; })
+                .catch(() => { musicButton.textContent = "▶"; });
+
+
+        }
+
+
+        else {
+
+
+            music.pause();
+
+
+            musicButton.textContent =
+                "▶";
+
+
+        }
+
+
+    }
+
+);
+
+
+</script>
+
+
+</body>
+
+</html>

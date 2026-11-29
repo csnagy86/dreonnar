@@ -1,0 +1,1729 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.A.G.U.S. – Fajok és népek · kánonpontosított kiadás</title>
+<style>
+:root{
+  --bg:#050807;
+  --gold:#d8b878;
+  --gold2:#f0d7a0;
+  --muted:#b6a88c;
+  --green:#58aa88;
+  --line:rgba(190,145,75,.38);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--gold);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#page{position:fixed;inset:0;opacity:1;transition:opacity .7s}
+#page:before{
+ content:"";position:absolute;inset:9px;z-index:50;
+ border:1px solid rgba(178,137,72,.52);pointer-events:none;
+ box-shadow:inset 0 0 30px #0008
+}
+.topBar{
+ position:fixed;top:22px;left:27px;right:27px;
+ z-index:70;display:flex;align-items:center;
+ justify-content:space-between;pointer-events:none
+}
+.topBar>*{pointer-events:auto}
+.backButton,.musicPanel{
+ color:var(--gold);background:#050705dd;
+ border:1px solid var(--line);padding:11px 17px;
+ backdrop-filter:blur(8px)
+}
+.backButton{font-size:12px;letter-spacing:2px;transition:.25s}
+.backButton:hover{border-color:var(--gold2);transform:translateX(-3px)}
+.chapter{
+ position:absolute;left:50%;transform:translateX(-50%);
+ letter-spacing:4px;font-size:12px;white-space:nowrap;
+ color:#d8bf90;pointer-events:none
+}
+.musicPanel{display:flex;gap:12px;align-items:center;font-size:10px;letter-spacing:1px}
+#musicButton{border:0;background:transparent;color:var(--gold2);font-size:17px}
+
+/* KEZDŐKÉPERNYŐ */
+#introView{
+ position:absolute;inset:0;opacity:1;overflow:hidden;
+ transition:opacity .55s,transform .8s
+}
+#introView.hidden{
+ opacity:0;transform:scale(1.025);pointer-events:none
+}
+.introBackground{
+ position:absolute;inset:0;
+ background:
+ linear-gradient(90deg,#010403bb,#02050455,#01030299),
+ linear-gradient(0deg,#000d,transparent 65%,#0007),
+ url("images/fajok/fajok-main.png") center/cover no-repeat;
+ animation:introBreath 18s ease-in-out infinite alternate
+}
+.introBackground:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(circle at 55% 45%,transparent 20%,#000b 100%)
+}
+@keyframes introBreath{from{transform:scale(1.02)}to{transform:scale(1.055)}}
+.introTitle{
+ position:absolute;top:12%;left:50%;transform:translateX(-50%);
+ width:min(950px,90%);text-align:center
+}
+.introOverline{color:var(--green);font-size:11px;letter-spacing:6px}
+.introTitle h1{
+ font-size:clamp(44px,5.3vw,86px);letter-spacing:7px;
+ font-weight:normal;color:#efd59d;margin:12px 0 18px;
+ text-shadow:0 8px 25px #000
+}
+.introTitle p{
+ color:#c8b895;font-style:italic;line-height:1.7;
+ font-size:15px;max-width:790px;margin:auto;
+ text-shadow:0 3px 12px #000
+}
+.introExplanation{
+ position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
+ width:min(1110px,91vw);display:grid;
+ grid-template-columns:1fr 1fr;gap:17px
+}
+.explanationCard{
+ position:relative;text-align:left;min-height:155px;
+ padding:26px 40px 22px 72px;color:var(--gold);
+ border:1px solid var(--line);
+ background:linear-gradient(110deg,#040807ef,#101a16db);
+ backdrop-filter:blur(8px);transition:.28s;overflow:hidden
+}
+.explanationCard:before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+ background:linear-gradient(#c19751,#3d997b)
+}
+.explanationCard:after{
+ content:"›";position:absolute;right:22px;top:50%;
+ transform:translateY(-50%);font-size:35px;color:#caa563
+}
+.explanationCard:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.explanationCard:hover{
+ transform:translateY(-5px);border-color:#e0b262;
+ box-shadow:0 12px 35px #0009
+}
+.explanationIcon{position:absolute;left:24px;top:29px;color:#e2bb75;font-size:28px}
+.explanationNumber{color:var(--green);font-size:10px;letter-spacing:3px}
+.explanationTitle{font-size:24px;letter-spacing:2px;margin:7px 0}
+.explanationText{font-size:12px;color:#b8ad96;line-height:1.6;max-width:93%}
+
+/* ADATLAP */
+#detailView{
+ position:absolute;inset:0;display:flex;opacity:0;
+ pointer-events:none;transition:opacity .55s
+}
+#detailView.active{opacity:1;pointer-events:auto}
+.imageSide{
+ position:relative;width:58%;height:100%;overflow:hidden;
+ background:radial-gradient(circle,#162119,#020403 75%)
+}
+#raceImage{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;object-position:center top;
+ transition:opacity .4s,transform .8s;transform:scale(1.01)
+}
+#raceImage.switching{opacity:.08!important;transform:scale(1.045)}
+.imageSide:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent 50%,#050807 100%),
+ linear-gradient(0deg,#0008,transparent 40%)
+}
+.imageCaption{
+ position:absolute;left:34px;bottom:167px;z-index:2;
+ max-width:420px;padding:12px 16px;
+ border-left:2px solid var(--green);
+ background:linear-gradient(90deg,#030705dd,#03070522)
+}
+#imageCaptionTitle{
+ font-size:10px;letter-spacing:2px;text-transform:uppercase
+}
+#imageCaptionText{
+ font-size:11px;font-style:italic;line-height:1.5;
+ color:#c3b295;margin-top:6px
+}
+.infoSide{
+ position:relative;width:42%;height:100%;
+ padding:76px 43px 160px;
+ background:
+ radial-gradient(circle at 85% 18%,#275d491b,transparent 40%),
+ repeating-linear-gradient(0deg,#ffffff02 0 1px,transparent 1px 3px),
+ linear-gradient(145deg,#0e1512,#050807);
+ overflow-y:auto;scrollbar-width:thin;
+ scrollbar-color:#7c613c transparent
+}
+.infoSide:before{
+ content:"";position:fixed;left:58%;top:30px;bottom:30px;
+ width:1px;background:linear-gradient(transparent,#b78b4d,transparent)
+}
+.codex{transition:opacity .3s,transform .4s}
+.codex.switching{opacity:0;transform:translateX(22px)}
+.categoryWrap{text-align:center}
+.categoryLabel{
+ font-size:10px;letter-spacing:4px;color:#998562
+}
+#categoryName{
+ display:inline-block;min-width:265px;margin-top:9px;
+ padding:9px 25px;text-align:center;font-size:14px;
+ letter-spacing:2px;border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ background:linear-gradient(90deg,transparent,#214e3d55,transparent)
+}
+.raceTitle{text-align:center;margin-top:15px}
+#raceName{
+ font-size:clamp(34px,3.2vw,59px);font-weight:normal;
+ letter-spacing:5px;color:var(--gold2);margin:0;
+ text-shadow:0 5px 20px #000
+}
+#raceSubtitle{
+ font-size:14px;font-style:italic;color:#bba677;line-height:1.45
+}
+.ornament{
+ height:25px;margin:8px 0 13px;text-align:center;
+ display:flex;align-items:center;gap:15px;color:var(--green)
+}
+.ornament:before,.ornament:after{
+ content:"";height:1px;flex:1;
+ background:linear-gradient(90deg,transparent,#b99050,transparent)
+}
+#raceIntro{
+ font-size:13px;line-height:1.65;text-align:justify;
+ color:#cbbd9e;margin:0 0 18px
+}
+.infoGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px}
+.infoCard{
+ min-height:75px;position:relative;padding:12px 9px 10px 39px;
+ border-top:1px solid #b98e4a38;border-bottom:1px solid #b98e4a22;
+ background:linear-gradient(90deg,#32524418,transparent)
+}
+.infoIcon{
+ position:absolute;left:5px;top:13px;width:27px;height:27px;
+ border:1px solid var(--line);border-radius:50%;
+ display:grid;place-items:center;color:var(--gold)
+}
+.infoLabel{
+ font-size:9px;letter-spacing:1.4px;color:#d3ae6d;margin-bottom:6px
+}
+.infoText{font-size:11px;color:#c3b69c;line-height:1.45}
+.adventurerBox{
+ margin-top:16px;padding:13px 15px;border:1px solid #378f6f70;
+ background:linear-gradient(110deg,#19413435,#0b120f33)
+}
+.adventurerTitle{
+ color:var(--green);font-size:10px;letter-spacing:2px
+}
+#adventurerText{
+ color:#c0b399;font-size:11px;line-height:1.6;margin-top:9px
+}
+.extraBox{
+ margin-top:12px;border:1px solid var(--line);background:#080b09bb
+}
+#extraToggle{
+ width:100%;border:0;padding:12px 15px;display:flex;
+ justify-content:space-between;background:#38251955;
+ color:var(--gold);font-size:10px;letter-spacing:2px
+}
+#extraToggle:hover{background:#59401b66}
+#extraArrow{transition:transform .3s}
+#extraArrow.open{transform:rotate(180deg)}
+#extraContent{
+ max-height:0;opacity:0;overflow:hidden;
+ transition:max-height .4s,opacity .3s
+}
+#extraContent.open{
+ max-height:350px;opacity:1;overflow-y:auto
+}
+.extraRow{
+ display:grid;grid-template-columns:110px 1fr;gap:12px;
+ padding:10px 13px;border-top:1px solid #b48c4b25
+}
+.extraLabel{color:#c09b62;font-size:9px;letter-spacing:1px}
+.extraText{color:#b7aa92;font-size:11px;line-height:1.5}
+
+/* ALSÓ NAVIGÁCIÓ */
+.navigationArea{
+ position:fixed;left:50%;bottom:13px;transform:translateX(-50%);
+ z-index:70;width:min(1100px,95vw);
+ border:1px solid var(--line);background:#050807f4;
+ box-shadow:0 10px 35px #000c;
+ backdrop-filter:blur(9px);transition:opacity .4s
+}
+.navigationArea.hidden{opacity:0;pointer-events:none}
+.navigationArea:before{
+ content:"◆";position:absolute;top:-9px;left:50%;
+ transform:translateX(-50%);background:var(--bg);
+ padding:0 10px;color:var(--green);font-size:11px
+}
+.categorySelector{
+ display:flex;justify-content:center;gap:8px;
+ padding:9px;border-bottom:1px solid #b188452e
+}
+.categoryButton{
+ min-width:180px;padding:9px 18px;border:1px solid transparent;
+ background:transparent;color:#988a6c;font-size:11px;letter-spacing:1px
+}
+.categoryButton:hover{color:var(--gold2)}
+.categoryButton.active{
+ color:var(--gold2);border-bottom:1px solid var(--green);
+ background:#20513e60
+}
+.raceSelector{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:6px;padding:9px 12px 11px
+}
+.raceButton{
+ min-width:83px;padding:10px 11px;color:#bbae91;
+ background:linear-gradient(#171d17,#080b09);
+ border:1px solid #9b74404a;font-size:10px;letter-spacing:.5px;
+ transition:.2s
+}
+.raceButton:hover{border-color:#d7a965;color:var(--gold2);transform:translateY(-2px)}
+.raceButton.active{
+ color:var(--gold2);border-color:var(--green);
+ background:linear-gradient(#266046,#102b20);
+ box-shadow:0 0 15px #3cb48c33
+}
+.pageIntro{
+ position:fixed;inset:0;background:#000;z-index:999;
+ pointer-events:none;animation:pageFade 1s forwards
+}
+@keyframes pageFade{to{opacity:0}}
+@media(max-height:850px){
+ .infoSide{padding-top:65px}
+ #raceIntro{font-size:11px;line-height:1.45;margin-bottom:10px}
+ .infoCard{min-height:55px;padding-top:8px;padding-bottom:7px}
+ .infoText{font-size:10px}
+ .adventurerBox{margin-top:8px;padding:9px}
+ .extraBox{margin-top:8px}
+ #raceName{font-size:41px}
+ .raceButton{padding:7px 9px}
+}
+@media(max-width:950px){
+ .imageSide{width:48%}
+ .infoSide{width:52%;padding-left:20px;padding-right:20px}
+ .infoSide:before{left:48%}
+ .raceSelector{max-height:110px;overflow-y:auto}
+ .chapter{display:none}
+ .introExplanation{gap:10px}
+ .explanationCard{padding-right:15px}
+}
+@media(max-width:650px){
+ .introExplanation{grid-template-columns:1fr;bottom:5%}
+ .explanationCard{min-height:105px;padding:13px 15px 13px 65px}
+ .explanationIcon{top:25px}
+ .explanationTitle{font-size:19px}
+ .introTitle{top:13%}
+ .introTitle h1{font-size:38px}
+ .introTitle p{font-size:12px}
+ .imageSide{width:100%;position:absolute;inset:0;opacity:.28}
+ .infoSide{width:100%;background:#050807bb;padding:70px 20px 190px}
+ .infoSide:before{display:none}
+ .navigationArea{bottom:8px}
+ .raceSelector{max-height:118px}
+ .imageCaption{display:none}
+ .musicPanel span{display:none}
+}
+
+/* ========================================================
+   FAJOK ÉS NÉPEK – BŐVÍTETT TUDÁSTÁR
+   ======================================================== */
+:root{--nav-space:190px}
+.infoSide{padding-bottom:var(--nav-space)}
+.imageCaption{bottom:calc(var(--nav-space) + 17px)}
+.raceSelector{max-height:118px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#735c36 transparent}
+.raceButton{min-width:84px;line-height:1.25;white-space:normal}
+.categoryButton{min-width:min(180px,44vw)}
+.raceTitle{margin-top:12px}
+#raceName{overflow-wrap:anywhere}
+.kindMarker{display:inline-block;margin-top:9px;padding:6px 12px;border:1px solid rgba(88,170,136,.38);color:#91c3ac;letter-spacing:1.8px;font-size:9px;background:rgba(13,42,33,.42)}
+.loreHighlight{position:relative;margin:1px 0 17px;padding:13px 15px 15px 17px;background:linear-gradient(100deg,rgba(23,61,47,.33),rgba(11,22,18,.19));border-left:2px solid #4fa987;border-top:1px solid rgba(88,170,136,.16);border-bottom:1px solid rgba(88,170,136,.15)}
+.loreHighlightLabel{font-size:9px;letter-spacing:2.1px;color:#74bd9b;margin-bottom:8px}
+#loreHighlightText{font-size:12px;line-height:1.65;color:#d4c7a9}
+.codexSource{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:12px 0 5px;font-size:10px;line-height:1.5;color:#a79b81}
+.codexSource strong{color:#bda06c;font-weight:normal;letter-spacing:1px}
+.sourceLink{color:#84c7a7;text-decoration:none;border-bottom:1px dotted #509777;font-size:9px;letter-spacing:.7px}
+.sourceLink:hover{color:#e7d29f}
+.editorialNote{color:#8f9886;font-size:9px;line-height:1.5;margin:10px 2px 4px;opacity:.85}
+.imageFallback{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;justify-content:center;align-items:center;text-align:center;color:#8b7952;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(circle at 52% 42%,#1d2c2188,transparent 46%),linear-gradient(145deg,#10211a,#040807)}
+.imageFallback.visible{opacity:1}
+.imageFallbackGlyph{width:128px;height:128px;display:grid;place-items:center;border:1px solid #8a743d50;border-radius:50%;font-size:67px;box-shadow:0 0 0 14px #c4a3670b,inset 0 0 45px #4c8f6b15}
+.imageFallbackText{font-size:12px;letter-spacing:4px;color:#b69b67}
+.navigationArea{max-width:95vw}
+.raceSelector{scrollbar-gutter:stable}
+@media(max-width:950px){.raceSelector{max-height:132px}.imageCaption{bottom:calc(var(--nav-space) + 14px)}}
+@media(max-width:650px){.infoSide{padding:74px 18px var(--nav-space)}.imageFallbackGlyph{width:92px;height:92px;font-size:50px}.imageFallbackText{font-size:10px}.raceSelector{max-height:145px}.raceButton{font-size:10px;padding:9px 8px;min-width:89px}.categorySelector{padding:7px;gap:4px}.categoryButton{padding:10px 5px;min-width:0;flex:1;font-size:10px}.introTitle{top:12%}.introTitle p{max-width:94%}}
+@media(max-height:650px) and (min-width:651px){.raceSelector{max-height:77px}.introTitle{top:13%}.introExplanation{bottom:5%}.explanationCard{min-height:114px;padding-top:12px;padding-bottom:12px}}
+@media(max-width:650px){#raceIntro{font-size:12px;line-height:1.65}.infoText{font-size:11px;line-height:1.45}#loreHighlightText{font-size:11.5px;line-height:1.55}.extraText{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="pageIntro"></div>
+<div id="page">
+
+<header class="topBar">
+  <button class="backButton" id="backButton" aria-label="Vissza a főmenübe">← FŐMENÜ</button>
+  <div class="chapter">III • FAJOK ÉS NÉPEK</div>
+  <div class="musicPanel">
+    <span>♫ YNEV NÉPEI</span>
+    <button id="musicButton" aria-label="Zene">▶</button>
+  </div>
+</header>
+
+<section id="introView">
+  <div class="introBackground"></div>
+  <div class="introTitle">
+    <div class="introOverline">YNEV LAKÓI</div>
+    <h1>FAJOK ÉS NÉPEK</h1>
+    <p>
+      Ynev lakói nemcsak fajukban, hanem múltjukban, nyelvükben és
+      hagyományaikban is különböznek. Fedezd fel a klasszikus
+      játszható fajokat, a ritka származásokat és a kontinens
+      legismertebb emberi kultúráit! Az eltérő korszakok és szabálykiadások
+      forrásait minden adatlapnál külön jelöljük.
+    </p>
+  </div>
+  <div class="introExplanation">
+    <button class="explanationCard" data-category="races">
+      <div class="explanationIcon">◈</div>
+      <div class="explanationNumber">I • KARAKTERALKOTÁS</div>
+      <div class="explanationTitle">FAJOK ÉS SZÁRMAZÁSOK</div>
+      <div class="explanationText">
+         Az ETK öt alapfaja, a Második Törvénykönyv és az Új Tekercsek új fajai,
+         valamint külön jelölt, szabályfüggő származások.
+      </div>
+    </button>
+    <button class="explanationCard" data-category="peoples">
+      <div class="explanationIcon">♜</div>
+      <div class="explanationNumber">II • EMBERI CIVILIZÁCIÓK</div>
+      <div class="explanationTitle">NÉPEK ÉS KULTÚRKÖRÖK</div>
+      <div class="explanationText">
+         Ervek, dwoonok, asziszok, dzsadok, górok és más embernépek;
+         külön jelöljük a történelmi eredetet és a kulturális identitást.
+      </div>
+    </button>
+  </div>
+</section>
+
+<section id="detailView">
+  <div class="imageSide">
+    <div class="imageFallback visible" id="imageFallback" aria-hidden="true"><div class="imageFallbackGlyph">✦</div><div class="imageFallbackText" id="imageFallbackText">YNEV KRÓNIKÁI</div></div>
+    <img id="raceImage" alt="">
+    <div class="imageCaption">
+      <div id="imageCaptionTitle"></div>
+      <div id="imageCaptionText"></div>
+    </div>
+  </div>
+  <div class="infoSide" id="infoSide">
+    <article class="codex" id="codex">
+      <div class="categoryWrap">
+        <div class="categoryLabel">KATEGÓRIA</div>
+        <div id="categoryName"></div>
+      </div>
+      <div class="raceTitle">
+        <h1 id="raceName"></h1>
+        <p id="raceSubtitle"></p>
+        <div class="kindMarker" id="raceKind"></div>
+      </div>
+      <div class="ornament">✦</div>
+      <p id="raceIntro"></p>
+      <aside class="loreHighlight"><div class="loreHighlightLabel">✦ AMI EGYEDIVÉ TESZI</div><div id="loreHighlightText"></div></aside>
+      <div class="infoGrid" id="infoGrid"></div>
+      <div class="adventurerBox">
+        <div class="adventurerTitle">◆ <span id="adventurerHeading">KALANDOZÓKÉNT</span></div>
+        <div id="adventurerText"></div>
+      </div>
+      <div class="codexSource"><strong>FORRÁSHÁTTÉR</strong><span id="sourceNote"></span><a id="sourceLink" class="sourceLink" target="_blank" rel="noopener noreferrer" hidden>FORRÁSADATLAP ↗</a></div>
+      <div class="editorialNote">A „Kalandötlet” rovat saját szerepjátékos példa, nem hivatalos történeti forrás.</div>
+      <div class="extraBox">
+        <button id="extraToggle">
+          <span>＋ TOVÁBBI INFORMÁCIÓK</span>
+          <span id="extraArrow">⌄</span>
+        </button>
+        <div id="extraContent"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<nav class="navigationArea hidden" id="navigationArea">
+  <div class="categorySelector" id="categorySelector"></div>
+  <div class="raceSelector" id="raceSelector"></div>
+</nav>
+</div>
+
+<audio id="bgMusic" src="audio/fajok.mp3" preload="auto" loop></audio>
+
+<script>
+"use strict";
+
+/*
+ ADATBÁZIS
+ A fájlnevek külön módosíthatók.
+ A forrástól függő fajválasztási korlátozásokat
+ a leírásokban jelezzük.
+*/
+
+/* EGYSÉGES, ELLENŐRZÖTT ADATBÁZIS – 2026. OKTÓBER
+   ETK alapfajok, MTK / Új Tekercsek kiegészítő fajok, és kulturális népnevek.
+   A kalandötletek szerkesztett példák, nem forráskönyvi történeti tények.
+   A M*20 adatokat későbbi világismertető rétegként kezeljük.
+*/
+const raceData = {
+  "races": {
+    "title": "FAJOK ÉS SZÁRMAZÁSOK",
+    "entries": [
+      {
+        "name": "EMBER",
+        "image": "ember.png",
+        "subtitle": "A sokféle ynevi civilizáció közös faja",
+        "intro": "Az emberek Ynev országainak, városainak és vallási közösségeinek legnagyobb részében jelen vannak, de nincs egységes „emberi kultúra”. Egy erv nemes, egy dzsad kereskedő, egy gorviki fejvadász vagy egy shadoni Domvik-hívő nem ugyanazokat a törvényeket és hagyományokat követi. Az emberi kalandozó történetében ezért a származási ország, a nyelv, a neveltetés és a választott hivatás gyakran fontosabb, mint bármilyen általános faji jellemző.",
+        "facts": [
+          [
+            "Elterjedés",
+            "Észak és Dél államai, sivatagok, szigetek, kereskedővárosok."
+          ],
+          [
+            "Vallás",
+            "Pyarroni hitvilág, Domvik, Ranagol és számos helyi hagyomány."
+          ],
+          [
+            "Népnevek",
+            "Erv, dwoon, aszisz, dzsad, gór és más emberi népek."
+          ],
+          [
+            "Karakteralkotás",
+            "A klasszikus játék legtöbb hivatásának alapválasztása."
+          ]
+        ],
+        "adventurer": "Egy emberi hős múltját földrajzi és társadalmi helyzetével érdemes kezdeni: kihez hűséges, milyen istenben hisz, és miért hagyta el otthonát? A kasztját ezután a választott szabályrendszerből kell meghatározni.",
+        "extra": {
+          "Történelem": "A mai országok múltját Kyria, Godon, Cranta és számos későbbi államalakulat öröksége alakította.",
+          "Társadalom": "A lovagrend, városi céh, kereskedőház és törzsi közösség nem felcserélhető életforma.",
+          "Hitvilág": "Yneven az istenek kultusza nem puszta szokás: a papi hatalom gyakran a politika része.",
+          "Nyelv": "A Közös Nyelv mellett helyi nyelvek és történelmi nyelvváltozatok élnek.",
+          "Fontos különbség": "A „pyarroni”, „shadoni” vagy „kráni” sok esetben politikai-kulturális eredetjelző, nem külön biológiai faj.",
+          "Kalandötlet": "Egy pyarroni és egy gorviki hősnek közös megbízást kell teljesítenie, miközben vallási kötelességeik összeütköznek."
+        },
+        "caption": "Az emberi civilizáció sokfélesége",
+        "kind": "ALAPFAJ · ETK",
+        "source": "Első Törvénykönyv (1997); Summarium (1996) – Ynev Könyve",
+        "signature": "Az emberi faj közös; a ynevi embernépek története, nyelve és világnézete azonban különböző.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "ELF",
+        "image": "elf.png",
+        "subtitle": "Ősi közösségek és az évszázadok emlékezete",
+        "intro": "Az elfek Ynev régi, hosszú életű értelmes népei közé tartoznak. A Summarium nem csupán erdei életmódjukat tárgyalja: szó esik az elf társadalomról, a kiszakadottakról, a fegyverekről, a mágiáról és az ember–elf viszonyról is. Egy elf emlékezetében még élő tapasztalat lehet az, amiről az emberek már csak krónikát olvasnak. Nem minden elf ugyanabból a közösségből érkezik, és nem mindegyikük kíván távol maradni a fiatalabb fajok ügyeitől.",
+        "facts": [
+          [
+            "Élettartam",
+            "Az emberinél sokkal hosszabb, eltérő időszemlélettel."
+          ],
+          [
+            "Közösségek",
+            "Ősi hagyományokat őrzők és a külvilágba kiszakadók."
+          ],
+          [
+            "Mágia",
+            "A Summarium önálló fejezetekben tárgyalja az elfek mágiáját."
+          ],
+          [
+            "Fegyverek",
+            "Különleges elf íjak és fegyverhagyományok."
+          ]
+        ],
+        "adventurer": "Egy elf kalandozó indítéka lehet egy régi eskü, elveszett tudás vagy épp a saját népétől való eltávolodás. Hivatását a választott ETK- vagy kiegészítő szabályok határozzák meg.",
+        "extra": {
+          "Ősi örökség": "Az elf emlékezet és hagyományok hosszabb időtávon mérik az emberi országok változásait.",
+          "Közösségek": "A Summarium külön tárgyalja az elfek közösségeit és a belőlük kiszakadó egyéneket.",
+          "Külvilág": "Az emberi államokhoz fűződő kapcsolat lehet szövetség, távolságtartás vagy személyes kötődés.",
+          "Hit és mágia": "Az elf spiritualitást és mágiát nem érdemes általános emberi papmágia-változatként bemutatni.",
+          "Pontosítás": "A hosszú élet nem jelent automatikusan bölcsességet, egyforma jellemet vagy minden elf számára azonos életmódot.",
+          "Kalandötlet": "Egy elf századokkal korábbi ígéret teljesítéséhez az ígérettevő ember leszármazottait keresi fel."
+        },
+        "caption": "Az ősi erdők örökösei",
+        "kind": "ALAPFAJ · ETK",
+        "source": "Summarium (1996) – Fajok Könyve: Az elfek népe, Kiszakadottak, Elfek mágiája; ETK",
+        "signature": "Nem egyszerű „erdei ember”: önálló társadalom, mágia és történelmi emlékezet tartozik hozzá.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "FÉLELF",
+        "image": "félelf.png",
+        "subtitle": "Emberi és elf örökség találkozása",
+        "intro": "A félelf emberi és elf felmenőktől származó karakter. Életének meghatározó kérdése nem valamiféle kötelező magány, hanem az, hogy hol nevelkedett, milyen hagyományokat ismer, és melyik közösséghez kötődik. Egy emberek között felnőtt félelf útja különbözhet egy elfeknél nevelkedett társáétól. Megjelenése és képességei hordozhatnak elf vonásokat, de személyiségét nem írja elő a származás.",
+        "facts": [
+          [
+            "Származás",
+            "Emberi és elf felmenők."
+          ],
+          [
+            "Közösség",
+            "Emberi vagy elf neveltetés, akár mindkettő hatásával."
+          ],
+          [
+            "Életút",
+            "A családi és kulturális kötődések különösen hangsúlyosak lehetnek."
+          ],
+          [
+            "Karakteralkotás",
+            "Önálló klasszikus játékosválasztás, saját szabályokkal."
+          ]
+        ],
+        "adventurer": "A háttértörténethez előbb válassz lakóhelyet és családot; csak utána döntsd el, hogy a két örökség között konfliktus van-e. Nem szükségszerű, hogy a félelf minden közösségből kitaszított legyen.",
+        "extra": {
+          "Eredet": "Két különböző életmódú, eltérő történelmi emlékezetű faj találkozása.",
+          "Megjelenés": "Az emberi és elf vonások egyénenként különböző arányban jelenhetnek meg.",
+          "Társadalom": "A család helyzete vidékenként más; a félelf lehet jól beilleszkedett vagy kívülálló.",
+          "Nyelv": "A tanult nyelveket elsősorban lakóhelye és környezete szabja meg.",
+          "Pontosítás": "A „fél” megnevezés származásra utal, nem automatikusan felezett értékű képességekre.",
+          "Kalandötlet": "Két családi ág egymásnak ellentmondó örökségi igénnyel fordul a karakterhez."
+        },
+        "caption": "Két világ találkozása",
+        "kind": "ALAPFAJ · ETK",
+        "source": "Első Törvénykönyv (1997); Summarium – Elf–félelf–ember viszony",
+        "signature": "A félelf személyes helyzetét a család és a neveltetés határozza meg, nem egy kötelező drámai sablon.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "TÖRPE",
+        "image": "torpe.png",
+        "subtitle": "Tarin klánjai, a kő és az ősök emlékezete",
+        "intro": "A törpék alacsony, szívós, hosszú életű népe Ynev egyik legősibb hagyományát őrzi. Tarin klánjainak világa jóval több a bányászok és kovácsok közhelyénél: saját történelem, jogrend, közösségi kötelességek, vallási szokások és különleges mágikus hagyományok tartoznak hozzá. A Summarium az ősök szellemeit és a törpék tetoválásait is tárgyalja. Tarin ráadásul az északi politika résztvevője, nem a többi országtól elszigetelt barlangvilág.",
+        "facts": [
+          [
+            "Haza",
+            "Tarin; emellett más ynevi törpeközösségek."
+          ],
+          [
+            "Társadalom",
+            "Klánok, rokonság, ősök emlékezete, mesterségbeli rang."
+          ],
+          [
+            "Sajátosság",
+            "A Summarium törpe tetoválásokról és mágiáról is szól."
+          ],
+          [
+            "Szerep",
+            "Tarin Észak-Ynev politikai világához is kapcsolódik."
+          ]
+        ],
+        "adventurer": "A törpe kalandozó célja lehet egy klánbecsület helyreállítása, ősök titkának megfejtése vagy egy hagyományos mesterség mestermunkájának elkészítése. Kasztja nem korlátozható pusztán a harcos szerepre.",
+        "extra": {
+          "Tarin": "Legismertebb törpe állam: belső rendje és kapcsolatai önálló világismeretet kívánnak.",
+          "Klánok": "A családi és mesteri kötelességek sokszor tartósabbak az emberi államok rövid távú érdekeinél.",
+          "Mágia": "A törpe mágiát a Summarium saját hagyományként, nem emberi varázslói iskolaként ismerteti.",
+          "Tetoválások": "A törpék különleges tetoválásai szintén forráskönyvi elem, nem tetszőleges díszlet.",
+          "Pontosítás": "Nem minden törpe kovács, és nem csak Tarinban élnek törpék.",
+          "Kalandötlet": "Egy eltűnt klánjelvényről kiderül, hogy régi politikai eskü bizonyítéka."
+        },
+        "caption": "Tarin csarnokainak örökösei",
+        "kind": "ALAPFAJ · ETK",
+        "source": "Summarium (1996) – A kőfiak, Tarin, Az ősök szellemei, A törpék mágiája; ETK",
+        "signature": "A törpe hagyományban az ősök emlékezete és a klánkötelezettség ugyanúgy hatalom, mint a fegyver.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "UDVARI ORK",
+        "image": "ork.png",
+        "subtitle": "Mágikus nemesítés és az emberi udvarok árnyéka",
+        "intro": "Az udvari ork a klasszikus M.A.G.U.S. egyik játszható ork változata. Eredetét nem lehet pusztán jobb neveltetéssel megmagyarázni: a régi leírások szerint az emberi mágia segítségével nemesített, az emberi udvari és szolgálati világba illesztett ork ágról beszélünk. Szabad ork rokonaik kultúrája egészen más alapokon áll; a két közösség gyakran bizalmatlan egymással. A legtöbb kívülálló viszont a különbségtételre sem hajlandó.",
+        "facts": [
+          [
+            "Eredet",
+            "Emberi mágikus beavatkozáshoz kötődő ork változat."
+          ],
+          [
+            "Környezet",
+            "Emberi udvarok, szolgálati viszonyok és társadalmi hierarchiák."
+          ],
+          [
+            "Eltérés",
+            "Nem azonos a szabad ork közösségekkel és hitvilággal."
+          ],
+          [
+            "Játékszerep",
+            "Az ETK öt klasszikus játszható fajának egyike."
+          ]
+        ],
+        "adventurer": "Udvari ork karakterként a szolgálati múlt, önállósodás és a két ork társadalomhoz fűződő viszony lehet erős motiváció. Nem jó minden orkot vad szörnyetegként vagy minden udvari orkot engedelmes szolgaként ábrázolni.",
+        "extra": {
+          "Mágikus eredet": "Az udvari ork ága az emberi mágiával végzett nemesítéshez kapcsolódik.",
+          "Udvari élet": "A közeghez való alkalmazkodás, a szolgálat és az udvari függések részei lehetnek életének.",
+          "Szabad orkok": "A Summarium külön tárgyalja az orkok társadalmát és az udvari orkok sajátos helyzetét.",
+          "Külső megítélés": "Az idegenek gyakran nem tesznek különbséget az ork csoportok között.",
+          "Pontosítás": "A hagyományos, negatív jellemzések világon belüli előítéletek is lehetnek, nem kötelező személyiségjegyek.",
+          "Kalandötlet": "Egy udvari ork olyan feladatot kap, amelyben szabad ork rokonaival kell tárgyalnia."
+        },
+        "caption": "Két társadalom határán",
+        "kind": "ALAPFAJ · ETK",
+        "source": "Első Törvénykönyv (1997); Summarium – Néhány szó az udvari orkokról",
+        "signature": "Az udvari ork nem „városban lakó ork”: eredetében a mágikus nemesítés lényegi elem.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "KHÁL",
+        "image": "khal.png",
+        "subtitle": "A macskaszerű, idegen eredetű kalandozó",
+        "intro": "A khál a Második Törvénykönyvben (1995) részletesen bemutatott, nagytestű, macskaszerű értelmes faj. Megjelenése szembetűnően eltér az emberétől, és egy khál nem olvad észrevétlenül a városi tömegbe. A könyv önálló fajként kezeli, nem egyszerűen „állatember” ellenfélként. Jellemét és lehetőségeit a saját szabálykönyvi leírásából kell levezetni, nem más fantasy világok macskafajainak szokásaiból.",
+        "facts": [
+          [
+            "Forrás",
+            "Második Törvénykönyv (1995), 12. oldal."
+          ],
+          [
+            "Megjelenés",
+            "Nagytestű, macskaszerű testfelépítés és arc."
+          ],
+          [
+            "Különlegesség",
+            "Saját faji adottságok és speciális karakteralkotási feltételek."
+          ],
+          [
+            "Játékszerep",
+            "Kiegészítőből elérhető, ritka kalandozó."
+          ]
+        ],
+        "adventurer": "A khál kalandozóban izgalmas lehet az idegen társadalomban való tájékozódás, a megbecsülés megszerzése és az ösztönök és a tudatos döntések viszonya. A fajspecifikus módosítókat nem ebből az ismertetőből, hanem a Második Törvénykönyvből kell venni.",
+        "extra": {
+          "Eredet": "A Második Törvénykönyv külön fajként vezeti be a khálokat.",
+          "Külső": "Macskaszerű arcvonások és emberitől különböző testarányok jellemzik.",
+          "Társadalmi helyzet": "Egy emberlakta vidéken látványa gyakran feltűnő, és bizalmatlanságot is kiválthat.",
+          "Szabály": "A választható kasztokat és a pontos adottságokat a választott kiadás faji szabályai adják meg.",
+          "Pontosítás": "Más szerepjátékok macskaembereinek tulajdonságait nem szabad automatikusan a khálra másolni.",
+          "Kalandötlet": "Egy khált nem küldenek be egy városba tárgyalni, pedig ő ismeri egyedül az elveszett egyezség feltételeit."
+        },
+        "caption": "A khál harcos öröksége",
+        "kind": "KIEGÉSZÍTŐ FAJ · MTK",
+        "source": "Második Törvénykönyv (1995) – Fajok: Khál, 12. oldal",
+        "signature": "Önálló, szabályokkal leírt játszható faj – nem puszta „erős nagymacska” a csapatban.",
+        "sourceUrl": "https://www.antikvarium.hu/konyv/nyulaszi-zsolt-masodik-torvenykonyv-236403-0"
+      },
+      {
+        "name": "AMUND",
+        "image": "amund.png",
+        "subtitle": "Az Ibara ősi, nem emberi civilizációja",
+        "intro": "Az amundok az Ibara régi, az embertől különálló fajának tagjai. Ősi civilizációjuk, vallási hierarchiájuk és az Amhe-Ramunhoz kapcsolódó hagyományok alapvetők a sivatag történetéhez. A Manifesztációs Háborúban az amund isteni hatalom ismét közvetlenül fenyegette Ynev déli államait. Az amund nem dzsad embernép és nem is a dzsennek másik neve; önálló, karakterként is leírt faj a Második Törvénykönyvben.",
+        "facts": [
+          [
+            "Forrás",
+            "Második Törvénykönyv (1995), 6. oldal."
+          ],
+          [
+            "Térség",
+            "Ibara, ősi amund templomok és birodalmi emlékek."
+          ],
+          [
+            "Hitvilág",
+            "Amhe-Ramun és az amund istenségek hagyománya."
+          ],
+          [
+            "Történelem",
+            "A Manifesztációs Háború egyik központi szereplői."
+          ]
+        ],
+        "adventurer": "Amund kalandozó csak olyan történetben működik jól, ahol a mesélő számol az ősi birodalomhoz és vallási konfliktusokhoz fűződő viszonyával. A faji szabályokat a Második Törvénykönyvből érdemes venni.",
+        "extra": {
+          "Történelem": "Az amund civilizáció az Ibara emberi államait megelőző korszakokhoz kapcsolódik.",
+          "Vallás": "Amhe-Ramun és az ősi istenkultusz politikai, mágikus és katonai erőt képvisel.",
+          "Megjelenés": "Az emberétől elütő vonások, a nagy, különleges szemek az ábrázolás fontos elemei; nem általános emberi sivatagi viselet.",
+          "Háború": "A Manifesztációs Háború eseményei miatt az amund örökség a jelenkori politikában is félelmet kelthet.",
+          "Pontosítás": "Az amund ≠ dzsad ≠ dzsenn; három külön fogalom.",
+          "Kalandötlet": "Egy eltemetett amund szentély feltárása több ország és vallási rend érdekeit sérti."
+        },
+        "caption": "Az ősi Ibara titkai",
+        "kind": "KIEGÉSZÍTŐ FAJ · MTK",
+        "source": "Második Törvénykönyv (1995) – Amund, 6. oldal; Summarium – Manifesztációs Háború",
+        "signature": "Az amund önálló ősi faj, amelynek történelmi jelentősége jóval túlmutat a ritka játékoskarakteren.",
+        "sourceUrl": "https://www.antikvarium.hu/konyv/nyulaszi-zsolt-masodik-torvenykonyv-236403-0"
+      },
+      {
+        "name": "DZSENN",
+        "image": "dzsenn.png",
+        "subtitle": "Az ibarai ősi örökségű különleges faj",
+        "intro": "A dzsenn a Második Törvénykönyvben önálló fajként bemutatott, különleges származású értelmes lény. Bár története és jelenléte szorosan összefonódik az ibarai dzsad világgal, nem a dzsad embernép másik elnevezése. A dzsennekhez ősi tudás, jellegzetes hagyományok és sajátos faji adottságok társulnak. Ha egy dzsenn dzsad közegben él, az két külön történelmi réteg találkozása, nem fogalmi azonosság.",
+        "facts": [
+          [
+            "Forrás",
+            "Második Törvénykönyv (1995), 10. oldal."
+          ],
+          [
+            "Kötődés",
+            "Ibara és a dzsad államalakulatok történelme."
+          ],
+          [
+            "Besorolás",
+            "Önálló különleges faj, nem emberi népnév."
+          ],
+          [
+            "Játékszerep",
+            "Kiegészítőből választható, saját faji szabályokkal."
+          ]
+        ],
+        "adventurer": "Dzsenn karakterként az ősi családi tudás, a dzsad környezet és az eredethez kapcsolódó titkok adják a legerősebb hátteret. A faj konkrét mágikus vagy más képességeit a használt kiadás alapján kell meghatározni.",
+        "extra": {
+          "Megkülönböztetés": "A dzsad embernép, a dzsenn a szerepjátékban külön leírt faj.",
+          "Közeg": "Az Ibara városai és kereskedelmi hálózatai erősen befolyásolhatják egy dzsenn életét.",
+          "Tudás": "Ősi hagyományainak ismerete nem jelenti, hogy minden dzsenn varázsló.",
+          "Szabály": "Saját faji adottságai szerepelnek a Második Törvénykönyv fajleírásában.",
+          "Pontosítás": "Az arab mesék dzsinnjeiről ismert képességek automatikus átvétele félrevezető.",
+          "Kalandötlet": "Egy régi dzsenn iratban leírt titkot egy dzsad fejedelem saját dinasztiája eredetének bizonyítékául tekint."
+        },
+        "caption": "Az elfeledett tudás örökösei",
+        "kind": "KIEGÉSZÍTŐ FAJ · MTK",
+        "source": "Második Törvénykönyv (1995) – Dzsenn, 10. oldal",
+        "signature": "Dzsenn és dzsad: hasonló hangzás, de eltérő eredet és státusz.",
+        "sourceUrl": "https://www.antikvarium.hu/konyv/nyulaszi-zsolt-masodik-torvenykonyv-236403-0"
+      },
+      {
+        "name": "WIER",
+        "image": "wier.png",
+        "subtitle": "A vérivó örökség és a rejtőzködés terhe",
+        "intro": "A wier a Második Törvénykönyv sajátos, emberhez hasonló, vérivó természetű játszható faja. A külseje nem feltétlenül árulja el valódi természetét, de ha kiléte kiderül, a környezet bizalmatlansága könnyen veszélyessé válhat számára. A wier nem egyszerűen hagyományos élőholt vámpír: a könyv saját faji szabályokat ad neki. A vérrel kapcsolatos adottságokat és korlátokat pontosan e forrás alapján kell kezelni.",
+        "facts": [
+          [
+            "Forrás",
+            "Második Törvénykönyv (1995), 16. oldal."
+          ],
+          [
+            "Természet",
+            "Emberszerű megjelenés, sajátos vérivó adottságok."
+          ],
+          [
+            "Társadalom",
+            "Titkolózás, előítéletek és személyes függések."
+          ],
+          [
+            "Játékszerep",
+            "Speciális szabályú karakter, nem automatikus élőholt."
+          ]
+        ],
+        "adventurer": "Wier szereplőnél az önuralom, a titkolózás vagy az identitás felvállalása válhat izgalmas szerepjátékos kérdéssé. A szabályosan értelmezett életerő- és vérmechanikákat külön kell keresni a Második Törvénykönyvben.",
+        "extra": {
+          "Eredet": "A faj önálló fejezetet kap a Második Törvénykönyvben.",
+          "Megjelenés": "A wier megjelenése sok esetben emberi alakhoz hasonló; természete nem feltétlenül látható.",
+          "Korlátok": "A vérrel kapcsolatos szükségleteket és következményeket a választott szabálykiadásból kell átvenni.",
+          "Társadalom": "Különleges természetét egyes környezetekben rejtve kell tartania.",
+          "Pontosítás": "A wier nem egyenlő valamennyi ynevi vámpírral vagy élőholttal.",
+          "Kalandötlet": "A hős egy járvány során segít falubelieken, miközben azok épp őt gyanúsítják a betegséggel."
+        },
+        "caption": "A vér titokzatos öröksége",
+        "kind": "KIEGÉSZÍTŐ FAJ · MTK",
+        "source": "Második Törvénykönyv (1995) – Wier, 16. oldal",
+        "signature": "Vérivó természetű, de a saját M.A.G.U.S.-szabályai szerint nem egyszerű vámpír-sablon.",
+        "sourceUrl": "https://www.antikvarium.hu/konyv/nyulaszi-zsolt-masodik-torvenykonyv-236403-0"
+      },
+      {
+        "name": "GNÓM",
+        "image": "gnom.png",
+        "subtitle": "Az Új Tekercsek új, önálló faja",
+        "intro": "A gnóm az 1999-es Új Tekercsek egyik újonnan bevezetett játszható faja. Alacsony termete ellenére nem a törpék alfaja és nem is egyszerűen egy kisebb ember. A könyv saját karakteralkotási keretet ad neki, ezért a bemutatásnál külön kell kezelni a forrásbeli fajleírást és a későbbi játékasztalokhoz kötődő szokásokat. Az általános „feltaláló gnóm” fantasy-közhely önmagában nem helyettesíti az ynevi eredetet.",
+        "facts": [
+          [
+            "Első forrás",
+            "Új Tekercsek (1999), 11. oldal."
+          ],
+          [
+            "Besorolás",
+            "Önálló játszható faj a kiegészítő szabályrendszerben."
+          ],
+          [
+            "Megjelenés",
+            "Kis termetű, a törpétől különálló megjelenés."
+          ],
+          [
+            "Játékszerep",
+            "Az Új Tekercsek karakteralkotási szabályai szerint."
+          ]
+        ],
+        "adventurer": "Egy gnóm kalandozó célját és képzettségeit a kiválasztott forrásból érdemes levezetni; ne automatikusan más rendszerek technikai feltalálójaként jelenjen meg.",
+        "extra": {
+          "Kiadástörténet": "Az Új Tekercsek két új faj egyikeként vezette be a gnómot.",
+          "Társadalom": "Önálló ynevi faj; nem helyes automatikusan törpe származásúnak tekinteni.",
+          "Szabály": "A konkrét fajmódosítók és karakteralkotási keretek az Új Tekercsekből vehetők át.",
+          "Különbség": "Az eltérő fantáziavilágok gnóm-ábrázolásai nem minden részletükben alkalmazhatók Ynevre.",
+          "Óvatosság": "A későbbi háziszabályok és rajongói ismertetések nem egyenrangúak az eredeti kiadvánnyal.",
+          "Kalandötlet": "Egy gnómnak egyetlen nap alatt kell bizonyítania, hogy joggal örökölt meg egy műhelyt."
+        },
+        "caption": "A ritkább fajok világa",
+        "kind": "KIEGÉSZÍTŐ FAJ · ÚJ TEKERCSEK",
+        "source": "Új Tekercsek (1999) – Új fajok: Gnóm, 11. oldal",
+        "signature": "Új Tekercsek: a gnóm külön játszható faj, nem a törpék népi változata.",
+        "sourceUrl": "https://www.antikvarium.hu/konyv/borbas-istvan-uj-tekercsek-39640-0"
+      },
+      {
+        "name": "GOBLIN",
+        "image": "goblin.png",
+        "subtitle": "Az Új Tekercsek új kalandozói nézőpontja",
+        "intro": "A goblinok Ynev sok vidékén ismert, kis termetű értelmes lények, akiket az emberi társadalmak gyakran ellenségesen ítélnek meg. Az Új Tekercsek (1999) a goblint az új játszható fajok között tárgyalja. Ettől egy goblin még nem veszti el saját közösségének múltját és szokásait: a karakter nem pusztán alacsony szintű ellenfél, hanem önálló motivációkkal rendelkező szereplő is lehet.",
+        "facts": [
+          [
+            "Első forrás",
+            "Új Tekercsek (1999), 14. oldal."
+          ],
+          [
+            "Termet",
+            "Kis termetű, önálló értelmes faj."
+          ],
+          [
+            "Megítélés",
+            "Sok városban bizalmatlanság, előítélet övezheti."
+          ],
+          [
+            "Játékszerep",
+            "Új, szabályok szerint választható karakterfaj."
+          ]
+        ],
+        "adventurer": "Goblinnál a városi élethez való alkalmazkodás, egy közösség védelme vagy egy félreértett ügy felgöngyölítése is erős történetet adhat. Választható kasztjait az Új Tekercsekben kell ellenőrizni.",
+        "extra": {
+          "Kiadástörténet": "Az Új Tekercsek a gnóm mellett a goblint is új játékosfajként mutatta be.",
+          "Életmód": "A goblin közösségek és szokások megismerése nélkül a faj csupán ellenségszerepre szűkülne.",
+          "Társadalom": "A külvilág megítélése jelentős konfliktusokat teremthet.",
+          "Szabály": "A módosítók és a játszható kasztok forrása az Új Tekercsek, nem az ETK alapfajlistája.",
+          "Pontosítás": "Nem minden goblin azonos foglalkozású, erkölcsű vagy szándékú.",
+          "Kalandötlet": "Egy városi őr nem hisz a goblin futárnak, holott csak ő látta a valódi gyilkost."
+        },
+        "caption": "A goblinok szokatlan világa",
+        "kind": "KIEGÉSZÍTŐ FAJ · ÚJ TEKERCSEK",
+        "source": "Új Tekercsek (1999) – Új fajok: Goblin, 14. oldal",
+        "signature": "A goblin a kiegészítőben már lehet kalandozó hős, nem kizárólag az ellenfél szerepére szorul.",
+        "sourceUrl": "https://www.antikvarium.hu/konyv/borbas-istvan-uj-tekercsek-39640-0"
+      },
+      {
+        "name": "KYR-VÉRŰ",
+        "image": "kyr-veru.png",
+        "subtitle": "Kyr felmenők: emberi származás, nem új faj",
+        "intro": "A kyr-vérű megnevezés emberi leszármazásra és a letűnt Kyria emlékezetére utal, nem egy önálló nem emberi fajra. Az ősi kyr kultúra a toroni elit hagyományaiban különösen hangsúlyos, de a „toroni” és a „kyr-vérű” szavak nem felcserélhetők. Egy család őrizhet ősi neveket, nyelvi emlékeket vagy politikai igényeket anélkül, hogy bármilyen különleges játéktechnikai előnyt automatikusan kapna.",
+        "facts": [
+          [
+            "Státusz",
+            "Emberi származási-kulturális jelző."
+          ],
+          [
+            "Ősi kötődés",
+            "Kyria és későbbi toroni hagyományok."
+          ],
+          [
+            "Játékszerep",
+            "Külön választható „fajként” csak adott kiegészítő/háziszabály szerint."
+          ],
+          [
+            "Eltérés",
+            "Nem azonos a történelmi kyr néppel vagy Toron teljes lakosságával."
+          ]
+        ],
+        "adventurer": "Kyr-vérű hősnek öröklött eskü, családi nemesi vita vagy elfeledett kyr irat adhat hátteret. Nem adnám meg automatikusan az előnyöket, amelyeket egy adott verseny- vagy háziszabály csak külön engedélyez.",
+        "extra": {
+          "Történelmi háttér": "Kyria birodalmi öröksége a hetedkor politikai és mágikus gondolkodásában is tovább él.",
+          "Toron": "Toron több kyr eredetű hagyomány őrzője; állampolgárai nem mind kyr származásúak.",
+          "Karakteralkotás": "A „kyr-vérű” külön játékosfaji vagy származási opció használata szabályrendszertől függ.",
+          "Félreértés": "A kyr mint nép a Népek menüben is szerepel, a származási címke viszont más szempontot jelöl.",
+          "Forráshatár": "Önálló ETK alapfajként nem tüntetjük fel; kiegészítő/háziszabály külön engedélyezheti.",
+          "Kalandötlet": "Egy régi kyr pecsét hordozóját jogos örökösnek ismerik el olyan körben, amelyről sosem hallott."
+        },
+        "caption": "A letűnt birodalom öröksége",
+        "kind": "SZÁRMAZÁS · SZABÁLYFÜGGŐ",
+        "source": "Summarium – Kyria és Toron; különböző házi/versenyszabályok",
+        "signature": "Kyr-vérű: fontos származási örökség, de nem bizonyított, hogy az ETK önálló alapfajaként kezelné.",
+        "details": {
+          "Világbeli sajátosság": "A Kyria-utódvilág öröksége összefonódhat a toroni hierarchiával, de nem csak Toron alattvalói lehetnek kyr-vérűek.",
+          "Kalandötlet": "Egy ősi családi jelvény megnyit egy lezárt archívumot – és veszélyes örökösödési vitát."
+        },
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      }
+    ]
+  },
+  "peoples": {
+    "title": "NÉPEK ÉS KULTÚRKÖRÖK",
+    "entries": [
+      {
+        "name": "ERV",
+        "image": "erv.png",
+        "subtitle": "Erevín utódfejedelemségeinek népe",
+        "intro": "Az ervek Észak-Ynev egyik legjelentősebb embernépét alkotják. Történelmüket Erevín széthullása, az abból kialakuló fejedelemségek — Erigow, Eren, Haonwell és Gianag —, valamint az északi háborúk és szövetségek alakították. Az erv lakóhely, rang és politikai hűség szerint nagyon különböző életet élhet: egy városi polgár, határvidéki harcos és udvari nemes más feladatokat és kötelezettségeket kap. Az erv tehát népnév, nem minden észak-ynevi ember általános neve.",
+        "facts": [
+          [
+            "Térség",
+            "Erevín öröksége: Erigow, Eren, Haonwell, Gianag."
+          ],
+          [
+            "Történelem",
+            "Utódfejedelemségek és az Északi Szövetség kapcsolatai."
+          ],
+          [
+            "Társadalom",
+            "Városi polgárság, udvari réteg, lovagi-hadi hagyomány."
+          ],
+          [
+            "Besorolás",
+            "Embernép; nem külön játszható fantasy faj."
+          ]
+        ],
+        "adventurer": "Erv kalandozónál a szülőfejedelemség, a régi családi eskü és az északi hadjáratok emléke határozhatja meg a karakter döntéseit.",
+        "extra": {
+          "Erevín": "Az ősi erv politikai egység szétesésével több fejedelemség jött létre.",
+          "Utódállamok": "Erigow, Eren, Haonwell és Gianag egymástól különböző politikai környezetek.",
+          "Szomszédok": "A dwoonokkal, törpékkel és más északi államokkal változó szövetségek és konfliktusok jellemzők.",
+          "Nyelv": "Az erv nyelvi-kulturális háttér nem azonos a teljes Északi Szövetséggel.",
+          "Pontosítás": "Az „erv” népnév; az „erigowi” földrajzi-politikai kötődés is lehet.",
+          "Kalandötlet": "Egy családi címer a négy utódfejedelemségben négy eltérő jogigényt támaszt."
+        },
+        "caption": "Az északi emberi királyságok",
+        "kind": "EMBERNÉP · ÉSZAK-YNEV",
+        "source": "Északfölde: Erevín; Summarium – Északi Szövetség",
+        "signature": "Az erv múlt nem egyetlen királyság története: Erevín felbomlása több utódállam sorsát indította el.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "DWOON",
+        "image": "dwoon.png",
+        "subtitle": "Dwyll naplovagjai és Ranil hite",
+        "intro": "A dwoonok a Dwyll Unió meghatározó embernépe. Történelmüket a hagyomány szerint a Naphonból való érkezés és Ranil, a Napisten vezetése határozza meg. A Dwyll Unió politikájában a lovagrendek és Ranil vallási intézményei különösen nagy súllyal szerepelnek. A dwoon önazonosság ezért egyszerre népi, vallási és állami kérdés: más északi népektől nem csupán öltözködésük, hanem történelmi emlékezetük és intézményeik is megkülönböztetik őket.",
+        "facts": [
+          [
+            "Haza",
+            "Dwyll Unió; fontos város: Davalon."
+          ],
+          [
+            "Hit",
+            "Ranil, a Napisten kultusza."
+          ],
+          [
+            "Társadalom",
+            "Naplovagok, lovagrendek és vallási hatalom."
+          ],
+          [
+            "Szomszédság",
+            "Északi Szövetség, változó politikai viszonyok."
+          ]
+        ],
+        "adventurer": "Dwoon kalandozónál különösen erős motiváció lehet egy lovagrendi eskü, a hit védelme vagy éppen az, amikor a vallási kötelesség konfliktusba kerül a személyes becsülettel.",
+        "extra": {
+          "Haza": "A Dwyll Unió dwoon többségű, vallási intézményekkel átszőtt állam.",
+          "Ranil": "Ranil hite megkülönböztető vallási és politikai erő.",
+          "Lovagrendek": "A rendek történelmi szerepe az ország kormányzásában is jelentős.",
+          "Eredetmítosz": "A Naphonból való út vallási hagyomány; történelmi bizonyítottságát külön kell kezelni.",
+          "Pontosítás": "Nem minden dwoon paplovag, és Dwyllben sem kizárólag dwoonok élnek.",
+          "Kalandötlet": "Egy naplovag küldetését a rendje parancsa és egy korábbi esküje ellentétes irányba húzza."
+        },
+        "caption": "Dwyll öröksége",
+        "kind": "EMBERNÉP · DWYLL UNIÓ",
+        "source": "Summarium – Észak-Ynev; Dwyll Unió világismertetők",
+        "signature": "Dwyll világa a napvallás, a lovagrendek és az államhatalom szoros összefonódásán alapul.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "ILANORI",
+        "image": "ilanori.png",
+        "subtitle": "Az északi kultúrák egyik önálló népi öröksége",
+        "intro": "Az ilanori a klasszikus Ynev-anyagokban szereplő északi népi-kulturális megnevezés. Nem szabad az erv, a dwoon vagy általában minden észak-ynevi ember szinonimájaként használni. Az ilanori nép saját hagyományokkal és helyi kötődésekkel rendelkezik, de a közismert összefoglaló forrásokból kevesebb biztos részlet áll rendelkezésre róla, mint az erv vagy dwoon történelemről. Ezért itt a különálló identitást hangsúlyozzuk, nem részletezés nélküli találgatásokat.",
+        "facts": [
+          [
+            "Térség",
+            "Észak-Ynev ilanori közösségei."
+          ],
+          [
+            "Besorolás",
+            "Emberi népi-kulturális származás."
+          ],
+          [
+            "Kapcsolatok",
+            "Északi államok, kereskedelmi és családi kötődések."
+          ],
+          [
+            "Forráshatár",
+            "A részletes népszokásokat külön forráshoz kell kötni."
+          ]
+        ],
+        "adventurer": "Ilanori karakterhez a család, a szülőhely és a helyi politikai kapcsolatok adnak megbízható hátteret. A forrás nélkül kitalált, „ősi ilanori” szertartásokat nem állítanám be kánonként.",
+        "extra": {
+          "Azonosítás": "Önálló északi embernépi elnevezés.",
+          "Kultúra": "A származás társadalmi és nyelvi háttér, nem faji szabálymódosító.",
+          "Földrajz": "Észak-Ynev összetett államvilágában helyezhető el.",
+          "Forráshatár": "Nem tulajdonítunk neki forrás nélküli jellegzetes ruhát, vallást vagy eredetmítoszt.",
+          "Pontosítás": "Az egyes északi országok lakosai nem cserélhetők fel népnevük alapján.",
+          "Kalandötlet": "Egy határvidéki illetőségért folyó vita a család több nemzedékének dokumentumait követeli."
+        },
+        "caption": "Az északi népi örökség",
+        "kind": "EMBERNÉP · ÉSZAK-YNEV",
+        "source": "Klasszikus Ynev-népnevek; konkrét részletek forrásonként ellenőrzendők",
+        "signature": "Az ilanori saját népnév, nem az erv vagy dwoon új elnevezése.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "KYR",
+        "image": "kyr.png",
+        "subtitle": "Kyria hanyatló, de tovább élő birodalmi öröksége",
+        "intro": "A kyr nép az ősi Kyria birodalmának hordozója volt; kultúrájuk Ynev későbbi történelmében sem tűnt el. A toroni társadalom különösen erősen őrzi a kyr birodalmi és nemesi hagyományokat, de a toroni alattvaló nem szükségszerűen kyr származású. A kyr hitvilág egykori istenségei, a nyelv, a mágia és a politikai legitimáció kérdései ma is tovább élnek. A kyr embernépi-kulturális örökséget külön kell választani a „kyr-vérű” szerepjátékos származási címkétől.",
+        "facts": [
+          [
+            "Őshaza",
+            "Ősi Kyria."
+          ],
+          [
+            "Utóhatás",
+            "Toron politikai, nemesi és kulturális rendje."
+          ],
+          [
+            "Hitvilág",
+            "Tharr, Sogron, Morgena és a régi kyr hagyományok."
+          ],
+          [
+            "Besorolás",
+            "Történelmi nép/kultúra; nem új nem-emberi faj."
+          ]
+        ],
+        "adventurer": "Kyr eredetű hős számára egy ősi rangigény, ereklye vagy mágikus tanítás egyszerre lehet kiváltság és veszély. A toroni státuszt, az öröklött családi helyzetet és a tényleges származást külön érdemes meghatározni.",
+        "extra": {
+          "Birodalom": "Kyria a kontinens történelmének meghatározó ősi hatalma volt.",
+          "Toron": "A kyr eredetű hagyományok Toron társadalmi rendjében és nemesi világában tovább élnek.",
+          "Vallás": "A kyr istenek kultuszai a későbbi korokban eltérően maradtak fenn.",
+          "Mágia": "A kyr szellemi örökség nem azonos minden modern kyr származású ember tényleges mágikus tudásával.",
+          "Pontosítás": "A toroni állampolgárság, a kyr történelmi eredet és a szabályfüggő kyr-vérű karakteropció eltérő fogalmak.",
+          "Kalandötlet": "Egy régi kyr felirat egy toroni nemesi ház öröklési rendjét kérdőjelezi meg."
+        },
+        "caption": "Az elveszett Kyria emlékezete",
+        "kind": "TÖRTÉNELMI EMBERNÉP",
+        "source": "Summarium – Kyria, Toron, Kyr istencsalád",
+        "signature": "Kyria már nem uralkodik, de kulturális öröksége Toronban és azon túl is hat.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "ASZISZ",
+        "image": "aszisz.png",
+        "subtitle": "Abaszisz tengermelléki, arszíl örökségű népe",
+        "intro": "Az asziszok Abaszisz meghatározó embernépei közé tartoznak. A későbbi Ynev embernépei című világleírás szerint az arszíl eredetű obsz vérvonal és a helyi közösségek találkozásából formálódtak a Quiron-tenger nyugati partvidékén. Jelenlétük nem áll meg Abaszisz határainál: a tengeri kereskedelem, a politikai kapcsolatok és a part menti vándorlás más vidékeken is nyomot hagyott. Az aszisz népnév ezért nem ugyanaz, mint egy állam polgárának általános megnevezése.",
+        "facts": [
+          [
+            "Haza",
+            "Abaszisz és a Quiron-tenger nyugati partvidéke."
+          ],
+          [
+            "Örökség",
+            "Arszíl eredetű obsz és helyi népesség találkozása."
+          ],
+          [
+            "Gazdaság",
+            "Tengeri utak, városi kereskedelem, kikötők."
+          ],
+          [
+            "Besorolás",
+            "Embernép, nem önálló fantasy faj."
+          ]
+        ],
+        "adventurer": "Aszisz karakternek kereskedőház, tengeri út, városi patrónus vagy családi kötelezettség adhat hiteles hátteret; nem szükséges mindegyik asziszot kalmárként vagy hajósként játszani.",
+        "extra": {
+          "Eredet": "Az arszíl eredetű obsz vérvonal és helyi közösségek keveredéséből formálódott.",
+          "Elterjedés": "Abasziszon kívül a déli partvidék több közösségében is élnek.",
+          "Világ": "A kereskedelem és kikötők meghatározzák politikai kapcsolataik egyik fontos részét.",
+          "Megkülönböztetés": "Az aszisz nem azonos minden abasziszi lakossal.",
+          "Forrásréteg": "A részletes népi eredet a későbbi M*20 világleíró szemelvényből származik.",
+          "Kalandötlet": "Egy hajó rakománya a tulajdonosi pecsétek alapján négy különböző városban négy családnak járna."
+        },
+        "caption": "Abaszisz városainak világa",
+        "kind": "EMBERNÉP · ABASZISZ",
+        "source": "Ynev embernépei (M*20-szemelvény) – Aszisz; Summarium – Abaszisz",
+        "signature": "Az aszisz eredet tengermelléki és arszíl néptörténeti kapcsolat, nem egyszerű abasziszi állampolgárság.",
+        "sourceUrl": "https://www.magus.hu/Content/Uploads/Doc/ynev-embernepei-magus-hu-reszlet.pdf"
+      },
+      {
+        "name": "DZSAD",
+        "image": "dzsad.png",
+        "subtitle": "Városállamok, oázisok és régi kereskedelmi utak",
+        "intro": "A dzsadok az Ibara és az ahhoz kapcsolódó államalakulatok egyik meghatározó embernépe. Világukat nemcsak a sivatag és a karavánok határozzák meg: az oázisvárosok, uralkodóházak, vallási központok és kereskedelmi érdekek egymással versengő társadalmat alkotnak. Történelmük érintkezik az ősi amund civilizáció és a dzsennek örökségével, de a dzsad embernép mindkettőtől különbözik. Nem minden dzsad egyazon város törvényei szerint él.",
+        "facts": [
+          [
+            "Térség",
+            "Ibara és a dzsad államalakulatok."
+          ],
+          [
+            "Települések",
+            "Oázisvárosok, kereskedelmi központok, karavánutak."
+          ],
+          [
+            "Hitvilág",
+            "Dzsad vallási hagyományok; Dzsah, Doldzsah, Galradzsa kultuszai."
+          ],
+          [
+            "Fogalom",
+            "Embernép, nem dzsenn vagy amund faj."
+          ]
+        ],
+        "adventurer": "Dzsad karakter hátteréhez válassz konkrét várost, családot és vallási közösséget. Így a szereplő nem általános „sivatagi kereskedő”, hanem helyi kötődésekkel rendelkező ynevi ember lesz.",
+        "extra": {
+          "Történelem": "Az Ibara népei különböző korszakokban amund, dzsenn és emberi hatalmakkal kerültek kapcsolatba.",
+          "Gazdaság": "Karavánok, helyi piacok és az oázisok feletti ellenőrzés alapvető lehet.",
+          "Hitvilág": "Dzsah, Doldzsah és Galradzsa kultuszai sajátos vallási hátteret adnak.",
+          "Jogi világ": "A dzsad államalakulatok szokásai és törvényei eltérhetnek egymástól.",
+          "Pontosítás": "A dzsad embernép nem egyenlő a dzsenn fajjal vagy az ősi amundokkal.",
+          "Kalandötlet": "Egy karaván iratain ugyanazt az árut két különböző oázisváros is lefoglalta."
+        },
+        "caption": "Az Ibara kereskedővárosai",
+        "kind": "EMBERNÉP · IBARA",
+        "source": "Summarium – Dzsad államalakulatok; Második Törvénykönyv – Dzsad-pap",
+        "signature": "A dzsad világ nem egységes homoktenger: különálló városok, politikai érdekek és vallási hagyományok hálózata.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "GÓR",
+        "image": "gor.png",
+        "subtitle": "Gorvik népe Amanovik országában",
+        "intro": "A górok Gorvik meghatározó embernépét alkotják. A Ynev embernépei szemelvény a berrán, lakún és kadras származási hagyományok történelmi keveredésével magyarázza kialakulásukat. Gorvik tartományi világa, családi-hűségi kapcsolatai és Ranagol vallásának befolyása önálló hátteret ad nekik. A gór származás több annál, mint hogy valaki Gorvikban született: népi eredet, míg a gorviki földrajzi-politikai jelző is lehet.",
+        "facts": [
+          [
+            "Haza",
+            "Gorvik; a górok másutt is élhetnek."
+          ],
+          [
+            "Népkeveredés",
+            "Berrán, lakún, kadras örökség a későbbi forrás szerint."
+          ],
+          [
+            "Társadalom",
+            "Tartományok, nemesi és családi hűségek."
+          ],
+          [
+            "Hit",
+            "Ranagol kultuszának jelentős történelmi hatása."
+          ]
+        ],
+        "adventurer": "Gór kalandozónál a patrónus, a család és a tartományi politika hiteles szerepjátékos motiváció. A fejvadász jellegzetes, de nem minden gór tartozik ilyen kasztba.",
+        "extra": {
+          "Eredet": "A későbbi világanyag berrán, lakún és kadras elemekből származtatja.",
+          "Vallás": "Ranagol befolyása társadalmi és politikai jelentőségű.",
+          "Társadalom": "A tartományi és családi hűségek a karakter múltjában is erősek lehetnek.",
+          "Elterjedés": "A népi örökség Gorvikon kívül más vidéki közösségekben is jelen lehet.",
+          "Forrásréteg": "A részletes népkeveredés a M*20 szemelvényéből ismert.",
+          "Kalandötlet": "Egy vérségi megállapodás felbontása egy tartomány több családját sodorja háborúba."
+        },
+        "caption": "Gorvik árnyékai",
+        "kind": "EMBERNÉP · GORVIK",
+        "source": "Ynev embernépei (M*20-szemelvény) – Gór; Summarium – Gorvik",
+        "signature": "A „gór” népnév; a „gorviki” államhoz kötődő ember ennél tágabb fogalom.",
+        "sourceUrl": "https://www.magus.hu/Content/Uploads/Doc/ynev-embernepei-magus-hu-reszlet.pdf"
+      },
+      {
+        "name": "GODONI",
+        "image": "godoni.png",
+        "subtitle": "Egy elveszett birodalom történelmi öröksége",
+        "intro": "A godoni megnevezés az ősi Godon civilizációjához kapcsolódó történelmi eredetet jelöli. A birodalom szellemi, mágikus és politikai hagyatéka a későbbi déli kultúrákra is hatott; egyes pyarroni és shadoni hagyományok értelmezéséhez is fontos. A hetedkori Yneven azonban nem minden déli embert lehet „godoninak” nevezni, és Godont nem szabad jelenkori, egységes államként bemutatni. Ez az adatlap történelmi közösség, nem fajleírás.",
+        "facts": [
+          [
+            "Korszak",
+            "Ynev korábbi történelmi birodalmai."
+          ],
+          [
+            "Örökség",
+            "Mágikus, szellemi és kulturális hagyaték."
+          ],
+          [
+            "Utókor",
+            "Későbbi déli államok emlékezete és hagyományai."
+          ],
+          [
+            "Besorolás",
+            "Történelmi identitás, nem jelenkori állampolgárság."
+          ]
+        ],
+        "adventurer": "Godoni eredetű karakter esetében egy családi krónika, régészeti emlék vagy régi mágikus szöveg lehet motiváció. A pontos kor és családi háttér tisztázása nélkül a megnevezés túl általános.",
+        "extra": {
+          "Történelem": "Godon a mai déli államalakulatok előtti jelentős hatalom volt.",
+          "Mágia": "A névhez ősi szellemi és mágikus hagyományok kötődnek.",
+          "Utóhatás": "A későbbi birodalmak és államok eltérő módon őrizték a múltat.",
+          "Pontosítás": "A godoni nem a mai Pyarron, Shadon vagy Krán összes lakójának közös népneve.",
+          "Időrend": "Az egykori godoni civilizáció bemutatásához korszakot kell rendelni.",
+          "Kalandötlet": "Egy romból előkerült okirat ősi jogot biztosít olyan helyen, ahol már új törvények uralkodnak."
+        },
+        "caption": "Az elveszett Godon öröksége",
+        "kind": "TÖRTÉNELMI KULTÚRA",
+        "source": "Summarium – A múlt birodalmai: Godon",
+        "signature": "Godon történelmi civilizáció: az öröksége továbbélhet, de ma nem azonos minden dél-ynevi emberrel.",
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "KADRAS",
+        "image": "kadras.png",
+        "subtitle": "A Kráni Gyűrű különleges embernépi öröksége",
+        "intro": "A kadrasok a Kráni Gyűrű vidékéhez kapcsolódó, halmi és pusztai nomád ősöktől eredeztetett embernép. A későbbi Ynev embernépei szöveg szerint egyes közösségeik rendkívüli mozgékonysága és kitartása mögött tudatos, több nemzedéken át zajló fajnemesítés és mágikus beavatkozás húzódhat meg. A kadras népesség története Gorvik kialakulásához is kötődik. Fontos azonban, hogy a kadras névvel nem írható le Krán teljes emberi lakossága.",
+        "facts": [
+          [
+            "Haza",
+            "Kráni Gyűrű, hegyi és pusztai közösségek."
+          ],
+          [
+            "Eredet",
+            "Nomád ősök és későbbi kráni környezet."
+          ],
+          [
+            "Sajátosság",
+            "Későbbi forrás szerint fajnemesítés és mágikus alakítás."
+          ],
+          [
+            "Kapcsolat",
+            "Gorvik gór népességének egyik eredetvonala."
+          ]
+        ],
+        "adventurer": "Kadras karaktert nem pusztán a „szuperemberi ügyesség” tesz hitelessé: fontosabb, hogyan illeszkedik helyi közösségébe, és milyen társadalmi következményei vannak eredetének.",
+        "extra": {
+          "Földrajz": "A Kráni Gyűrű hegységei és környező területei.",
+          "Származás": "Halmi és pusztai nomád ősöktől eredő embernépi örökség.",
+          "Mágikus múlt": "A kivételes mozgás és kitartás egyes jellemzőit tervszerű nemesítéshez kötik.",
+          "Gorvik": "A kadras eredet a górok kialakulásának egyik összetevőjeként szerepel.",
+          "Forrásréteg": "Ez a részletezés a M*20 szemelvényéből, nem közvetlenül az ETK-ból származik.",
+          "Kalandötlet": "Egy kadras család régi, veszélyes kísérletekre utaló feljegyzést talál."
+        },
+        "caption": "A Kráni Gyűrű embernépei",
+        "kind": "EMBERNÉP · KRÁNI GYŰRŰ",
+        "source": "Ynev embernépei (M*20-szemelvény) – Kadras, Gór",
+        "signature": "A kadras kivételes adottságairól a későbbi világanyag konkrét mágikus-történelmi magyarázatot is ad.",
+        "sourceUrl": "https://www.magus.hu/Content/Uploads/Doc/ynev-embernepei-magus-hu-reszlet.pdf"
+      },
+      {
+        "name": "RAVÚN",
+        "image": "ravun.png",
+        "subtitle": "Rowon kereskedőházai és a zsoldoskompániák",
+        "intro": "A ravúnok Dél-Quironeia anterrai partvidékének meghatározó embernépei. A későbbi Ynev embernépei ismertető lupári és arszíl eredetű obsz vérvonalak találkozásából származtatja őket. A tengeri kereskedelem mellett földművelésük, fegyvergyártásuk és a kereskedőházak támogatásával létrejött harci testvériségek is jelentősek. A ravún zsoldoskompániák hagyománya így konkrét történelmi sajátosság, nem tetszőleges „vándorharcos” jelző.",
+        "facts": [
+          [
+            "Haza",
+            "Dél-Quironeia anterrai partvidéke."
+          ],
+          [
+            "Központ",
+            "Rowon és környéke."
+          ],
+          [
+            "Örökség",
+            "Lupári és arszíl-obsz származási összetevők."
+          ],
+          [
+            "Hírnév",
+            "Kereskedőházi zsoldoskompániák."
+          ]
+        ],
+        "adventurer": "Ravún karakter lehet kereskedőházi ügynök, veterán, hajós vagy földműves család sarja. A zsoldosközösséghez fűződő hűség különösen erős történetet adhat.",
+        "extra": {
+          "Kereskedelem": "A kereskedőházak a szárazföldi és tengeri kapcsolatokat egyaránt kihasználták.",
+          "Katonaság": "A fegyvergyártás és a kereskedőházak fegyveres testvériségei különleges szerephez jutottak.",
+          "Rowon": "A történelmi ravún központok egyik jelentős városa.",
+          "Eredet": "Lupári és arszíl eredetű obsz hatásokat egyesítő népesség.",
+          "Forrásréteg": "A részletek a M*20 világleíró szemelvényéből ismertek.",
+          "Kalandötlet": "Egy zsoldoskompánia zászlaja megjelenik egy olyan város ostrománál, ahol hivatalosan nem is járt."
+        },
+        "caption": "Dél-Quironeia népi öröksége",
+        "kind": "EMBERNÉP · DÉL-QUIRONEIA",
+        "source": "Ynev embernépei (M*20-szemelvény) – Ravún",
+        "signature": "A ravún világ egyik emblematikus találmánya: az árucikké váló, szervezett zsoldoskompánia.",
+        "sourceUrl": "https://www.magus.hu/Content/Uploads/Doc/ynev-embernepei-magus-hu-reszlet.pdf"
+      },
+      {
+        "name": "KORG",
+        "image": "korg.png",
+        "subtitle": "Északi vándorok és az arszíl kézbeszéd öröksége",
+        "intro": "A korgok tisztázatlan eredetű északi vándornép, amely a Quiron-tenger medencéjébe régi időkben érkezett. A későbbi Ynev embernépei a Namenda-félsziget hegyvidékét is fontos szállásterületükként említi, de közösségeik sokfelé szétszóródtak. Egyik különös kulturális emlékük az ősi arszíl gesztusbeszéd egyes mozdulatainak továbbélése. Ez a hagyomány nem jelenti azt, hogy minden korg azonos nyelvet, vallást vagy életmódot követ.",
+        "facts": [
+          [
+            "Térség",
+            "Északi és Quiron-tenger menti vándorútvonalak."
+          ],
+          [
+            "Szállásterület",
+            "Namenda-félsziget és több távoli közösség."
+          ],
+          [
+            "Nyelvi örökség",
+            "Az arszíl gesztusbeszéd fennmaradt fordulatai."
+          ],
+          [
+            "Besorolás",
+            "Emberi vándornép, nem általános barbár kaszt."
+          ]
+        ],
+        "adventurer": "Korg karakternek az úton levő közösség, ősi szokás és a kívülállókkal való kapcsolat adhat hiteles motivációt. Érdemes megkülönböztetni a konkrét népet az általános „északi barbár” sztereotípiától.",
+        "extra": {
+          "Történelem": "Eredetük bizonytalan; régóta jelen vannak a Quiron-tenger medencéjében.",
+          "Vándorlás": "Közösségeik Északfölde távol eső részein is megjelennek.",
+          "Jellegzetesség": "Az ősi arszíl nyelv mozdulatainak egy része fennmaradt néhány korg csoportban.",
+          "Különbség": "Nem valamennyi északi barbár vagy nomád közös neve.",
+          "Forrásréteg": "Az arszíl nyelvi kapcsolatot a későbbi M*20 szöveg tárgyalja.",
+          "Kalandötlet": "Egy korg követ gesztusa régi szerződést idéz fel, amit a jelenlévők többsége nem ismer fel."
+        },
+        "caption": "Az északi vándorok útja",
+        "kind": "EMBERNÉP · ÉSZAKI VÁNDOROK",
+        "source": "Ynev embernépei (M*20-szemelvény) – Korg",
+        "signature": "A korgok egyik legérdekesebb öröksége az arszíl beszéd kézjeleinek továbbélése.",
+        "sourceUrl": "https://www.magus.hu/Content/Uploads/Doc/ynev-embernepei-magus-hu-reszlet.pdf"
+      },
+      {
+        "name": "NIAREI",
+        "image": "niarei.png",
+        "subtitle": "A távoli keleti birodalom kulturális világa",
+        "intro": "A „niarei” ebben az ismertetőben a Niare birodalmához kötődő történelmi és kulturális hátteret jelenti. A távoli keleti udvari világ, a vallási-bölcseleti hagyományok, a rangrend és a szellemi iskolák gazdagabbak annál, mint amit egyetlen közös népnévvel le lehet írni. Niare jelentősége Enoszuke történetének megértésében is megmutatkozik. A niarei származást ezért itt nem tekintjük külön biológiai fajnak, és nem feltételezzük, hogy minden birodalmi lakos azonos eredetű.",
+        "facts": [
+          [
+            "Térség",
+            "Kelet-Ynev, Niare."
+          ],
+          [
+            "Műveltség",
+            "Udvari rend, vallási és bölcseleti hagyományok."
+          ],
+          [
+            "Történelmi kapcsolat",
+            "Enoszuke kialakulásának egyik előzménye."
+          ],
+          [
+            "Besorolás",
+            "Földrajzi-kulturális identitás, nem új faj."
+          ]
+        ],
+        "adventurer": "Niarei eredetű karakternek egy udvari küldetés, tanítói kapcsolat vagy a szülőföldtől való elszakadás adhat történetet. A helyi társadalmi rangokat ne cseréljük fel automatikusan más keleti kultúrákéval.",
+        "extra": {
+          "Udvar": "Az uralkodói világban a rang és a szolgálat fontos lehet.",
+          "Hagyomány": "A keleti iskolák és vallási rendszerek nem azonosak a pyarroni hitvilággal.",
+          "Enoszuke": "Az önálló enoszukei kultúra történeti előzményei Niaréhoz vezetnek.",
+          "Nép és állam": "A niarei megnevezés nem bizonyít egységes vérségi származást minden lakónál.",
+          "Óvatosság": "Az európai olvasó számára ismert „kínai jelleg” csak képi inspiráció, nem pontos ynevi forrásadat.",
+          "Kalandötlet": "Egy niarei udvari okirat a távoli Enoszukén vitatott jogot alapozna meg."
+        },
+        "caption": "Niare távoli udvarai",
+        "kind": "KULTÚRKÖR · KELET-YNEV",
+        "source": "Keleti Szél; Enoszuke világanyaga; Ynev Könyve",
+        "signature": "Niare saját keleti államvilág, nem általános „keleti emberfaj”.",
+        "details": {
+          "Jellegzetes kapocs": "Kelet-Ynev, udvari hagyományok, Enoszuke előtörténete.",
+          "Kalandötlet": "Egy régi száműzetési okirat két távoli udvar diplomáciai ügyévé válik."
+        },
+        "sourceUrl": "https://www.regikonyvek.hu/kiadas/m-a-g-u-s-avagy-a-kalandorok-kronikai-1-1-1996-valhalla-paholy"
+      },
+      {
+        "name": "ENOSZUKEI",
+        "image": "enoszukei.png",
+        "subtitle": "A Tennő udvara és egy önálló szigetkultúra",
+        "intro": "Enoszuke Ynev keleti szigetvilágának önálló történelmi kultúrája. Hagyománya a Niaréból eltávozott Enogai Watan és követői történetéhez kötődik; a későbbi császári rend élén a Tennő áll. A családi házak, udvari kötelességek, fegyveres iskolák és saját időszámítási korszakok meghatározó szerepet kapnak benne. Az enoszukei tehát nem más néven emlegetett niarei és nem önálló fantasy faj: a szigetországban kialakult, önálló kulturális identitás.",
+        "facts": [
+          [
+            "Térség",
+            "Enoszuke szigetvilága."
+          ],
+          [
+            "Uralkodó",
+            "A Tennő címet viselő császár."
+          ],
+          [
+            "Történelmi eredet",
+            "Niaréhez kapcsolódó kivándorlás és önálló fejlődés."
+          ],
+          [
+            "Hagyomány",
+            "Udvari házak, hadi iskolák, korszakos időszámítás."
+          ]
+        ],
+        "adventurer": "Enoszukei karakterhez a házhoz tartozás, tanító–tanítvány viszony, becsület vagy udvari szolgálat adhat indítékot. A kardművészeti hagyomány lehet jellegzetes, de nem minden enoszukei kardművész.",
+        "extra": {
+          "Eredet": "Az Enogai Watanhoz kötött hagyomány Niaréból indítja a szigetország történetét.",
+          "Állam": "A Tennő uralma alatt saját császári intézmények fejlődtek ki.",
+          "Kultúra": "A házak rangja és az udvari becsület szerepet játszik.",
+          "Harcművészet": "A kardművészeti és más fegyveres tanítások önálló hagyományokat alkotnak.",
+          "Időszámítás": "A korszaknevek az enoszukei történelmi emlékezet részei.",
+          "Pontosítás": "Niarei eredet és enoszukei kulturális identitás nem ugyanaz.",
+          "Kalandötlet": "Egy régi udvari levél veszélyes bizonyítékot ad egy száműzött ház kezébe."
+        },
+        "caption": "A Tennő udvara",
+        "kind": "KULTÚRKÖR · KELET-YNEV",
+        "source": "Enoszuke világkönyv (2002); keleti Ynev-világleírások",
+        "signature": "Enoszuke a niarei előzményekből saját udvarral, házakkal és hagyományokkal rendelkező ország lett.",
+        "details": {
+          "Jellegzetes kapocs": "Enogai Watan, a Tennő címe és az Ezüstlegyező-háborúk.",
+          "Kalandötlet": "Egy hűbéri ház követe évtizedekkel korábbi udvari árulás bizonyítékával érkezik."
+        },
+        "sourceUrl": "https://magus.fandom.com/hu/wiki/Enoszuke"
+      }
+    ]
+  }
+};
+
+/* KÉPEK:
+   images/fajok/ember.png stb.
+   A régi meglévő képeket változatlanul használhatod.
+   Az új neveknél azonos nevű PNG szükséges.
+*/
+
+const $=id=>document.getElementById(id);
+const introView=$("introView");
+const detailView=$("detailView");
+const navigationArea=$("navigationArea");
+const categorySelector=$("categorySelector");
+const raceSelector=$("raceSelector");
+const raceImage=$("raceImage");
+const imageFallback=$("imageFallback");
+const codex=$("codex");
+const music=$("bgMusic");
+const musicButton=$("musicButton");
+
+let currentCategory="races";
+let currentIndex=0;
+let switchToken=0;
+
+function getCurrentEntry(){
+ return raceData[currentCategory].entries[currentIndex];
+}
+
+function openCategory(category){
+ currentCategory=category;
+ currentIndex=0;
+ introView.classList.add("hidden");
+ detailView.classList.add("active");
+ navigationArea.classList.remove("hidden");
+ $("backButton").textContent="← VISSZA";
+ buildNavigation();
+ showCurrentEntry(false);
+ startMusic();
+}
+
+document.querySelectorAll(".explanationCard").forEach(button=>{
+ button.addEventListener("click",()=>openCategory(button.dataset.category));
+});
+
+function buildNavigation(){
+ categorySelector.innerHTML="";
+ raceSelector.innerHTML="";
+
+ for(const [key,data] of Object.entries(raceData)){
+  const button=document.createElement("button");
+  button.className="categoryButton"+(key===currentCategory?" active":"");
+  button.textContent=data.title;
+  button.addEventListener("click",()=>{
+   if(currentCategory===key)return;
+   currentCategory=key;
+   currentIndex=0;
+   buildNavigation();
+   showCurrentEntry();
+  });
+  categorySelector.appendChild(button);
+ }
+
+ raceData[currentCategory].entries.forEach((item,index)=>{
+  const button=document.createElement("button");
+  button.className="raceButton"+(index===currentIndex?" active":"");
+  button.textContent=item.name;
+  button.addEventListener("click",()=>{
+   if(index===currentIndex)return;
+   currentIndex=index;
+   updateActiveButtons();
+   showCurrentEntry();
+  });
+  raceSelector.appendChild(button);
+ });
+ raceSelector.scrollTop=0;
+ requestAnimationFrame(updateNavigationSpace);
+}
+
+
+/* A fix alsó menü tényleges magasságához igazított tartalom. */
+function updateNavigationSpace(){
+ if(navigationArea.classList.contains("hidden"))return;
+ const height=Math.ceil(navigationArea.getBoundingClientRect().height);
+ document.documentElement.style.setProperty("--nav-space",Math.max(154,height+44)+"px");
+}
+if(typeof ResizeObserver!=="undefined"){
+ new ResizeObserver(updateNavigationSpace).observe(navigationArea);
+}
+window.addEventListener("resize",updateNavigationSpace);
+
+function updateActiveButtons(){
+ [...raceSelector.children].forEach((button,index)=>{
+  button.classList.toggle("active",index===currentIndex);
+ });
+}
+
+function showCurrentEntry(animated=true){
+ const token=++switchToken;
+ const item=getCurrentEntry();
+
+ if(animated){
+  raceImage.classList.add("switching");
+  codex.classList.add("switching");
+ }
+
+ setTimeout(()=>{
+  if(token!==switchToken)return;
+
+  const imagePath="images/fajok/"+item.image;
+  raceImage.style.opacity="0";
+  imageFallback.classList.add("visible");
+  raceImage.src=imagePath;
+  raceImage.alt=item.name+" – M.A.G.U.S. illusztráció";
+
+  $("categoryName").textContent=raceData[currentCategory].title;
+  $("raceName").textContent=item.name;
+  $("raceSubtitle").textContent=item.subtitle;
+  $("raceIntro").textContent=item.intro;
+  $("raceKind").textContent=item.kind;
+  $("loreHighlightText").textContent=item.signature;
+  $("sourceNote").textContent=item.source;
+  const sourceAnchor=$("sourceLink");
+  sourceAnchor.hidden=!item.sourceUrl;
+  if(item.sourceUrl) sourceAnchor.href=item.sourceUrl; else sourceAnchor.removeAttribute("href");
+  $("imageFallbackText").textContent=item.name;
+
+  $("adventurerHeading").textContent=
+   currentCategory==="races"?"KALANDOZÓKÉNT":"KARAKTERHÁTTÉRKÉNT";
+  $("adventurerText").textContent=item.adventurer;
+
+  $("imageCaptionTitle").textContent=item.name;
+  $("imageCaptionText").textContent=item.caption;
+
+  const grid=$("infoGrid");
+  grid.innerHTML="";
+  item.facts.forEach(([label,value],i)=>{
+   const box=document.createElement("div");
+   box.className="infoCard";
+
+   const icon=document.createElement("div");
+   icon.className="infoIcon";
+   icon.textContent=["◈","♜","✦","⚔"][i]||"✧";
+
+   const heading=document.createElement("div");
+   heading.className="infoLabel";
+   heading.textContent=label;
+
+   const description=document.createElement("div");
+   description.className="infoText";
+   description.textContent=value;
+
+   box.append(icon,heading,description);
+   grid.appendChild(box);
+  });
+
+  const extra=$("extraContent");
+  extra.innerHTML="";
+  Object.entries(item.extra).forEach(([label,value])=>{
+   const row=document.createElement("div");
+   row.className="extraRow";
+
+   const heading=document.createElement("div");
+   heading.className="extraLabel";
+   heading.textContent=label;
+
+   const description=document.createElement("div");
+   description.className="extraText";
+   description.textContent=value;
+
+   row.append(heading,description);
+   extra.appendChild(row);
+  });
+
+  extra.classList.remove("open");
+  $("extraArrow").classList.remove("open");
+  $("infoSide").scrollTop=0;
+
+  requestAnimationFrame(()=>{
+   codex.classList.remove("switching");
+   raceImage.classList.remove("switching");
+  });
+ },animated?280:0);
+}
+
+$("extraToggle").addEventListener("click",()=>{
+ $("extraContent").classList.toggle("open");
+ $("extraArrow").classList.toggle("open");
+});
+
+/* VISSZALÉPÉS */
+$("backButton").addEventListener("click",()=>{
+ if(detailView.classList.contains("active")){
+  ++switchToken;
+  detailView.classList.remove("active");
+  navigationArea.classList.add("hidden");
+  $("extraContent").classList.remove("open");
+  $("backButton").textContent="← FŐMENÜ";
+  setTimeout(()=>introView.classList.remove("hidden"),150);
+ }else{
+  goBackToMenu();
+ }
+});
+
+/* VISSZA A KÖZPONTI FŐMENÜBE */
+function goBackToMenu(){
+ $("page").style.opacity="0";
+ const start=music.volume;
+ const duration=650;
+ const began=performance.now();
+
+ function fade(now){
+  const t=Math.min(1,(now-began)/duration);
+  music.volume=start*(1-t);
+  if(t<1)requestAnimationFrame(fade);
+  else{
+   music.pause();
+   window.location.href="index.html";
+  }
+ }
+ requestAnimationFrame(fade);
+}
+
+/* HÁTTÉRZENE */
+music.volume=.28;
+
+function startMusic(){
+ if(music.paused){
+  music.play().then(()=>{
+   musicButton.textContent="⏸";
+  }).catch(()=>{
+   musicButton.textContent="▶";
+  });
+ }
+}
+
+musicButton.addEventListener("click",()=>{
+ if(music.paused){
+  startMusic();
+ }else{
+  music.pause();
+  musicButton.textContent="▶";
+ }
+});
+
+/* Egyes böngészők csak kattintás után
+   engedélyezik az automatikus zenelejátszást. */
+startMusic();
+
+/* KÉPHIBA KEZELÉSE */
+raceImage.addEventListener("error",()=>{
+ raceImage.style.opacity="0";
+ imageFallback.classList.add("visible");
+});
+raceImage.addEventListener("load",()=>{
+ raceImage.style.opacity="1";
+ imageFallback.classList.remove("visible");
+});
+
+/* BILLENTYŰZET */
+document.addEventListener("keydown",event=>{
+ if(!detailView.classList.contains("active"))return;
+ const count=raceData[currentCategory].entries.length;
+ if(event.key==="ArrowRight"){
+  currentIndex=(currentIndex+1)%count;
+  updateActiveButtons();
+  showCurrentEntry();
+ }
+ if(event.key==="ArrowLeft"){
+  currentIndex=(currentIndex-1+count)%count;
+  updateActiveButtons();
+  showCurrentEntry();
+ }
+ if(event.key==="Escape"){
+  $("backButton").click();
+ }
+});
+</script>
+</body>
+</html>

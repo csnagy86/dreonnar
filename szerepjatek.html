@@ -1,0 +1,3994 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    M.A.G.U.S. – A szerepjáték
+</title>
+
+
+<style>
+
+
+/* =========================================================
+   ALAP
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        #050706;
+
+    color:
+        #d8c39b;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+}
+
+
+button {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+/* =========================================================
+   TELJES OLDAL
+========================================================= */
+
+#page {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        #050706;
+
+    opacity: 1;
+
+    transition:
+        opacity .7s ease;
+
+}
+
+
+/* =========================================================
+   KÜLSŐ KERET
+========================================================= */
+
+#page::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    z-index: 500;
+
+    pointer-events: none;
+
+    border:
+        1px solid
+        rgba(178,137,72,.52);
+
+    box-shadow:
+
+        inset
+        0 0 0 1px
+        rgba(39,119,95,.13),
+
+        inset
+        0 0 30px
+        rgba(0,0,0,.55);
+
+}
+
+
+#page::after {
+
+    content:
+        "✦";
+
+    position:
+        absolute;
+
+    top: -2px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index:
+        501;
+
+    color:
+        #3f9c7f;
+
+    font-size:
+        20px;
+
+    text-shadow:
+        0 0 9px
+        rgba(65,180,140,.50);
+
+    pointer-events:
+        none;
+
+}
+
+
+/* =========================================================
+   FELSŐ SÁV
+========================================================= */
+
+.topBar {
+
+    position:
+        fixed;
+
+    top:
+        22px;
+
+    left:
+        27px;
+
+    right:
+        27px;
+
+    z-index:
+        700;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.backButton {
+
+    padding:
+        11px 18px;
+
+    color:
+        #dfc693;
+
+    background:
+        rgba(4,5,4,.70);
+
+    border:
+        1px solid
+        rgba(190,145,72,.47);
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        2px;
+
+    cursor:
+        pointer;
+
+    backdrop-filter:
+        blur(7px);
+
+    transition:
+        .25s;
+
+}
+
+
+.backButton:hover {
+
+    color:
+        #f0d6a1;
+
+    border-color:
+        #e0b262;
+
+    background:
+        rgba(70,44,18,.50);
+
+    transform:
+        translateX(-3px);
+
+}
+
+
+.chapter {
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%);
+
+    color:
+        rgba(218,190,137,.86);
+
+    font-size:
+        13px;
+
+    letter-spacing:
+        4px;
+
+    text-shadow:
+        0 2px 7px
+        #000;
+
+}
+
+
+.musicPanel {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        9px 14px;
+
+    background:
+        rgba(5,5,5,.64);
+
+    border:
+        1px solid
+        rgba(180,135,65,.36);
+
+    backdrop-filter:
+        blur(7px);
+
+}
+
+
+.musicPanel span {
+
+    color:
+        #c3a874;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+#musicButton {
+
+    border:
+        0;
+
+    background:
+        transparent;
+
+    color:
+        #dfbd78;
+
+    font-size:
+        16px;
+
+    cursor:
+        pointer;
+
+}
+
+
+/* =========================================================
+   HÁTTÉR
+========================================================= */
+
+.background {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(3,5,4,.91) 0%,
+
+            rgba(3,5,4,.68) 43%,
+
+            rgba(3,5,4,.38) 71%,
+
+            rgba(3,5,4,.70) 100%
+        ),
+
+        linear-gradient(
+            0deg,
+
+            rgba(0,0,0,.72),
+
+            rgba(0,0,0,.05) 46%,
+
+            rgba(0,0,0,.34)
+        ),
+
+        url(
+            "images/szerepjatek/szerepjatek.png"
+        )
+
+        center center
+        / cover
+        no-repeat;
+
+    transform:
+        scale(1.02);
+
+    animation:
+        backgroundMove
+        20s
+        ease-in-out
+        infinite
+        alternate;
+
+}
+
+
+@keyframes backgroundMove {
+
+    from {
+        transform:
+            scale(1.02);
+    }
+
+    to {
+        transform:
+            scale(1.055);
+    }
+
+}
+
+
+/* =========================================================
+   VIGNETTE
+========================================================= */
+
+.background::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    pointer-events:
+        none;
+
+    background:
+
+        radial-gradient(
+            circle at 60% 45%,
+
+            transparent 30%,
+
+            rgba(0,0,0,.20) 64%,
+
+            rgba(0,0,0,.73) 100%
+        );
+
+}
+
+
+/* =========================================================
+   FŐ TARTALOM
+========================================================= */
+
+.content {
+
+    position:
+        absolute;
+
+    top:
+        75px;
+
+    left:
+        5%;
+
+    right:
+        5%;
+
+    bottom:
+        105px;
+
+    z-index:
+        10;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        43% 57%;
+
+    gap:
+        42px;
+
+}
+
+
+/* =========================================================
+   BAL OLDAL
+========================================================= */
+
+.introSide {
+
+    position:
+        relative;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        center;
+
+    padding:
+        20px 15px 20px 0;
+
+}
+
+
+.overline {
+
+    color:
+        #4d9b7d;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        5px;
+
+    margin-bottom:
+        13px;
+
+}
+
+
+.mainTitle {
+
+    color:
+        #ecd19a;
+
+    font-size:
+        clamp(48px,5vw,78px);
+
+    line-height:
+        .95;
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        5px;
+
+    text-shadow:
+        0 7px 25px
+        #000;
+
+}
+
+
+.titleAccent {
+
+    color:
+        #b29564;
+
+    font-size:
+        19px;
+
+    font-style:
+        italic;
+
+    margin-top:
+        15px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.introLine {
+
+    position:
+        relative;
+
+    width:
+        82%;
+
+    height:
+        24px;
+
+    margin:
+        14px 0 12px;
+
+}
+
+
+.introLine::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    top:
+        50%;
+
+    height:
+        1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(195,149,75,.72),
+
+            rgba(65,151,120,.40),
+
+            transparent
+        );
+
+}
+
+
+.introLine::after {
+
+    content:
+        "◆";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    left:
+        0;
+
+    transform:
+        translateY(-50%);
+
+    color:
+        #d0a65d;
+
+    padding-right:
+        10px;
+
+    background:
+        #070a08;
+
+    font-size:
+        10px;
+
+}
+
+
+.introText {
+
+    max-width:
+        620px;
+
+    color:
+        #c3b597;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.72;
+
+    text-align:
+        justify;
+
+}
+
+
+.quote {
+
+    margin-top:
+        20px;
+
+    padding:
+        14px 18px;
+
+    max-width:
+        570px;
+
+    border-left:
+        2px solid
+        rgba(68,159,126,.70);
+
+    background:
+        linear-gradient(
+            90deg,
+
+            rgba(23,56,45,.19),
+
+            transparent
+        );
+
+    color:
+        #b9a782;
+
+    font-size:
+        13px;
+
+    font-style:
+        italic;
+
+    line-height:
+        1.55;
+
+}
+
+
+/* =========================================================
+   JOBB OLDAL / CODEX
+========================================================= */
+
+.codex {
+
+    position:
+        relative;
+
+    align-self:
+        center;
+
+    height:
+        min(710px,77vh);
+
+    overflow:
+        hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 82% 18%,
+
+            rgba(53,122,96,.08),
+
+            transparent 36%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+
+            rgba(255,255,255,.008) 0,
+
+            rgba(255,255,255,.008) 1px,
+
+            transparent 1px,
+
+            transparent 3px
+        ),
+
+        linear-gradient(
+            145deg,
+
+            rgba(12,17,14,.96),
+
+            rgba(5,8,7,.97)
+        );
+
+    border:
+        1px solid
+        rgba(182,140,72,.42);
+
+    box-shadow:
+
+        0 15px 45px
+        rgba(0,0,0,.45),
+
+        inset
+        0 0 24px
+        rgba(46,107,84,.04);
+
+}
+
+
+.codex::before {
+
+    content:
+        "✧";
+
+    position:
+        absolute;
+
+    right:
+        -65px;
+
+    top:
+        60px;
+
+    font-size:
+        310px;
+
+    color:
+        rgba(55,140,105,.026);
+
+    transform:
+        rotate(13deg);
+
+    pointer-events:
+        none;
+
+}
+
+
+/* =========================================================
+   TABOK
+========================================================= */
+
+.tabs {
+
+    position:
+        relative;
+
+    z-index:
+        20;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    border-bottom:
+        1px solid
+        rgba(186,143,73,.30);
+
+    background:
+        rgba(4,7,6,.66);
+
+}
+
+
+.tab {
+
+    position:
+        relative;
+
+    min-height:
+        59px;
+
+    padding:
+        10px 8px;
+
+    border:
+        0;
+
+    border-right:
+        1px solid
+        rgba(180,140,70,.13);
+
+    background:
+        transparent;
+
+    color:
+        #8f836d;
+
+    cursor:
+        pointer;
+
+    transition:
+        .25s;
+
+}
+
+
+.tab:last-child {
+    border-right:
+        none;
+}
+
+
+.tabNumber {
+
+    display:
+        block;
+
+    color:
+        #427e69;
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        2px;
+
+    margin-bottom:
+        3px;
+
+}
+
+
+.tabName {
+
+    display:
+        block;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+.tab:hover {
+
+    color:
+        #dfc28b;
+
+    background:
+        rgba(47,77,64,.10);
+
+}
+
+
+.tab.active {
+
+    color:
+        #e2c58f;
+
+    background:
+
+        linear-gradient(
+            180deg,
+
+            rgba(39,94,75,.28),
+
+            rgba(17,40,33,.15)
+        );
+
+}
+
+
+.tab.active::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        18%;
+
+    right:
+        18%;
+
+    bottom:
+        -1px;
+
+    height:
+        1px;
+
+    background:
+        #4fa783;
+
+    box-shadow:
+        0 0 10px
+        rgba(72,181,142,.40);
+
+}
+
+
+/* =========================================================
+   TAB TARTALOM
+========================================================= */
+
+.panels {
+
+    position:
+        absolute;
+
+    top:
+        60px;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    bottom:
+        0;
+
+}
+
+
+.panel {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    padding:
+        28px 34px;
+
+    overflow-y:
+        auto;
+
+    opacity:
+        0;
+
+    transform:
+        translateX(20px);
+
+    pointer-events:
+        none;
+
+    transition:
+
+        opacity .34s ease,
+
+        transform .40s ease;
+
+}
+
+
+.panel.active {
+
+    opacity:
+        1;
+
+    transform:
+        translateX(0);
+
+    pointer-events:
+        auto;
+
+}
+
+
+.panel::-webkit-scrollbar {
+
+    width:
+        6px;
+
+}
+
+
+.panel::-webkit-scrollbar-track {
+
+    background:
+        rgba(0,0,0,.18);
+
+}
+
+
+.panel::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(172,131,69,.38);
+
+    border-radius:
+        10px;
+
+}
+
+
+/* =========================================================
+   PANEL CÍMEK
+========================================================= */
+
+.panelOverline {
+
+    color:
+        #4a9679;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        3px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.panelTitle {
+
+    margin-top:
+        5px;
+
+    color:
+        #e0c38a;
+
+    font-size:
+        31px;
+
+    font-weight:
+        normal;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+.panelLead {
+
+    margin-top:
+        10px;
+
+    color:
+        #baaa89;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.65;
+
+    text-align:
+        justify;
+
+}
+
+
+.divider {
+
+    position:
+        relative;
+
+    height:
+        26px;
+
+    margin:
+        9px 0 6px;
+
+}
+
+
+.divider::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    top:
+        50%;
+
+    height:
+        1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            rgba(188,144,72,.38),
+
+            transparent
+        );
+
+}
+
+
+.divider::after {
+
+    content:
+        "✦";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    left:
+        0;
+
+    transform:
+        translateY(-50%);
+
+    padding-right:
+        9px;
+
+    color:
+        #4e987c;
+
+    background:
+        #090d0b;
+
+    font-size:
+        10px;
+
+}
+
+
+/* =========================================================
+   2x2 INFORMÁCIÓS KÁRTYÁK
+========================================================= */
+
+.cardGrid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        12px;
+
+    margin-top:
+        11px;
+
+}
+
+
+.infoCard {
+
+    position:
+        relative;
+
+    min-height:
+        107px;
+
+    padding:
+        14px 14px 13px 47px;
+
+    border:
+        1px solid
+        rgba(174,133,69,.20);
+
+    background:
+
+        linear-gradient(
+            120deg,
+
+            rgba(39,72,60,.10),
+
+            rgba(7,9,8,.32)
+        );
+
+}
+
+
+.cardIcon {
+
+    position:
+        absolute;
+
+    left:
+        12px;
+
+    top:
+        14px;
+
+    width:
+        26px;
+
+    height:
+        26px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid
+        rgba(185,143,73,.46);
+
+    border-radius:
+        50%;
+
+    color:
+        #d0aa69;
+
+    font-size:
+        11px;
+
+}
+
+
+.cardTitle {
+
+    color:
+        #d1ab68;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1.4px;
+
+    margin-bottom:
+        6px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.cardText {
+
+    color:
+        #ada38c;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.48;
+
+}
+
+
+/* =========================================================
+   SZEREPLŐK
+========================================================= */
+
+.roleList {
+
+    margin-top:
+        10px;
+
+}
+
+
+.role {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        48px 145px 1fr;
+
+    align-items:
+        start;
+
+    gap:
+        10px;
+
+    padding:
+        12px 4px;
+
+    border-bottom:
+        1px solid
+        rgba(180,140,70,.13);
+
+}
+
+
+.roleIcon {
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid
+        rgba(178,137,72,.43);
+
+    transform:
+        rotate(45deg);
+
+    color:
+        #d1ad6a;
+
+    margin-left:
+        6px;
+
+}
+
+
+.roleIcon span {
+
+    transform:
+        rotate(-45deg);
+
+    font-size:
+        13px;
+
+}
+
+
+.roleTitle {
+
+    color:
+        #d5b676;
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        1.2px;
+
+    padding-top:
+        6px;
+
+}
+
+
+.roleText {
+
+    color:
+        #aea38b;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.5;
+
+}
+
+
+/* =========================================================
+   JÁTÉKMENET
+========================================================= */
+
+.flow {
+
+    position:
+        relative;
+
+    margin-top:
+        17px;
+
+}
+
+
+.flow::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        17px;
+
+    top:
+        14px;
+
+    bottom:
+        14px;
+
+    width:
+        1px;
+
+    background:
+        rgba(177,137,72,.30);
+
+}
+
+
+.flowStep {
+
+    position:
+        relative;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        36px 1fr;
+
+    gap:
+        16px;
+
+    padding:
+        8px 0 13px;
+
+}
+
+
+.flowNumber {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        1px solid
+        rgba(68,169,133,.64);
+
+    background:
+        #09100d;
+
+    color:
+        #d5b675;
+
+    font-size:
+        11px;
+
+    transform:
+        rotate(45deg);
+
+}
+
+
+.flowNumber span {
+
+    transform:
+        rotate(-45deg);
+
+}
+
+
+.flowTitle {
+
+    color:
+        #d7b775;
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        1.3px;
+
+    margin-bottom:
+        4px;
+
+}
+
+
+.flowText {
+
+    color:
+        #aca189;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.48;
+
+}
+
+
+/* =========================================================
+   DOBÓKOCKA PANEL
+========================================================= */
+
+.diceArea {
+
+    margin-top:
+        15px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 180px;
+
+    gap:
+        18px;
+
+}
+
+
+.diceExplanation {
+
+    color:
+        #afa48b;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.58;
+
+}
+
+
+.diceBox {
+
+    position:
+        relative;
+
+    min-height:
+        180px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(187,143,72,.34);
+
+    background:
+
+        radial-gradient(
+            circle at center,
+
+            rgba(45,106,84,.18),
+
+            rgba(5,8,7,.80) 70%
+        );
+
+}
+
+
+.diceShape {
+
+    position:
+        relative;
+
+    width:
+        76px;
+
+    height:
+        76px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    color:
+        #f0d496;
+
+    font-size:
+        29px;
+
+    text-shadow:
+        0 0 14px
+        rgba(92,204,161,.20);
+
+    border:
+        1px solid
+        rgba(209,164,87,.72);
+
+    transform:
+        rotate(45deg);
+
+    background:
+        rgba(4,9,7,.88);
+
+    transition:
+        transform .3s ease;
+
+}
+
+
+.diceShape.rolling {
+
+    animation:
+        diceRoll
+        .55s ease;
+
+}
+
+
+@keyframes diceRoll {
+
+    0% {
+        transform:
+            rotate(45deg)
+            scale(1);
+    }
+
+    25% {
+        transform:
+            rotate(145deg)
+            scale(.86);
+    }
+
+    55% {
+        transform:
+            rotate(275deg)
+            scale(1.12);
+    }
+
+    100% {
+        transform:
+            rotate(405deg)
+            scale(1);
+    }
+
+}
+
+
+#diceResult {
+
+    transform:
+        rotate(-45deg);
+
+}
+
+
+.rollButton {
+
+    margin-top:
+        19px;
+
+    padding:
+        9px 16px;
+
+    color:
+        #d8bb81;
+
+    border:
+        1px solid
+        rgba(185,142,73,.48);
+
+    background:
+        rgba(51,37,18,.30);
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1.5px;
+
+    cursor:
+        pointer;
+
+    transition:
+        .25s;
+
+}
+
+
+.rollButton:hover {
+
+    color:
+        #f1d499;
+
+    border-color:
+        rgba(77,185,145,.75);
+
+    background:
+        rgba(31,70,57,.32);
+
+}
+
+
+.rollMessage {
+
+    margin-top:
+        10px;
+
+    color:
+        #8f846e;
+
+    font-size:
+        9px;
+
+    text-align:
+        center;
+
+    min-height:
+        22px;
+
+    padding:
+        0 7px;
+
+}
+
+
+/* =========================================================
+   KARAKTERLAP
+========================================================= */
+
+.sheet {
+
+    position:
+        relative;
+
+    margin-top:
+        13px;
+
+    padding:
+        17px;
+
+    border:
+        1px solid
+        rgba(181,139,72,.28);
+
+    background:
+        rgba(5,8,7,.43);
+
+}
+
+
+.sheetTop {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:
+        10px;
+
+}
+
+
+.sheetField {
+
+    padding:
+        9px 11px;
+
+    border-bottom:
+        1px solid
+        rgba(179,137,71,.22);
+
+}
+
+
+.sheetLabel {
+
+    color:
+        #947e5a;
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        1.5px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+.sheetValue {
+
+    margin-top:
+        5px;
+
+    color:
+        #d1ba88;
+
+    font-size:
+        13px;
+
+}
+
+
+.attributeGrid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:
+        7px;
+
+    margin-top:
+        16px;
+
+}
+
+
+.attribute {
+
+    padding:
+        10px 3px;
+
+    text-align:
+        center;
+
+    border:
+        1px solid
+        rgba(176,135,70,.23);
+
+    background:
+        rgba(36,70,57,.08);
+
+}
+
+
+.attributeName {
+
+    color:
+        #a78c5e;
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+.attributeValue {
+
+    margin-top:
+        5px;
+
+    color:
+        #dec58f;
+
+    font-size:
+        16px;
+
+}
+
+
+.sheetNote {
+
+    margin-top:
+        14px;
+
+    color:
+        #988d78;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.45;
+
+    font-style:
+        italic;
+
+}
+
+
+/* =========================================================
+   ALSÓ NAVIGÁCIÓ
+========================================================= */
+
+.bottomBar {
+
+    position:
+        fixed;
+
+    left:
+        50%;
+
+    bottom:
+        18px;
+
+    transform:
+        translateX(-50%);
+
+    z-index:
+        650;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        17px;
+
+    padding:
+        9px 17px;
+
+    border:
+        1px solid
+        rgba(179,137,71,.33);
+
+    background:
+        rgba(5,8,7,.84);
+
+    backdrop-filter:
+        blur(7px);
+
+}
+
+
+.bottomHint {
+
+    color:
+        #776e5d;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1.2px;
+
+}
+
+
+.bottomMarker {
+
+    color:
+        #419274;
+
+    font-size:
+        10px;
+
+}
+
+
+/* =========================================================
+   INDULÓ FADE
+========================================================= */
+
+.pageIntro {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        9999;
+
+    pointer-events:
+        none;
+
+    background:
+        #000;
+
+    animation:
+        pageFade
+        1s
+        forwards;
+
+}
+
+
+@keyframes pageFade {
+
+    from {
+        opacity:
+            1;
+    }
+
+    to {
+        opacity:
+            0;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1250px) {
+
+    .content {
+
+        grid-template-columns:
+            38% 62%;
+
+        gap:
+            25px;
+
+    }
+
+    .mainTitle {
+
+        font-size:
+            48px;
+
+    }
+
+    .introText {
+
+        font-size:
+            12px;
+
+    }
+
+}
+
+
+@media(max-height:820px) {
+
+    .content {
+
+        top:
+            62px;
+
+        bottom:
+            78px;
+
+    }
+
+    .codex {
+
+        height:
+            76vh;
+
+    }
+
+    .introText {
+
+        font-size:
+            12px;
+
+        line-height:
+            1.5;
+
+    }
+
+    .quote {
+
+        margin-top:
+            10px;
+
+        font-size:
+            11px;
+
+    }
+
+    .panel {
+
+        padding:
+            20px 28px;
+
+    }
+
+    .panelTitle {
+
+        font-size:
+            26px;
+
+    }
+
+    .panelLead {
+
+        font-size:
+            11px;
+
+        line-height:
+            1.5;
+
+    }
+
+    .infoCard {
+
+        min-height:
+            85px;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   ÁTVEZETÉS A PÉLDAKALANDHOZ
+========================================================= */
+.adventureInvite {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border: 1px solid rgba(77, 171, 131, .42);
+    background: linear-gradient(120deg, rgba(21, 60, 47, .30), rgba(6, 13, 10, .70));
+}
+.adventureEyebrow {
+    color: #57a487;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+.adventureInvite h3 {
+    margin-top: 7px;
+    color: #e2c58f;
+    font-size: 23px;
+    font-weight: normal;
+}
+.adventureInvite p {
+    margin-top: 9px;
+    color: #bdb098;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.adventureInvite .adventureNote {
+    color: #938975;
+    font-size: 10px;
+    font-style: italic;
+}
+.adventureLink {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 11px 16px;
+    border: 1px solid rgba(201, 157, 81, .67);
+    color: #ead09b;
+    background: rgba(54, 39, 18, .43);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: background .25s, border-color .25s;
+}
+.adventureLink:hover, .adventureLink:focus-visible {
+    border-color: #63b99a;
+    background: rgba(31, 78, 58, .42);
+}
+
+</style>
+
+
+
+<style id="mobile-safety-pass-20261129">
+/* =========================================================
+   MOBIL BIZTONSÁGI JAVÍTÁS – A szerepjáték
+   850 px alatt valódi egyoszlopos, görgethető mobilnézet.
+========================================================= */
+@media (max-width: 850px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #page {
+        position: relative;
+        inset: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .topBar {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+    }
+
+    .chapter {
+        display: none;
+    }
+
+    .musicPanel span {
+        display: none;
+    }
+
+    .content {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        grid-template-columns: 1fr;
+        gap: 26px;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 92px 18px 96px;
+    }
+
+    .introSide {
+        justify-content: flex-start;
+        padding: 0;
+    }
+
+    .mainTitle {
+        font-size: clamp(38px, 10vw, 58px);
+        letter-spacing: 2px;
+    }
+
+    .titleAccent {
+        font-size: 16px;
+    }
+
+    .introLine {
+        width: 100%;
+    }
+
+    .introText {
+        max-width: none;
+        font-size: 13px;
+        line-height: 1.65;
+        text-align: left;
+    }
+
+    .quote {
+        max-width: none;
+        margin-top: 15px;
+    }
+
+    .codex {
+        width: 100%;
+        align-self: stretch;
+        height: 68vh;
+        height: 68dvh;
+        min-height: 520px;
+        max-height: 720px;
+    }
+
+    .tabs {
+        grid-template-columns: repeat(5, minmax(88px, 1fr));
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        overscroll-behavior-x: contain;
+    }
+
+    .tab {
+        min-width: 88px;
+        min-height: 56px;
+        padding: 8px 6px;
+    }
+
+    .tabName {
+        font-size: 9px;
+        letter-spacing: .5px;
+    }
+
+    .panel {
+        padding: 22px 20px;
+    }
+
+    .panelTitle {
+        font-size: clamp(24px, 6vw, 31px);
+    }
+
+    .bottomBar {
+        left: 10px;
+        right: 10px;
+        bottom: 8px;
+        width: auto;
+        transform: none;
+        justify-content: center;
+        gap: 9px;
+        padding: 8px 10px;
+    }
+
+    .bottomHint {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .topBar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .backButton {
+        padding: 9px 10px;
+        font-size: 10px;
+        letter-spacing: .5px;
+    }
+
+    .musicPanel {
+        padding: 7px 10px;
+    }
+
+    .content {
+        padding: 78px 14px 90px;
+        gap: 20px;
+    }
+
+    .overline {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+
+    .mainTitle {
+        font-size: clamp(34px, 10vw, 46px);
+        line-height: 1;
+    }
+
+    .titleAccent {
+        font-size: 14px;
+    }
+
+    .codex {
+        min-height: 560px;
+        height: 72dvh;
+    }
+
+    .panel {
+        padding: 18px 15px;
+    }
+
+    .panelLead {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 950px) and (max-height: 600px) and (orientation: landscape) {
+    .content {
+        padding-top: 70px;
+        grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
+        gap: 18px;
+    }
+
+    .introSide {
+        justify-content: flex-start;
+    }
+
+    .mainTitle {
+        font-size: clamp(32px, 5vw, 46px);
+    }
+
+    .titleAccent,
+    .quote {
+        font-size: 11px;
+    }
+
+    .introText {
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .codex {
+        height: calc(100dvh - 92px);
+        min-height: 0;
+        max-height: none;
+    }
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="pageIntro"></div>
+
+
+<div id="page">
+
+
+<div class="background"></div>
+
+
+<!-- =========================================================
+     FELSŐ SÁV
+========================================================= -->
+
+<div class="topBar">
+
+
+<button
+    class="backButton"
+    id="backButton"
+    aria-label="Vissza a főmenübe"
+>
+    ← FŐMENÜ
+</button>
+
+
+<div class="chapter">
+    I • A SZEREPJÁTÉK
+</div>
+
+
+<div class="musicPanel">
+
+<span>
+    ♫ KRÓNIKÁK
+</span>
+
+<button
+    id="musicButton"
+    aria-label="Zene be- és kikapcsolása"
+>
+    ⏸
+</button>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     TARTALOM
+========================================================= -->
+
+<main class="content">
+
+
+<!-- =========================================================
+     BAL OLDAL
+========================================================= -->
+
+<section class="introSide">
+
+
+<div class="overline">
+    A TÖRTÉNET, AMELYBEN TE DÖNTESZ
+</div>
+
+
+<h1 class="mainTitle">
+    MI AZ A<br>
+    SZEREPJÁTÉK?
+</h1>
+
+
+<p class="titleAccent">
+    Közös történetmesélés, képzelet és döntések.
+</p>
+
+
+<div class="introLine"></div>
+
+
+<p class="introText">
+
+    A M.A.G.U.S. magyar fantasy szerepjáték, amely
+    Ynev sokszínű világába kalauzol. A játékosok
+    kalandozókat alakítanak: szövetségeket kötnek,
+    titkokat kutatnak, veszélyekkel néznek szembe,
+    és döntéseikkel formálják a történetet.
+
+</p>
+
+
+<p class="introText" style="margin-top:12px;">
+
+    Egyetlen kalandban lehetsz hős, felfedező vagy
+    akár egy birodalom sorsának alakítója. A kalandmester
+    életre kelti a világot, a szabályok és a kockák
+    pedig a bizonytalan helyzetek eldöntésében segítenek.
+    Nincs előre kijelölt győztes.
+
+</p>
+
+
+<div class="quote">
+
+    „A szerepjátékban nem egy történetet olvasol –
+    te vagy az egyik szereplője.”
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     JOBB CODEX
+========================================================= -->
+
+<section class="codex">
+
+
+<!-- TABOK -->
+
+<div class="tabs">
+
+
+<button
+    class="tab active"
+    data-panel="alapok"
+>
+
+<span class="tabNumber">
+    I
+</span>
+
+<span class="tabName">
+    MI EZ?
+</span>
+
+</button>
+
+
+<button
+    class="tab"
+    data-panel="szereplok"
+>
+
+<span class="tabNumber">
+    II
+</span>
+
+<span class="tabName">
+    SZEREPLŐK
+</span>
+
+</button>
+
+
+<button
+    class="tab"
+    data-panel="menet"
+>
+
+<span class="tabNumber">
+    III
+</span>
+
+<span class="tabName">
+    JÁTÉKMENET
+</span>
+
+</button>
+
+
+<button
+    class="tab"
+    data-panel="dobas"
+>
+
+<span class="tabNumber">
+    IV
+</span>
+
+<span class="tabName">
+    DOBÁSOK
+</span>
+
+</button>
+
+
+<button
+    class="tab"
+    data-panel="karakter"
+>
+
+<span class="tabNumber">
+    V
+</span>
+
+<span class="tabName">
+    KARAKTER
+</span>
+
+</button>
+
+
+</div>
+
+
+<!-- =========================================================
+     PANELEK
+========================================================= -->
+
+<div class="panels">
+
+
+<!-- =========================================================
+     PANEL 1 – MI EZ?
+========================================================= -->
+
+<div
+    class="panel active"
+    id="panel-alapok"
+>
+
+
+<div class="panelOverline">
+    AZ ALAPÖTLET
+</div>
+
+
+<h2 class="panelTitle">
+    Egy közösen létrehozott történet
+</h2>
+
+
+<p class="panelLead">
+
+    Sok társasjátékkal ellentétben itt nem csak előre
+    megadott lehetőségekből választasz. Elmondhatod, mit
+    próbál tenni a karaktered – akár olyasmit is, amire
+    a kalandmester nem számított. A világ reagál a tetteidre.
+
+</p>
+
+
+<div class="divider"></div>
+
+
+<div class="cardGrid">
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ✦
+</div>
+
+<div class="cardTitle">
+    KÉPZELET
+</div>
+
+<div class="cardText">
+
+    A kaland helyszínei a résztvevők képzeletében
+    elevenednek meg. Térképek és figurák segíthetnek,
+    de a legfontosabb eszköz a történetmesélés.
+
+</div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ◈
+</div>
+
+<div class="cardTitle">
+    DÖNTÉSEK
+</div>
+
+<div class="cardText">
+
+    Tárgyalhatsz, nyomozhatsz, lopakodhatsz vagy
+    harcolhatsz. A választásaidnak következményei
+    vannak, és nem mindig az erőszak a legjobb út.
+
+</div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ⚄
+</div>
+
+<div class="cardTitle">
+    SZABÁLYOK
+</div>
+
+<div class="cardText">
+
+    Nem kell minden tettért dobni. Ha a kimenetel
+    bizonytalan és fontos, a képességek, a körülmények
+    és a kockák együtt dönthetnek.
+
+</div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ☾
+</div>
+
+<div class="cardTitle">
+    TÖRTÉNET
+</div>
+
+<div class="cardText">
+
+    Nem csupán a győzelem számít. A kaland során
+    barátságok, konfliktusok és legendák születhetnek;
+    a karakterek pedig változhatnak és fejlődhetnek.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="quote" style="margin-top:19px;">
+
+    A M.A.G.U.S. mindezt Ynev sokszínű fantasy világába
+    helyezi, ahol ősi birodalmak, istenek, mágia és
+    kalandozók történetei fonódnak össze.
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     PANEL 2 – SZEREPLŐK
+========================================================= -->
+
+<div
+    class="panel"
+    id="panel-szereplok"
+>
+
+
+<div class="panelOverline">
+    KI KICSODA A KALANDBAN?
+</div>
+
+
+<h2 class="panelTitle">
+    Játékosok és kalandmester
+</h2>
+
+
+<p class="panelLead">
+
+    Az asztalnál játékosok és kalandmester ülnek.
+    A történetben a játékosok kalandozói és a kalandmester
+    által megszemélyesített nem játékos karakterek vesznek részt.
+
+</p>
+
+
+<div class="divider"></div>
+
+
+<div class="roleList">
+
+
+<div class="role">
+
+<div class="roleIcon">
+    <span>♟</span>
+</div>
+
+<div class="roleTitle">
+    JÁTÉKOS
+</div>
+
+<div class="roleText">
+
+    Saját kalandozóját alakítja, dönt a tetteiről,
+    és eljátssza a személyiségét.
+
+</div>
+
+</div>
+
+
+<div class="role">
+
+<div class="roleIcon">
+    <span>♜</span>
+</div>
+
+<div class="roleTitle">
+    KALANDMESTER
+</div>
+
+<div class="roleText">
+
+    Bemutatja a helyszíneket, megszemélyesíti az NJK-kat,
+    alkalmazza a szabályokat, és elmondja a tettek következményeit.
+
+</div>
+
+</div>
+
+
+<div class="role">
+
+<div class="roleIcon">
+    <span>⚔</span>
+</div>
+
+<div class="roleTitle">
+    KARAKTER
+</div>
+
+<div class="roleText">
+
+    A játékos képzeletbeli kalandozója, saját múlttal
+    és célokkal. Lehet harcos, tolvaj, pap vagy varázsló.
+
+</div>
+
+</div>
+
+
+<div class="role">
+
+<div class="roleIcon">
+    <span>☗</span>
+</div>
+
+<div class="roleTitle">
+    NJK
+</div>
+
+<div class="roleText">
+
+    Nem játékos karakter: fogadós, kereskedő, őr,
+    uralkodó, szövetséges vagy ellenfél, akit a
+    kalandmester alakít.
+
+</div>
+
+</div>
+
+
+<div class="role">
+
+<div class="roleIcon">
+    <span>✦</span>
+</div>
+
+<div class="roleTitle">
+    KALANDOZÓCSAPAT
+</div>
+
+<div class="roleText">
+
+    A kalandozók eltérő képességeikkel segítik egymást.
+    A közös célok mellett nézeteltéréseik is izgalmas
+    történetekhez vezethetnek.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     PANEL 3 – JÁTÉKMENET
+========================================================= -->
+
+<div
+    class="panel"
+    id="panel-menet"
+>
+
+
+<div class="panelOverline">
+    EGY JELENET MENETE
+</div>
+
+
+<h2 class="panelTitle">
+    Hogyan lesz a szóból kaland?
+</h2>
+
+
+<p class="panelLead">
+
+    A kalandmester felvázolja a helyzetet, a játékos
+    választ, a világ pedig reagál. Nézzük meg ezt
+    egy rövid, erioni példán keresztül.
+
+</p>
+
+
+<div class="divider"></div>
+
+
+<div class="flow">
+
+
+<div class="flowStep">
+
+<div class="flowNumber">
+    <span>1</span>
+</div>
+
+<div>
+
+<div class="flowTitle">
+    A KALANDMESTER LEÍRJA A HELYZETET
+</div>
+
+<div class="flowText">
+
+    „Az eső verte erioni utcában egy bezárt fogadó előtt
+    álltok. Odabentről tompa kiáltás hallatszik.”
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="flowStep">
+
+<div class="flowNumber">
+    <span>2</span>
+</div>
+
+<div>
+
+<div class="flowTitle">
+    A JÁTÉKOS DÖNT
+</div>
+
+<div class="flowText">
+
+    „Megpróbálom hangtalanul kinyitni az egyik
+    hátsó ablakot.”
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="flowStep">
+
+<div class="flowNumber">
+    <span>3</span>
+</div>
+
+<div>
+
+<div class="flowTitle">
+    SZÜKSÉG ESETÉN JÖHET A DOBÁS
+</div>
+
+<div class="flowText">
+
+    Ha a hangtalan bejutás kétséges, a kalandmester
+    a megfelelő szabály alapján próbát kérhet.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="flowStep">
+
+<div class="flowNumber">
+    <span>4</span>
+</div>
+
+<div>
+
+<div class="flowTitle">
+    A VILÁG REAGÁL
+</div>
+
+<div class="flowText">
+
+    Siker esetén az ablak hangtalanul kinyílik.
+    Kudarc esetén a zár megcsikordulhat, és a zaj
+    felriaszthatja a túloldalon őrködő katonát.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="flowStep">
+
+<div class="flowNumber">
+    <span>5</span>
+</div>
+
+<div>
+
+<div class="flowTitle">
+    A TÖRTÉNET FOLYTATÓDIK
+</div>
+
+<div class="flowText">
+
+    A következmények új döntésekhez vezetnek.
+    Ezért ugyanabból a kiindulóhelyzetből két csapat
+    egészen más történetet formálhat.
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     PANEL 4 – DOBÁSOK
+========================================================= -->
+
+<div
+    class="panel"
+    id="panel-dobas"
+>
+
+
+<div class="panelOverline">
+    AMIKOR A SORS IS BELÉP
+</div>
+
+
+<h2 class="panelTitle">
+    Dobókockák
+</h2>
+
+
+<p class="panelLead">
+
+    Nem minden cselekedet kíván dobást. Akkor kerül
+    elő a kocka, amikor a siker bizonytalan, és a
+    következmény a történet szempontjából fontos.
+
+</p>
+
+
+<div class="divider"></div>
+
+
+<div class="diceArea">
+
+
+<div class="diceExplanation">
+
+<p>
+
+    A klasszikus M.A.G.U.S. szabályai többféle dobást
+    használnak. A karakter tulajdonságai, képzettségei
+    és harcértékei mutatják meg, mire képes.
+
+</p>
+
+
+<p style="margin-top:12px;">
+
+    A kocka a kiszámíthatatlanságot adja hozzá:
+    még egy kiváló kardforgató is hibázhat, egy
+    tapasztalatlan kalandozónak pedig lehet szerencséje.
+
+</p>
+
+
+<p style="margin-top:12px;">
+
+    A klasszikus M.A.G.U.S. alapvetően
+    <strong style="color:#cbb079;">K100</strong>-as rendszer.
+    A százoldalú eredményt két tízoldalú kockával
+    (<strong style="color:#cbb079;">K10</strong>) is megkaphatjuk:
+    az egyik a tízeseket, a másik az egyeseket jelöli.
+    A K10 önmagában is használatos. Az eredményt mindig
+    az adott szabály és a karakter értékei alapján értékeljük.
+
+</p>
+
+
+<div class="quote" style="margin-top:15px;">
+
+    A jó döntés sokat számít, de a kocka is beleszólhat
+    a sorsodba. Ez a gomb egy önálló K10-dobást mutat:
+    az eredmény önmagában még nem siker vagy kudarc.
+
+</div>
+
+</div>
+
+
+<div class="diceBox">
+
+
+<div
+    class="diceShape"
+    id="diceShape"
+>
+
+<span id="diceResult">
+    ?
+</span>
+
+</div>
+
+
+<button
+    class="rollButton"
+    id="rollButton"
+>
+    K10 DOBÁS
+</button>
+
+
+<div
+    class="rollMessage"
+    id="rollMessage"
+>
+    Próbáld ki!
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     PANEL 5 – KARAKTER
+========================================================= -->
+
+<div
+    class="panel"
+    id="panel-karakter"
+>
+
+
+<div class="panelOverline">
+    A TE HŐSÖD
+</div>
+
+
+<h2 class="panelTitle">
+    A karakterlap
+</h2>
+
+
+<p class="panelLead">
+
+    A karakterlap megmutatja, ki a kalandozód,
+    honnan származik, mik az erősségei, mit tanult,
+    és milyen felszereléssel indul útnak.
+
+</p>
+
+
+<div class="divider"></div>
+
+
+<div class="sheet">
+
+
+<div class="sheetTop">
+
+
+<div class="sheetField">
+
+<div class="sheetLabel">
+    NÉV
+</div>
+
+<div class="sheetValue">
+    Kael
+</div>
+
+</div>
+
+
+<div class="sheetField">
+
+<div class="sheetLabel">
+    FAJ
+</div>
+
+<div class="sheetValue">
+    Ember
+</div>
+
+</div>
+
+
+<div class="sheetField">
+
+<div class="sheetLabel">
+    KASZT
+</div>
+
+<div class="sheetValue">
+    Harcos
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="attributeGrid">
+
+
+<div class="attribute">
+
+<div class="attributeName">
+    ERŐ
+</div>
+
+<div class="attributeValue">
+    15
+</div>
+
+</div>
+
+
+<div class="attribute">
+
+<div class="attributeName">
+    GYORSASÁG
+</div>
+
+<div class="attributeValue">
+    13
+</div>
+
+</div>
+
+
+<div class="attribute">
+
+<div class="attributeName">
+    ÜGYESSÉG
+</div>
+
+<div class="attributeValue">
+    14
+</div>
+
+</div>
+
+
+<div class="attribute">
+
+<div class="attributeName">
+    ÁLLÓKÉP.
+</div>
+
+<div class="attributeValue">
+    16
+</div>
+
+</div>
+
+
+<div class="attribute">
+
+<div class="attributeName">
+    AKARATERŐ
+</div>
+
+<div class="attributeValue">
+    12
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="sheetNote">
+
+    Ez egy egyszerűsített, szemléltető karakterlap.
+    A teljes M.A.G.U.S.-karakterlap többek között
+    harcértékeket, Ép- és Fp-értékeket, képzettségeket,
+    felszerelést, jellemet és tapasztalati szintet is tartalmaz.
+
+</div>
+
+
+</div>
+
+
+<div class="cardGrid">
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ♟
+</div>
+
+<div class="cardTitle">
+    FAJ
+</div>
+
+<div class="cardText">
+
+    Megmutatja, hogy a karakter ember, elf, törpe
+    vagy más játszható faj tagja, és milyen veleszületett
+    sajátosságai lehetnek.
+
+</div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ⚔
+</div>
+
+<div class="cardTitle">
+    KASZT
+</div>
+
+<div class="cardText">
+
+    A kalandozó hivatása: például harcos, tolvaj,
+    pap vagy varázsló. Meghatározza fontosabb
+    képzettségeit és fejlődési lehetőségeit.
+
+</div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ◈
+</div>
+
+<div class="cardTitle">
+    KÉPZETTSÉGEK
+</div>
+
+<div class="cardText">
+
+    A tanult ismereteket és gyakorlati jártasságokat
+    jelölik, például a lovaglást, a nyomolvasást
+    vagy a fegyverhasználatot.
+
+</div>
+
+</div>
+
+
+<div class="infoCard">
+
+<div class="cardIcon">
+    ✦
+</div>
+
+<div class="cardTitle">
+    JELLEM
+</div>
+
+<div class="cardText">
+
+    A jellem az Élet–Halál és a Rend–Káosz
+    ellentétpárjaiból egy vagy két, egymásnak nem
+    ellentmondó elemet jelöl. Nem azonos a karakter
+    teljes személyiségével vagy előtörténetével.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="adventureInvite">
+    <div class="adventureEyebrow">◆ A KALAND RÁD VÁR</div>
+    <h3>Most rajtad a sor!</h3>
+    <p>
+        Most, hogy megismerted a szerepjáték alapjait, próbáld ki
+        Ynev világát egy rövid, interaktív kalandban! Válassz kalandozót,
+        hozz döntéseket, dobj kockával, és tapasztald meg a tetteid következményeit.
+    </p>
+    <p class="adventureNote">
+        A példajáték az asztali szerepjáték egyszerűsített, digitális bemutatása.
+    </p>
+    <a class="adventureLink" href="kaland.html">BELÉPEK A KALANDBA ›</a>
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     ALSÓ SÁV
+========================================================= -->
+
+<div class="bottomBar">
+
+<span class="bottomMarker">
+    ◆
+</span>
+
+<span class="bottomHint">
+    VÁLASZD KI FENT, MIRŐL SZERETNÉL TÖBBET MEGTUDNI
+</span>
+
+<span class="bottomMarker">
+    ◆
+</span>
+
+</div>
+
+
+<!-- =========================================================
+     ZENE
+========================================================= -->
+
+<audio
+    id="bgMusic"
+    loop
+    preload="auto"
+    src="audio/szerepjatek.mp3"
+></audio>
+
+
+<script>
+
+
+/* =========================================================
+   ELEMEK
+========================================================= */
+
+const tabs =
+    document.querySelectorAll(
+        ".tab"
+    );
+
+
+const panels =
+    document.querySelectorAll(
+        ".panel"
+    );
+
+
+const backButton =
+    document.getElementById(
+        "backButton"
+    );
+
+
+const music =
+    document.getElementById(
+        "bgMusic"
+    );
+
+
+const musicButton =
+    document.getElementById(
+        "musicButton"
+    );
+
+
+const rollButton =
+    document.getElementById(
+        "rollButton"
+    );
+
+
+const diceShape =
+    document.getElementById(
+        "diceShape"
+    );
+
+
+const diceResult =
+    document.getElementById(
+        "diceResult"
+    );
+
+
+const rollMessage =
+    document.getElementById(
+        "rollMessage"
+    );
+
+
+/* =========================================================
+   TAB VÁLTÁS
+========================================================= */
+
+tabs.forEach(
+
+    tab => {
+
+        tab.addEventListener(
+
+            "click",
+
+            () => {
+
+
+                const target =
+                    tab.dataset.panel;
+
+
+                tabs.forEach(
+
+                    item => {
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+                    }
+
+                );
+
+
+                panels.forEach(
+
+                    panel => {
+
+                        panel.classList.remove(
+                            "active"
+                        );
+
+                    }
+
+                );
+
+
+                tab.classList.add(
+                    "active"
+                );
+
+
+                document
+                .getElementById(
+                    "panel-" + target
+                )
+                .classList
+                .add(
+                    "active"
+                );
+
+
+            }
+
+        );
+
+    }
+
+);
+
+
+/* =========================================================
+   K10 DOBÁS
+========================================================= */
+
+let rolling =
+    false;
+
+
+rollButton.addEventListener(
+
+    "click",
+
+    () => {
+
+
+        if (
+            rolling
+        ) {
+
+            return;
+
+        }
+
+
+        rolling =
+            true;
+
+
+        diceShape.classList.remove(
+            "rolling"
+        );
+
+
+        void diceShape.offsetWidth;
+
+
+        diceShape.classList.add(
+            "rolling"
+        );
+
+
+        rollMessage.textContent =
+            "A kocka gördül...";
+
+
+        let count =
+            0;
+
+
+        const animation =
+            setInterval(
+
+                () => {
+
+
+                    diceResult.textContent =
+                        Math.floor(
+                            Math.random() * 10
+                        ) + 1;
+
+
+                    count++;
+
+
+                    if (
+                        count >= 9
+                    ) {
+
+
+                        clearInterval(
+                            animation
+                        );
+
+
+                        const result =
+                            Math.floor(
+                                Math.random() * 10
+                            ) + 1;
+
+
+                        diceResult.textContent =
+                            result;
+
+
+                        showDiceMessage(
+                            result
+                        );
+
+
+                        rolling =
+                            false;
+
+
+                    }
+
+
+                },
+
+                55
+
+            );
+
+
+    }
+
+);
+
+
+/* =========================================================
+   DOBÁS ÜZENET
+========================================================= */
+
+function showDiceMessage(
+    result
+) {
+
+
+    if (
+        result === 10
+    ) {
+
+        rollMessage.textContent =
+            "10 – a szerencse ma melletted áll.";
+
+    }
+
+
+    else if (
+        result >= 7
+    ) {
+
+        rollMessage.textContent =
+            result +
+            " – erős dobás.";
+
+    }
+
+
+    else if (
+        result >= 4
+    ) {
+
+        rollMessage.textContent =
+            result +
+            " – a kimenetel még kérdéses.";
+
+    }
+
+
+    else {
+
+        rollMessage.textContent =
+            result +
+            " – Ynev ma nem kegyes hozzád.";
+
+    }
+
+
+}
+
+
+/* =========================================================
+   ZENE
+========================================================= */
+
+music.volume =
+    .28;
+
+
+music
+.play()
+
+.then(
+
+    () => {
+
+        musicButton.textContent =
+            "⏸";
+
+    }
+
+)
+
+.catch(
+
+    () => {
+
+        musicButton.textContent =
+            "▶";
+
+    }
+
+);
+
+
+musicButton.addEventListener(
+
+    "click",
+
+    () => {
+
+
+        if (
+            music.paused
+        ) {
+
+
+            music.play();
+
+            musicButton.textContent =
+                "⏸";
+
+
+        }
+
+
+        else {
+
+
+            music.pause();
+
+            musicButton.textContent =
+                "▶";
+
+
+        }
+
+
+    }
+
+);
+
+
+/* =========================================================
+   VISSZA A FŐMENÜBE
+========================================================= */
+
+backButton.addEventListener(
+
+    "click",
+
+    () => {
+
+
+        document
+        .getElementById(
+            "page"
+        )
+        .style
+        .opacity =
+            "0";
+
+
+        let currentVolume =
+            music.volume;
+
+
+        const fade =
+            setInterval(
+
+                () => {
+
+
+                    currentVolume -=
+                        .04;
+
+
+                    if (
+                        currentVolume <= 0
+                    ) {
+
+
+                        music.volume =
+                            0;
+
+
+                        music.pause();
+
+
+                        clearInterval(
+                            fade
+                        );
+
+
+                    }
+
+
+                    else {
+
+
+                        music.volume =
+                            currentVolume;
+
+
+                    }
+
+
+                },
+
+                45
+
+            );
+
+
+        setTimeout(
+
+            () => {
+
+                window.location.href =
+                    "index.html";
+
+            },
+
+            700
+
+        );
+
+
+    }
+
+);
+
+
+</script>
+
+
+</body>
+
+</html>
