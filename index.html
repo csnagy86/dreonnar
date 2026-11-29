@@ -1175,6 +1175,14 @@
 }
 </style>
 
+
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#050807">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
 </head>
 
 
@@ -2046,6 +2054,38 @@
 
     <script src="atmosphere.js"></script>
 
+
+
+<script>
+/* =========================================================
+   PWA / MOBIL IMMERSIVE INDÍTÁS
+   - Normál böngészőből: BELÉPÉS YNEVRE -> fullscreen
+   - Támogatott mobilon: landscape zárolás
+   - Telepített PWA-ban a manifest eleve fullscreen/landscape
+========================================================= */
+(function () {
+    const startButton = document.getElementById("startButton");
+    if (!startButton) return;
+
+    startButton.addEventListener("click", async () => {
+        try {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+            }
+        } catch (e) {
+            /* A böngésző elutasíthatja, ilyenkor az oldal normál módban folytatódik. */
+        }
+
+        try {
+            if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock("landscape");
+            }
+        } catch (e) {
+            /* Az orientációzár nem minden böngészőn támogatott. */
+        }
+    });
+})();
+</script>
 
 </body>
 
