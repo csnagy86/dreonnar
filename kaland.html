@@ -66036,6 +66036,489 @@ button.softDisabled .combatActionHint,
 }
 </style>
 
+
+
+<style id="v324-mobile-combat-layout">
+/* =========================================================
+   v324 • MOBIL HARCI FELÜLET
+   Csak mobil / kis magasságú érintőkijelzőn aktív.
+   Cél: narráció > döntés > állapot, a desktop harc érintetlen.
+========================================================= */
+
+/* ---------- ÁLLÓ TELEFON ---------- */
+@media (max-width:700px) {
+  /* A combat legyen önálló, teljes képernyős munkaterület. */
+  #combatWindow.combatWindow,
+  #foyerCombatWindow.foyerCombatWindow {
+    position:fixed !important;
+    inset:max(4px,env(safe-area-inset-top)) 4px max(4px,env(safe-area-inset-bottom)) 4px !important;
+    width:auto !important;
+    height:auto !important;
+    max-height:none !important;
+    min-height:0 !important;
+    grid-template-rows:auto minmax(0,1fr) auto !important;
+    overflow:hidden !important;
+    border-radius:0 !important;
+    background:#020504 !important;
+    box-shadow:none !important;
+  }
+  #combatWindow.combatWindow.active,
+  #foyerCombatWindow.foyerCombatWindow.active { display:grid !important; }
+
+  /* Harc közben a mögöttes app-sáv/HUD ne vegyen el helyet. */
+  body:has(#combatWindow.active) .adventureTopBar,
+  body:has(#combatWindow.active) .adventureHud,
+  body:has(#foyerCombatWindow.active) .adventureTopBar,
+  body:has(#foyerCombatWindow.active) .adventureHud { display:none !important; }
+
+  /* Fejléc kompakt. */
+  #combatWindow .combatHeader,
+  #foyerCombatWindow .foyerCombatHeader {
+    min-height:44px !important;
+    padding:6px 10px !important;
+    grid-template-columns:1fr auto 1fr !important;
+    gap:6px !important;
+  }
+  #combatWindow .combatHeaderSide,
+  #foyerCombatWindow .foyerCombatHeaderSide {
+    font-size:7px !important;
+    letter-spacing:.8px !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+  }
+  #combatWindow .combatRoundLabel,
+  #foyerCombatWindow .foyerCombatRoundLabel { font-size:7px !important; letter-spacing:1.5px !important; }
+  #combatWindow .combatRoundMain,
+  #foyerCombatWindow .foyerCombatRoundMain { font-size:15px !important; letter-spacing:1px !important; margin-top:1px !important; }
+
+  /* A középső terület görgethető; a narráció kerül előre. */
+  #combatWindow .combatArena,
+  #foyerCombatWindow .foyerCombatArena {
+    min-height:0 !important;
+    height:auto !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch;
+    padding:8px !important;
+    gap:8px !important;
+    background:#020504 !important;
+  }
+
+  /* Kültéri / egyellenfeles combat: narráció, majd kompakt státuszkártyák. */
+  #combatWindow .combatArena {
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  #combatWindow .combatCenter {
+    order:1 !important;
+    display:grid !important;
+    grid-template-rows:auto minmax(190px,auto) !important;
+    gap:7px !important;
+    width:100% !important;
+    overflow:visible !important;
+  }
+  #combatWindow .combatArena > .combatantCard:first-child { order:2 !important; }
+  #combatWindow .combatArena > .combatantCard:last-child  { order:3 !important; }
+  #combatWindow .combatTurnBanner {
+    padding:9px 10px !important;
+    position:sticky !important;
+    top:0 !important;
+    z-index:4 !important;
+    background:#07100c !important;
+  }
+  #combatWindow .combatTurnBanner strong { font-size:13px !important; letter-spacing:.5px !important; }
+  #combatWindow .combatTurnBanner div { font-size:9px !important; letter-spacing:.4px !important; }
+  #combatWindow .combatLog {
+    min-height:190px !important;
+    max-height:42dvh !important;
+    overflow-y:auto !important;
+    padding:12px !important;
+    font-size:13px !important;
+    line-height:1.58 !important;
+  }
+  #combatWindow .combatantCard {
+    width:100% !important;
+    min-height:108px !important;
+    display:grid !important;
+    grid-template-columns:92px minmax(0,1fr) !important;
+    grid-template-rows:108px !important;
+    overflow:hidden !important;
+  }
+  #combatWindow .combatPortrait {
+    min-height:108px !important;
+    height:108px !important;
+  }
+  #combatWindow .playerCombatPortrait {
+    background-size:contain !important;
+    background-position:center center !important;
+  }
+  #combatWindow .combatantInfo { padding:9px 10px !important; overflow:auto !important; }
+  #combatWindow .combatantName { font-size:14px !important; }
+  #combatWindow .combatantClass { font-size:7px !important; letter-spacing:1px !important; }
+  #combatWindow .combatResourceRow { margin-top:6px !important; gap:5px !important; grid-template-columns:24px minmax(0,1fr) auto !important; }
+  #combatWindow .combatResourceLabel { font-size:7px !important; }
+  #combatWindow .combatResourceValue { font-size:9px !important; }
+  #combatWindow .combatStatusTags { margin-top:5px !important; gap:4px !important; }
+  #combatWindow .combatStatusTag { padding:3px 5px !important; font-size:6.5px !important; }
+
+  /* Előcsarnoki combat: narráció első, játékos és ellenfelek kompakt alatt. */
+  #foyerCombatWindow .foyerCombatArena {
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  #foyerCombatWindow .foyerCombatCenter {
+    order:1 !important;
+    display:grid !important;
+    grid-template-rows:auto auto auto !important;
+    gap:7px !important;
+    width:100% !important;
+    overflow:visible !important;
+    background:#020504 !important;
+  }
+  #foyerCombatWindow .foyerPlayerCard { order:2 !important; }
+  #foyerCombatWindow .foyerEnemies { order:3 !important; }
+  #foyerCombatWindow .foyerTurnBanner {
+    padding:9px 10px !important;
+    position:sticky !important;
+    top:0 !important;
+    z-index:4 !important;
+    background:#07100c !important;
+  }
+  #foyerCombatWindow .foyerTurnBanner strong { font-size:13px !important; letter-spacing:.5px !important; }
+  #foyerCombatWindow .foyerTurnBanner div { font-size:9px !important; letter-spacing:.35px !important; }
+  #foyerCombatWindow #foyerSegmentStatus { min-height:0 !important; }
+  #foyerCombatWindow #foyerSegmentStatus .etkTurnPanel,
+  #foyerCombatWindow .foyerSegmentStatus .foyerSegmentPanel { padding:7px 8px !important; }
+
+  #foyerCombatWindow #foyerCombatLog,
+  #foyerCombatWindow #foyerCombatRpgLog,
+  #foyerCombatWindow .combatRpgLog {
+    min-height:205px !important;
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+    display:block !important;
+  }
+  #foyerCombatWindow .combatRpgLogHeader,
+  #foyerCombatWindow .combatRpgLogHeaderV178 { padding:6px 9px !important; }
+  #foyerCombatWindow .combatRpgCurrent,
+  #foyerCombatWindow .combatRpgCurrentV178 {
+    min-height:185px !important;
+    max-height:42dvh !important;
+    overflow-y:auto !important;
+    padding:12px !important;
+  }
+  #foyerCombatWindow .combatRpgCurrent .combatRpgTitle,
+  #foyerCombatWindow .combatRpgCurrentV178 .combatRpgTitle { font-size:18px !important; line-height:1.22 !important; }
+  #foyerCombatWindow .combatRpgCurrent .combatRpgSummary,
+  #foyerCombatWindow .combatRpgCurrentV178 .combatRpgSummary { font-size:12px !important; line-height:1.4 !important; padding:7px 8px !important; }
+  #foyerCombatWindow .combatRpgNarrative,
+  #foyerCombatWindow .combatRpgCurrent .combatRpgNarrative,
+  #foyerCombatWindow .combatRpgCurrentV178 .combatRpgNarrative { font-size:13px !important; line-height:1.58 !important; }
+  #foyerCombatWindow .combatRpgHistoryWrap,
+  #foyerCombatWindow .combatRpgHistoryScroll { display:none !important; }
+
+  #foyerCombatWindow .foyerPlayerCard {
+    width:100% !important;
+    min-height:112px !important;
+    display:grid !important;
+    grid-template-columns:92px minmax(0,1fr) !important;
+    grid-template-rows:112px !important;
+    align-self:auto !important;
+    overflow:hidden !important;
+  }
+  #foyerCombatWindow .foyerPlayerPortrait {
+    min-height:112px !important;
+    height:112px !important;
+    background-size:contain !important;
+    background-position:center center !important;
+  }
+  #foyerCombatWindow .foyerPlayerInfo { padding:9px 10px !important; overflow:auto !important; }
+  #foyerCombatWindow .foyerCombatName { font-size:14px !important; }
+  #foyerCombatWindow .foyerCombatClass { font-size:7px !important; letter-spacing:1px !important; }
+  #foyerCombatWindow .foyerResourceRow { margin-top:5px !important; gap:5px !important; grid-template-columns:24px minmax(0,1fr) auto !important; }
+
+  #foyerCombatWindow .foyerEnemies {
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:7px !important;
+    min-height:0 !important;
+  }
+  #foyerCombatWindow .foyerEnemies > div,
+  #foyerCombatWindow .foyerEnemies > div:has(.foyerEnemyCard.selected) {
+    flex:0 0 auto !important;
+    min-height:0 !important;
+  }
+  #foyerCombatWindow .foyerEnemyCard {
+    width:100% !important;
+    min-height:108px !important;
+    height:auto !important;
+    display:grid !important;
+    grid-template-columns:92px minmax(0,1fr) !important;
+  }
+  #foyerCombatWindow .foyerEnemyPortrait {
+    min-height:108px !important;
+    height:100% !important;
+    background-size:cover !important;
+    background-position:center 20% !important;
+  }
+  #foyerCombatWindow .foyerEnemyBody { padding:8px 9px !important; }
+  #foyerCombatWindow .foyerEnemyName { font-size:13px !important; }
+  #foyerCombatWindow .foyerEnemyState,
+  #foyerCombatWindow .foyerWeaponLine { font-size:7.5px !important; line-height:1.3 !important; }
+
+  /* Akciók: nem egy végtelen egyoszlopos lista, hanem kompakt, görgethető parancssáv. */
+  #combatActions.combatActions,
+  #foyerCombatActions.foyerCombatActions {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:6px !important;
+    padding:7px !important;
+    max-height:34dvh !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    overscroll-behavior:contain !important;
+    background:#030705 !important;
+    box-shadow:0 -8px 22px rgba(0,0,0,.62) !important;
+  }
+  #combatActions .combatActionButton,
+  #combatActions .sceneChoice,
+  #combatActions .choiceButton,
+  #foyerCombatActions .foyerCombatAction,
+  #foyerCombatActions .choiceButton {
+    min-width:0 !important;
+    width:auto !important;
+    min-height:46px !important;
+    height:auto !important;
+    padding:8px 7px !important;
+    margin:0 !important;
+    font-size:9.5px !important;
+    line-height:1.25 !important;
+    letter-spacing:.45px !important;
+  }
+  #combatActions .combatActionHint,
+  #combatActions .choiceDetail,
+  #combatActions .choiceTechnical,
+  #foyerCombatActions .foyerCombatAction span,
+  #foyerCombatActions .choiceDetail,
+  #foyerCombatActions .choiceTechnical { font-size:7.5px !important; line-height:1.25 !important; }
+
+  /* Konfigurátor mindig teljes szélesség, utána a két döntés egymás mellett. */
+  #foyerCombatWindow #foyerCombatActions:has(.foyerInlineConfigurator) {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  #foyerCombatWindow #foyerCombatActions:has(.foyerInlineConfigurator) .foyerInlineConfigurator {
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    display:block !important;
+    padding:8px !important;
+  }
+  #foyerCombatWindow .foyerInlineConfiguratorRows { display:grid !important; grid-template-columns:1fr !important; gap:6px !important; }
+  #foyerCombatWindow .foyerInlineConfigRow { min-width:0 !important; }
+  #foyerCombatWindow .foyerInlineChoiceRow { display:flex !important; flex-wrap:wrap !important; gap:5px !important; }
+  #foyerCombatWindow .foyerInlineChoice { min-height:38px !important; flex:1 1 120px !important; }
+
+  /* Kezdeményezés / dobás mobilon ne nyúljon túl a képernyőn. */
+  #foyerCombatWindow .v179InitiativeStage,
+  #foyerCombatWindow .v183InitiativeStage,
+  #foyerCombatWindow .initiativeResultPanel,
+  #combatWindow .initiativePanel {
+    width:100% !important;
+    max-width:100% !important;
+    padding:10px !important;
+    overflow:visible !important;
+  }
+  #foyerCombatWindow .diceStage,
+  #combatWindow .diceStage { min-height:90px !important; }
+  #foyerCombatWindow .diceRollButton,
+  #combatWindow .diceRollButton { min-height:46px !important; }
+}
+
+/* ---------- FEKVŐ TELEFON ---------- */
+@media (max-width:950px) and (max-height:600px) and (orientation:landscape) {
+  #combatWindow.combatWindow,
+  #foyerCombatWindow.foyerCombatWindow {
+    position:fixed !important;
+    inset:3px !important;
+    width:auto !important;
+    height:auto !important;
+    grid-template-rows:40px minmax(0,1fr) auto !important;
+    overflow:hidden !important;
+    background:#020504 !important;
+    box-shadow:none !important;
+  }
+  #combatWindow.combatWindow.active,
+  #foyerCombatWindow.foyerCombatWindow.active { display:grid !important; }
+  body:has(#combatWindow.active) .adventureTopBar,
+  body:has(#combatWindow.active) .adventureHud,
+  body:has(#foyerCombatWindow.active) .adventureTopBar,
+  body:has(#foyerCombatWindow.active) .adventureHud { display:none !important; }
+
+  #combatWindow .combatHeader,
+  #foyerCombatWindow .foyerCombatHeader { min-height:40px !important; padding:4px 10px !important; }
+  #combatWindow .combatHeaderSide,
+  #foyerCombatWindow .foyerCombatHeaderSide { font-size:6.5px !important; letter-spacing:.6px !important; }
+  #combatWindow .combatRoundLabel,
+  #foyerCombatWindow .foyerCombatRoundLabel { display:none !important; }
+  #combatWindow .combatRoundMain,
+  #foyerCombatWindow .foyerCombatRoundMain { font-size:14px !important; margin:0 !important; }
+
+  /* Egyellenfeles harc: kompakt oldalkártyák + domináns közép. */
+  #combatWindow .combatArena {
+    display:grid !important;
+    grid-template-columns:142px minmax(0,1fr) 142px !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:7px !important;
+    padding:7px !important;
+    overflow:hidden !important;
+  }
+  #combatWindow .combatCenter {
+    grid-column:auto !important;
+    grid-row:auto !important;
+    display:grid !important;
+    grid-template-rows:auto minmax(0,1fr) !important;
+    gap:6px !important;
+    overflow:hidden !important;
+  }
+  #combatWindow .combatTurnBanner { padding:6px 8px !important; }
+  #combatWindow .combatTurnBanner strong { font-size:11px !important; }
+  #combatWindow .combatTurnBanner div { font-size:7.5px !important; margin-top:2px !important; }
+  #combatWindow .combatLog { min-height:0 !important; max-height:none !important; height:100% !important; overflow-y:auto !important; padding:9px !important; font-size:11px !important; line-height:1.45 !important; }
+  #combatWindow .combatantCard { display:grid !important; grid-template-rows:88px minmax(0,1fr) !important; min-height:0 !important; overflow:hidden !important; }
+  #combatWindow .combatPortrait { min-height:88px !important; height:88px !important; }
+  #combatWindow .playerCombatPortrait { background-size:contain !important; background-position:center !important; }
+  #combatWindow .combatantInfo { padding:6px 7px !important; overflow-y:auto !important; }
+  #combatWindow .combatantName { font-size:11px !important; }
+  #combatWindow .combatantClass { font-size:6px !important; letter-spacing:.5px !important; }
+  #combatWindow .combatResourceRow { margin-top:4px !important; grid-template-columns:20px minmax(0,1fr) auto !important; gap:3px !important; }
+  #combatWindow .combatResourceLabel { font-size:6px !important; }
+  #combatWindow .combatResourceValue { font-size:7px !important; }
+
+  /* Előcsarnok: 3 oszlop marad, de tényleg belefér 844x390-be. */
+  #foyerCombatWindow .foyerCombatArena {
+    display:grid !important;
+    grid-template-columns:150px minmax(0,1fr) 215px !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:7px !important;
+    padding:7px !important;
+    overflow:hidden !important;
+  }
+  #foyerCombatWindow .foyerPlayerCard {
+    order:initial !important;
+    align-self:stretch !important;
+    display:grid !important;
+    grid-template-rows:90px minmax(0,1fr) !important;
+    grid-template-columns:1fr !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  #foyerCombatWindow .foyerPlayerPortrait { min-height:90px !important; height:90px !important; background-size:contain !important; background-position:center !important; }
+  #foyerCombatWindow .foyerPlayerInfo { padding:6px 7px !important; overflow-y:auto !important; }
+  #foyerCombatWindow .foyerCombatName { font-size:11px !important; }
+  #foyerCombatWindow .foyerCombatClass { font-size:6px !important; }
+
+  #foyerCombatWindow .foyerCombatCenter {
+    order:initial !important;
+    display:grid !important;
+    grid-template-rows:auto auto minmax(0,1fr) !important;
+    gap:5px !important;
+    overflow:hidden !important;
+  }
+  #foyerCombatWindow .foyerTurnBanner { padding:5px 7px !important; }
+  #foyerCombatWindow .foyerTurnBanner strong { font-size:10px !important; }
+  #foyerCombatWindow .foyerTurnBanner div { font-size:7px !important; margin-top:2px !important; }
+  #foyerCombatWindow #foyerSegmentStatus .etkTurnPanel,
+  #foyerCombatWindow .foyerSegmentStatus .foyerSegmentPanel { padding:4px 6px !important; }
+  #foyerCombatWindow #foyerCombatLog,
+  #foyerCombatWindow #foyerCombatRpgLog,
+  #foyerCombatWindow .combatRpgLog { min-height:0 !important; height:100% !important; max-height:none !important; overflow:hidden !important; display:block !important; }
+  #foyerCombatWindow .combatRpgCurrent,
+  #foyerCombatWindow .combatRpgCurrentV178 { min-height:0 !important; height:100% !important; max-height:none !important; overflow-y:auto !important; padding:8px !important; }
+  #foyerCombatWindow .combatRpgCurrent .combatRpgTitle,
+  #foyerCombatWindow .combatRpgCurrentV178 .combatRpgTitle { font-size:13px !important; margin-bottom:5px !important; }
+  #foyerCombatWindow .combatRpgCurrent .combatRpgSummary,
+  #foyerCombatWindow .combatRpgCurrentV178 .combatRpgSummary { font-size:9px !important; line-height:1.3 !important; padding:4px 6px !important; margin-bottom:5px !important; }
+  #foyerCombatWindow .combatRpgNarrative,
+  #foyerCombatWindow .combatRpgCurrent .combatRpgNarrative,
+  #foyerCombatWindow .combatRpgCurrentV178 .combatRpgNarrative { font-size:10px !important; line-height:1.4 !important; }
+  #foyerCombatWindow .combatRpgHistoryWrap,
+  #foyerCombatWindow .combatRpgHistoryScroll { display:none !important; }
+
+  #foyerCombatWindow .foyerEnemies {
+    order:initial !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:5px !important;
+    min-height:0 !important;
+    overflow-y:auto !important;
+  }
+  #foyerCombatWindow .foyerEnemies > div,
+  #foyerCombatWindow .foyerEnemies > div:has(.foyerEnemyCard.selected) { flex:0 0 auto !important; }
+  #foyerCombatWindow .foyerEnemyCard {
+    min-height:104px !important;
+    height:104px !important;
+    grid-template-columns:72px minmax(0,1fr) !important;
+  }
+  #foyerCombatWindow .foyerEnemyPortrait { min-height:104px !important; height:104px !important; }
+  #foyerCombatWindow .foyerEnemyBody { padding:5px 6px !important; overflow:hidden !important; }
+  #foyerCombatWindow .foyerEnemyName { font-size:10px !important; }
+  #foyerCombatWindow .foyerEnemyTarget,
+  #foyerCombatWindow .foyerEnemyClass,
+  #foyerCombatWindow .foyerWeaponLine,
+  #foyerCombatWindow .foyerEnemyState { font-size:6px !important; line-height:1.2 !important; margin-top:2px !important; }
+  #foyerCombatWindow .foyerMiniResource { margin-top:3px !important; }
+  #foyerCombatWindow .foyerMiniResourceHead { font-size:5.5px !important; }
+  #foyerCombatWindow .foyerMiniBar { height:4px !important; margin-top:1px !important; }
+
+  /* Landscape parancssáv: max két sor látszik, a többi görgethető. */
+  #combatActions.combatActions,
+  #foyerCombatActions.foyerCombatActions {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:4px !important;
+    padding:5px !important;
+    max-height:102px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    background:#030705 !important;
+  }
+  #combatActions .combatActionButton,
+  #combatActions .sceneChoice,
+  #combatActions .choiceButton,
+  #foyerCombatActions .foyerCombatAction,
+  #foyerCombatActions .choiceButton {
+    min-height:42px !important;
+    height:auto !important;
+    padding:5px 6px !important;
+    margin:0 !important;
+    font-size:8px !important;
+    line-height:1.15 !important;
+    letter-spacing:.25px !important;
+  }
+  #combatActions .combatActionHint,
+  #combatActions .choiceDetail,
+  #combatActions .choiceTechnical,
+  #foyerCombatActions .foyerCombatAction span,
+  #foyerCombatActions .choiceDetail,
+  #foyerCombatActions .choiceTechnical { display:none !important; }
+
+  #foyerCombatWindow #foyerCombatActions:has(.foyerInlineConfigurator) {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    max-height:132px !important;
+  }
+  #foyerCombatWindow #foyerCombatActions:has(.foyerInlineConfigurator) .foyerInlineConfigurator {
+    grid-column:1 / -1 !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:4px 8px !important;
+    padding:5px !important;
+  }
+}
+</style>
+
 </body>
 </html>
 <style id="v164-combat-ui-stability-fix">
